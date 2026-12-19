@@ -53,6 +53,13 @@ CONFIG_LABELS = {
     "owner.photo": "プロフィールのイラストアイコン（画像ファイルを待っています）",
     "owner.career": "経歴（載せる内容）",
     "privacy.effective_date": "プライバシーポリシーを定めた日（公開する日）",
+    "pricing.tax_label": "料金の税の表記（税込か税別か）",
+}
+
+# あとから足した設定の、書かれていないときの値（"-" は「載せない・使わない」）。
+# 古い site.config.toml のままでも作れるようにするためのもの。
+CONFIG_DEFAULTS = {
+    "pricing": {"tax_label": "-"},
 }
 
 EXT_ICON = Markup(
@@ -159,6 +166,16 @@ class Site:
             return ways[0] + ("と " if ways[1].startswith("X") else "と") + ways[1]
         return "、".join(ways)
 
+    def report_price(self) -> Markup:
+        """内部データ分析レポートの料金。税の表記（「税込」など）を、横に小さく添える。"""
+        price = escape(self.get("pricing.report_from"))
+        state = self.state("pricing.tax_label")
+        if state == "off":
+            return price
+        if state == "todo":
+            return price + Markup(" ") + self.todo(CONFIG_LABELS["pricing.tax_label"])
+        return price + Markup('<span class="step__tax">（{}）</span>').format(self.get("pricing.tax_label"))
+
     def other_ways_text(self) -> str:
         """フォームのほかの問い合わせの方法（「X の DM 」「メールか X の DM 」）。無ければ空。
 
@@ -233,6 +250,9 @@ def file_hash(path: Path) -> str:
 
 def build(preview: bool, out: Path, config: Path) -> int:
     cfg = tomllib.loads(config.read_text(encoding="utf-8"))
+    for section, defaults in CONFIG_DEFAULTS.items():
+        for key, value in defaults.items():
+            cfg.setdefault(section, {}).setdefault(key, value)
     provider = cfg["contact"]["form"]["provider"]
     if provider not in ("", "-", "formspree", "google"):
         print(f'contact.form.provider は "formspree" か "google" にしてください（いまは "{provider}"）。', file=sys.stderr)

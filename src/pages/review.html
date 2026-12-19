@@ -45,7 +45,7 @@
     <header class="section__head">
       {% set done_count = check_rows | selectattr('done') | list | length %}
       <h2 id="review-check" class="section__title">内容を確かめていただきたい所（残り{{ (check_rows | length) - done_count }}件）</h2>
-      <p class="section__intro">ページの中では <span class="pv-check pv-check--sample">確認</span> の目印を付けています。事業の概要や公開中のサイトをもとに書いた案なので、事実と違う所、載せたくない所があれば、お知らせください。{% if done_count %}全部で{{ check_rows | length }}件のうち、{{ done_count }}件はお返事をいただきました（<span class="pv-done">確認済み</span> の印）。番号は、はじめのままです。{% endif %}</p>
+      <p class="section__intro">ページの中では <span class="pv-check pv-check--sample">確認</span> の目印を付けています。事業の概要や公開中のサイトをもとに書いた案なので、事実と違う所、載せたくない所があれば、お知らせください。{% if done_count %}全部で{{ check_rows | length }}件のうち、{{ done_count }}件はお返事をいただきました（<span class="pv-done">確認済み</span> の印）。番号は、チャットでお見せした一覧と同じです。{% endif %}</p>
     </header>
     <ol class="review-list">
       {% for row in check_rows %}

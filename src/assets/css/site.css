@@ -672,6 +672,13 @@ p.btn-row { margin-top: 1.4em; }
   word-break: keep-all;
 }
 .step__price--text { font-size: clamp(1.125rem, 1rem + .4vw, 1.25rem); line-height: 1.8; }
+.step__tax {
+  font-family: var(--body);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
 .step__desc { margin-top: 10px; font-size: .9375rem; }
 .step__facts { margin-top: 18px; font-size: .875rem; line-height: 1.75; }
 .step__facts > div { padding-block: 10px; border-top: 1px solid var(--line); }

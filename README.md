@@ -73,7 +73,7 @@ python tools/make_preview_bundle.py
 | `links.kaigo_sagashi` | 介護施設さがしの URL |
 | `links.coconala` / `links.note` | ココナラのサービスページ、note の URL |
 | `kaigo_sagashi.count` | 介護施設さがしの掲載件数。設定の文の中に `{件数}` と書いた所にも、この値が入ります |
-| `pricing.*` | 料金の表記 |
+| `pricing.*` | 料金の表記。`pricing.tax_label` は、コンサルティングの金額の横に小さく出す税の表記（`"税込"` など） |
 | `privacy.effective_date` | プライバシーポリシーを定めた日 |
 
 文章を直すときは、`src/pages/` の各ファイルを開いて書きかえます。
