@@ -186,6 +186,8 @@ class Site:
             return Markup("")
         if check_id not in self.checks_def:
             raise KeyError(f"checks.toml に {check_id} がありません")
+        if self.checks_def[check_id].get("done"):
+            return Markup("")     # 確認が済んだもの。一覧には「確認済み」として残す
         item = (self.page["id"], check_id)
         first = item not in self.checks
         if first and self.recording:
@@ -321,7 +323,7 @@ def build(preview: bool, out: Path, config: Path) -> int:
             used = [pages_by_id[p] for p, c in site.checks if c == check_id]
             check_rows.append({"id": check_id, "number": list(site.checks_def).index(check_id) + 1,
                                "title": body["title"], "detail": body["detail"], "pages": used,
-                               "new": bool(body.get("new"))})
+                               "new": bool(body.get("new")), "done": str(body.get("done") or "")})
         html = env.get_template("pages/review.html").render(
             page=site.page, root="", todo_rows=todo_rows, check_rows=check_rows)
         (out / "review.html").write_text(html, encoding="utf-8")
@@ -360,7 +362,8 @@ def build(preview: bool, out: Path, config: Path) -> int:
             where = "全部のページ" if row["everywhere"] else "、".join(p["label"] for p in row["pages"])
             print(f"  - {row['label']}（{where}）")
     if preview and site.checks_def:
-        print(f"\n内容の確認が必要な所が {len(site.checks_def)} 件あります（{out.name} の review.html に一覧）。")
+        left = sum(1 for body in site.checks_def.values() if not body.get("done"))
+        print(f"\n内容の確認が必要な所が、残り {left} 件あります（全 {len(site.checks_def)} 件。{out.name} の review.html に一覧）。")
     if failed:
         print("\n未定の項目が残っているので、公開用のサイトは作りませんでした。"
               "site.config.toml の未定を埋めるか、プレビュー用（--preview）で作ってください。",

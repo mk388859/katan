@@ -43,16 +43,21 @@
 <section class="section section--rule" aria-labelledby="review-check">
   <div class="wrap">
     <header class="section__head">
-      <h2 id="review-check" class="section__title">内容を確かめていただきたい所（{{ check_rows | length }}件）</h2>
-      <p class="section__intro">ページの中では <span class="pv-check pv-check--sample">確認</span> の目印を付けています。事業の概要や公開中のサイトをもとに書いた案なので、事実と違う所、載せたくない所があれば、お知らせください。</p>
+      {% set done_count = check_rows | selectattr('done') | list | length %}
+      <h2 id="review-check" class="section__title">内容を確かめていただきたい所（残り{{ (check_rows | length) - done_count }}件）</h2>
+      <p class="section__intro">ページの中では <span class="pv-check pv-check--sample">確認</span> の目印を付けています。事業の概要や公開中のサイトをもとに書いた案なので、事実と違う所、載せたくない所があれば、お知らせください。{% if done_count %}全部で{{ check_rows | length }}件のうち、{{ done_count }}件はお返事をいただきました（<span class="pv-done">確認済み</span> の印）。番号は、はじめのままです。{% endif %}</p>
     </header>
     <ol class="review-list">
       {% for row in check_rows %}
-      <li class="review-item" id="review-{{ row.id }}">
+      <li class="review-item{% if row.done %} review-item--done{% endif %}" id="review-{{ row.id }}">
         <p class="review-item__no"><span class="pv-check pv-check--sample">確認{{ row.number }}</span></p>
         <div class="review-item__body">
-          <h3 class="review-item__title">{{ row.title }}{% if row.new %}<span class="pv-new">あとから追加</span>{% endif %}</h3>
+          <h3 class="review-item__title">{{ row.title }}{% if row.done %}<span class="pv-done">確認済み</span>{% elif row.new %}<span class="pv-new">あとから追加</span>{% endif %}</h3>
+          {% if row.done %}
+          <p>{{ row.done }}</p>
+          {% else %}
           <p>{{ row.detail }}</p>
+          {% endif %}
           {% if row.pages %}
           <p class="review-item__where">目印のあるページ：{% for p in row.pages %}<a href="{{ p.file }}#chk-{{ p.id }}-{{ row.id }}">{{ p.label }}</a>{% if not loop.last %}、{% endif %}{% endfor %}</p>
           {% endif %}

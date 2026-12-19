@@ -125,6 +125,24 @@ a.pv-check:hover { background: var(--pv-bg); color: var(--pv-ink) !important; }
   vertical-align: .2em;
   white-space: nowrap;
 }
+.pv-done {
+  display: inline-block;
+  margin-left: .7em;
+  padding: 0 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.7;
+  vertical-align: .2em;
+  white-space: nowrap;
+}
+.pv-done::before { content: "✓ "; }
+.section__intro .pv-done { margin-inline: .2em; vertical-align: .1em; }
+.review-item--done .review-item__no .pv-check { border-color: var(--line); color: var(--mute) !important; }
+.review-item--done .review-item__body p { color: var(--mute); }
 .review-item__body p { max-width: 46em; font-size: .9375rem; }
 .review-item__where { margin-top: 8px !important; color: var(--mute); }
 @media (max-width: 519px) {
