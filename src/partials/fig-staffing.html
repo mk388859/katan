@@ -4,13 +4,13 @@
   ('12〜14時', 6, 5), ('14〜16時', 6, 4), ('16〜18時', 5, 4), ('18〜20時', 3, 5), ('20〜22時', 2, 3), ('22〜24時', 2, 2)
 ] -%}
 <figure class="plate plate--sample">
-  <p class="plate__tag">見本</p>
+  <p class="plate__tag">内部データ分析レポートの見本</p>
   <ul class="keys" aria-hidden="true">
     <li class="key key--have">配置している人数</li>
     <li class="key key--need">必要な人数</li>
     <li class="key key--short">足りない分</li>
   </ul>
-  <div class="bars" role="img" aria-label="時間帯ごとの必要な人数と配置の見本。朝4時から8時と、夜18時から22時は人手が足りず、8時から18時は必要な人数より多く配置している。1日の合計はほぼ同じ。">
+  <div class="bars" role="img" aria-label="内部データ分析レポートの図の見本：時間帯ごとの必要な人数と配置。朝4時から8時と、夜18時から22時は人手が足りず、8時から18時は必要な人数より多く配置している。1日の合計はほぼ同じ。">
     <div class="bars__y" aria-hidden="true"><span>6人</span><span>4</span><span>2</span><span>0</span></div>
     <div class="bars__plot" style="--max:6">
       {% for label, have, need in bands %}
@@ -24,7 +24,7 @@
   </div>
   <div class="sr-only">
   <table>
-    <caption>時間帯ごとの必要な人数と配置（見本、数値は架空）</caption>
+    <caption>時間帯ごとの必要な人数と配置（内部データ分析レポートの見本、数値は架空）</caption>
     <thead><tr><th scope="col">時間帯</th><th scope="col">必要な人数</th><th scope="col">配置している人数</th></tr></thead>
     <tbody>
       {% for label, have, need in bands %}
@@ -33,5 +33,5 @@
     </tbody>
   </table>
   </div>
-  <figcaption>分析の図の例です。数値は架空のものです。必要な人数は、記録から見込んだものです。この例では、1日の合計はほぼ足りていますが、朝と夜に人手が足りず、日中に余裕があります。</figcaption>
+  <figcaption>内部データ分析レポートに載せる図の例です。施設の勤務表や記録から作ります。数値は架空のものです。必要な人数は、記録から見込んだものです。この例では、1日の合計はほぼ足りていますが、朝と夜に人手が足りず、日中に余裕があります。</figcaption>
 </figure>

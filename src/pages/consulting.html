@@ -51,6 +51,14 @@
       </div>
     </div>
 
+    <aside class="bridge" aria-labelledby="consulting-bridge">
+      <p id="consulting-bridge" class="bridge__lead">ここまでが、公開データで言えることです。<span class="ph">次のようなことは、施設のデータがあれば言えます。</span></p>
+      <div class="bridge__body">
+        {% include "partials/internal-questions.html" %}
+        <p><a class="link-arrow link-arrow--down" href="#consulting-internal">内部データで分かることを見る</a></p>
+      </div>
+    </aside>
+
     <div class="feature feature--flip">
       <div class="feature__text">
         <h3 class="feature__title">人の配置を見直す</h3>
@@ -81,14 +89,15 @@
           <div><dt>内容の例</dt><dd>周辺の同じ種類の施設の数と定員、地域の高齢者人口の見通し</dd></div>
         </dl>
       </li>
-      <li class="step">
+      <li class="step" id="consulting-internal">
         <p class="step__name">内部データ分析レポート</p>
         <p class="step__price">{{ site.report_price() }}</p>
-        <p class="step__desc">施設のデータを組み合わせて、強みと課題を数字で示します。</p>
+        <p class="step__desc">公開データでは分からないことを、施設のデータで確かめます。</p>
         <dl class="step__facts">
+          <div><dt>確かめられることの例</dt><dd>{% include "partials/internal-questions.html" %}</dd></div>
           <div><dt>使うデータ</dt><dd>公開データと、施設の内部データ</dd></div>
-          <div><dt>ご用意いただくもの</dt><dd>分析に使うデータ（内容はご相談のうえ決めます）</dd></div>
-          <div><dt>料金</dt><dd>内容とデータの量で変わります。はじめにお見積りをお出しします。</dd></div>
+          <div><dt>ご用意いただくもの</dt><dd>勤務表1か月分の Excel から始められます。</dd></div>
+          <div><dt>料金</dt><dd>勤務表1か月分の分析で、{{ cfg.pricing.report_from }}{% if site.shown('pricing.tax_label') %}（{{ cfg.pricing.tax_label }}）{% endif %}です。ほかのデータも使うときは、はじめにお見積りをお出しします。</dd></div>
         </dl>
       </li>
       <li class="step">
