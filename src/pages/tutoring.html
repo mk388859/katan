@@ -1,0 +1,133 @@
+{% extends "layout.html" %}
+{% set title = "統計・データ分析の個別指導｜Katan" %}
+{% set description = "統計とデータ分析を、ビデオチャットで1対1でお教えします。60分" ~ cfg.pricing.lesson_60 ~ "、延長30分" ~ cfg.pricing.lesson_ext_30 ~ "。お申し込みはココナラから。" %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="tutoring-title">
+  <div class="wrap page-head__grid">
+    <div class="page-head__text">
+      <p class="eyebrow">統計・データ分析を学ぶ方へ</p>
+      <h1 id="tutoring-title" class="page-head__title"><span class="ph">統計とデータ分析を、</span><span class="ph">1対1で。</span></h1>
+      <p class="lead">あなたのデータや課題に合わせて、ビデオチャットでお教えします。お申し込みと日時の調整は、ココナラで行います。</p>
+      <div class="btn-row">
+        {{ site.ext_link('links.coconala', 'ココナラで申し込む', 'btn btn--primary') }}
+        <a class="btn btn--ghost" href="#tutoring-flow">進め方を見る</a>
+      </div>
+    </div>
+    <div class="page-head__figure">
+      <div class="price-card">
+        <p class="price-card__label">料金</p>
+        <dl class="price-list">
+          <div>
+            <dt>ビデオチャット<span>60分</span></dt>
+            <dd>{{ cfg.pricing.lesson_60 }}</dd>
+          </div>
+          <div>
+            <dt>延長<span>30分ごと</span></dt>
+            <dd>{{ cfg.pricing.lesson_ext_30 }}</dd>
+          </div>
+        </dl>
+        <p class="price-card__note">ココナラでの販売価格です。お支払いの方法と総額は、ココナラの画面でご確認ください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="tutoring-topics">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="tutoring-topics" class="section__title">こんなご相談に</h2>
+      {% if preview %}<p>{{ site.check('tutoring-topics') }}</p>{% endif %}
+
+    </header>
+    <div class="split__body">
+      <ul class="ticks">
+        <li>平均、ばらつき、検定、信頼区間など、統計の基礎を自分のデータで理解したい。</li>
+        <li>卒業論文や修士論文、仕事のデータを、どの手法で分析すればよいか相談したい。</li>
+        <li>R や Python を使った分析の進め方や、出てきた結果の読み方を知りたい。</li>
+        <li>分析の結果を、レポートや発表でどう伝えるかを整理したい。</li>
+      </ul>
+      <p class="aside">レポートや論文を代わりに作ること（代行）は行っていません。ご自分で進められるようになることを目指して、お手伝いします。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="tutoring-how">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="tutoring-how" class="section__title">教え方</h2>
+    </header>
+    <div class="feature">
+      <div class="feature__text">
+        <ul class="trio trio--stack">
+          <li>
+            <h3>あなたのデータと課題から始めます</h3>
+            <p>教科書の順番ではなく、いま困っていることから入ります。</p>
+          </li>
+          <li>
+            <h3>式より先に、図と言葉で説明します</h3>
+            <p>何を計算しているのかが分かってから、式と手順に進みます。</p>
+          </li>
+          <li>
+            <h3>何が言えて、何が言えないかまで確かめます</h3>
+            <p>結果を出すところで終わらせず、読み方と書き方までご一緒します。</p>
+          </li>
+        </ul>
+      </div>
+      <div class="feature__figure">
+        {% include "partials/fig-regression.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="tutoring-flow" aria-labelledby="tutoring-flow-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="tutoring-flow-title" class="section__title">進め方</h2>
+    </header>
+    <ol class="steps steps--four">
+      <li class="step">
+        <p class="step__name">申し込む</p>
+        <p class="step__desc">ココナラのサービスページからお申し込みください。</p>
+      </li>
+      <li class="step">
+        <p class="step__name">内容と日時を決める</p>
+        <p class="step__desc">ココナラのメッセージで、相談したい内容と日時をうかがいます。</p>
+      </li>
+      <li class="step">
+        <p class="step__name">ビデオチャットで指導</p>
+        <p class="step__desc">当日は、60分のビデオチャットで進めます。</p>
+      </li>
+      <li class="step">
+        <p class="step__name">必要なら延長</p>
+        <p class="step__desc">時間が足りないときは、30分単位で延長できます。</p>
+      </li>
+    </ol>
+    <p class="btn-row btn-row--center">{{ site.ext_link('links.coconala', 'ココナラで申し込む', 'btn btn--primary') }}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="tutoring-who">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="tutoring-who" class="section__title">教える人</h2>
+    </header>
+    <div class="split__body who">
+      {% include "partials/who-head.html" %}
+      {% if site.shown('owner.affiliation') %}
+      <p>{{ cfg.owner.affiliation }}に在籍し、{{ cfg.owner.research }}を研究しています。全国の介護施設を同じ物差しで比べる「介護施設さがし」を、ひとりで作って運営しています。</p>
+      {% else %}
+      <p>大学院で、{{ cfg.owner.research }}を研究しています。全国の介護施設を同じ物差しで比べる「介護施設さがし」を、ひとりで作って運営しています。</p>
+      {% endif %}
+      <p><a class="link-arrow" href="profile.html">プロフィールを見る</a></p>
+    </div>
+  </div>
+</section>
+
+{% set cta_title = "お申し込みの前のご質問も、どうぞ。" %}
+{% set cta_text = "「こういう内容でも相談できるか」といったご質問は、お問い合わせのページから受け付けています。" %}
+{% set cta_label = "質問してみる" %}
+{% set cta_href = "contact.html?topic=tutoring" %}
+{% include "partials/cta.html" %}
+{% endblock %}

@@ -1,0 +1,141 @@
+{% extends "layout.html" %}
+{% set title = "お問い合わせ｜Katan" %}
+{% set description = "Katan へのお問い合わせ。無料の簡易レポートのご依頼、コンサルティングや個別指導についてのご質問を受け付けています。" %}
+{% set ks = cfg.links.kaigo_sagashi %}
+{% set form_state = site.state('contact.form.provider') %}
+{% set provider = cfg.contact.form.provider %}
+{% set n_ways = site.contact_ways() | length %}
+
+{% block main %}
+<section class="page-head page-head--plain" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h1 id="contact-title" class="page-head__title">お問い合わせ</h1>
+    <p class="lead">無料の簡易レポートのご依頼や、コンサルティング・個別指導についてのご質問は、こちらからお送りください。{{ site.ways_text() }}{{ 'のどれでも' if n_ways > 2 else ('のどちらでも' if n_ways == 2 else 'で') }}受け付けています。{{ site.check('contact-ways') }}</p>
+  </div>
+</section>
+
+<section class="section section--first" aria-label="お問い合わせの方法">
+  <div class="wrap contact">
+    {% if form_state != 'off' %}
+    <div class="contact__main">
+      <h2 id="contact-form-title" class="section__title section__title--sm">フォームで送る</h2>
+      {% if provider == 'google' %}
+        {% if site.is_set('contact.form.embed_url') %}
+      <div class="embed">
+        <iframe src="{{ cfg.contact.form.embed_url }}" title="お問い合わせフォーム（Google フォーム）" loading="lazy" width="640" height="1200">読み込んでいます…</iframe>
+      </div>
+      <p>{{ site.href(cfg.contact.form.embed_url | replace('?embedded=true', '') | replace('&embedded=true', ''), 'フォームを別のタブで開く', 'link-ext') }}</p>
+        {% else %}
+      <p>{{ site.val('contact.form.embed_url') }}</p>
+        {% endif %}
+      {% else %}
+        {% if form_state == 'todo' %}
+      <p class="form-note">{{ site.val('contact.form.provider') }}</p>
+      <p class="form-note">下は、フォームの見た目の案です。サービスが決まるまで、送信はできません。</p>
+          {% set form_mode = 'demo' %}
+        {% elif site.is_set('contact.form.endpoint') and not preview %}
+          {% set form_mode = 'send' %}
+        {% elif site.is_set('contact.form.endpoint') %}
+      {# プレビューからは、外へ何も送らない #}
+      <p class="form-note">プレビューでは、押しても送信されません。公開したサイトでは、このフォームから Formspree を通して届きます。</p>
+          {% set form_mode = 'demo' %}
+        {% else %}
+      <p class="form-note">{{ site.val('contact.form.endpoint') }}</p>
+      <p class="form-note">送信先が決まるまでは、下のフォームを押しても送信されません。</p>
+          {% set form_mode = 'demo' %}
+        {% endif %}
+      <form id="contact-form" class="form" method="post" accept-charset="UTF-8"
+            action="{{ cfg.contact.form.endpoint if form_mode == 'send' else '#contact-form' }}" data-mode="{{ form_mode }}" data-other-ways="{{ site.other_ways_text() }}">
+        <fieldset class="field field--choices">
+          <legend class="field__label">ご用件<span class="req">必須</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" id="contact-topic-report" name="topic" value="無料の簡易レポート" data-topic="report" required><span>無料の簡易レポート</span></label>
+            <label class="choice"><input type="radio" id="contact-topic-consulting" name="topic" value="コンサルティングのご相談" data-topic="consulting"><span>コンサルティングのご相談</span></label>
+            <label class="choice"><input type="radio" id="contact-topic-tutoring" name="topic" value="個別指導について" data-topic="tutoring"><span>個別指導について</span></label>
+            <label class="choice"><input type="radio" id="contact-topic-other" name="topic" value="そのほか" data-topic="other"><span>そのほか</span></label>
+          </div>
+          <p class="field__error" id="contact-topic-error" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="contact-name">お名前<span class="req">必須</span></label>
+          <input class="input" id="contact-name" name="name" type="text" autocomplete="name" required>
+          <p class="field__error" id="contact-name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-org">施設・法人のお名前<span class="opt">任意</span></label>
+          <input class="input" id="contact-org" name="organization" type="text" autocomplete="organization" aria-describedby="contact-org-hint">
+          <p class="field__hint" id="contact-org-hint">簡易レポートをご希望のときは、施設のお名前をお書きください。</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-email">メールアドレス<span class="req">必須</span></label>
+          <input class="input" id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="contact-email-hint">
+          <p class="field__hint" id="contact-email-hint">お返事を、このアドレスにお送りします。</p>
+          <p class="field__error" id="contact-email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-message">お問い合わせの内容<span class="req">必須</span></label>
+          <textarea class="input" id="contact-message" name="message" rows="8" required aria-describedby="contact-message-hint contact-message-care"></textarea>
+          <p class="field__hint" id="contact-message-hint">簡易レポートをご希望のときは、施設の所在地（市区町村まで）もお書きください。</p>
+          <p class="field__hint" id="contact-message-care">利用者の方のお名前など、個人が分かる情報は書かないでください。</p>
+          <p class="field__error" id="contact-message-error" hidden></p>
+        </div>
+
+        <div class="field field--consent">
+          <p class="field__hint">送信の前に、<a href="privacy.html">プライバシーポリシー</a>をお読みください。</p>
+          <label class="check"><input type="checkbox" id="contact-consent" name="consent" value="同意する" required><span>プライバシーポリシーに同意します<span class="req">必須</span></span></label>
+          <p class="field__error" id="contact-consent-error" hidden></p>
+        </div>
+
+        <p class="hp" aria-hidden="true"><label>この欄は、空のままにしてください<input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" id="contact-subject" name="_subject" value="Katan のサイトからのお問い合わせ">
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary btn--lg">送信する</button>
+          <p class="form__status" id="contact-status" role="status"></p>
+        </div>
+      </form>
+      <div class="form-done" id="contact-done" tabindex="-1" hidden>
+        <h3 class="form-done__title">送信しました</h3>
+        <p>お問い合わせをありがとうございます。個人で運営しているため、お返事に数日いただくことがあります。</p>
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="contact__side">
+      {% if site.shown('contact.email') %}
+      <section class="contact__way" aria-labelledby="contact-mail">
+        <h2 id="contact-mail" class="contact__h">メールで送る</h2>
+        <p class="contact__value">{{ site.email_link() }}</p>
+        <p>ご用件と、お名前（介護施設の方は施設のお名前も）をお書きください。</p>
+      </section>
+      {% endif %}
+      {% if site.shown('contact.x_url') %}
+      <section class="contact__way" aria-labelledby="contact-x">
+        <h2 id="contact-x" class="contact__h">X の DM で送る</h2>
+        <p class="contact__value">{{ site.ext_link('contact.x_url', 'X のプロフィールを開く', 'link-ext') }}</p>
+        <p>プロフィールのページから、DM をお送りください。</p>
+      </section>
+      {% endif %}
+      <section class="contact__way" aria-labelledby="contact-reply">
+        <h2 id="contact-reply" class="contact__h">お返事について {{ site.check('contact-notes') }}</h2>
+        <ul class="plain">
+          <li>個人で運営しているため、お返事に数日いただくことがあります。</li>
+          <li>1週間たってもお返事がないときは、お手数ですが、別の方法でもう一度お知らせください。</li>
+          <li>営業や勧誘のご連絡には、お返事しないことがあります。</li>
+          <li>個別の施設のご紹介や、入居のご相談にはお答えできません。入居のご相談は、担当のケアマネジャーや、お住まいの地域包括支援センターにお願いします。</li>
+        </ul>
+      </section>
+      <section class="contact__way" aria-labelledby="contact-ks">
+        <h2 id="contact-ks" class="contact__h">「介護施設さがし」の掲載内容について</h2>
+        <p>情報の誤りのお知らせや、施設の方からの訂正・削除のお申し出は、介護施設さがしの窓口へお願いします。</p>
+        <p>{{ site.href(ks ~ 'about.html', '介護施設さがしの「運営者・お問い合わせ」', 'link-ext') }}</p>
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

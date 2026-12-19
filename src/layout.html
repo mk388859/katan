@@ -1,0 +1,114 @@
+{#- 全ページ共通のレイアウト。各ページは title と description を決めて、main ブロックに中身を書く。 -#}
+{%- set canonical = (site_url ~ ('' if page.file == 'index.html' else page.file)) if site_url else '' -%}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{% if preview or page.id == 'notfound' %}
+<meta name="robots" content="noindex">
+{% endif %}
+{% if canonical and page.id != 'notfound' %}
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ site_url }}assets/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+{% endif %}
+<meta property="og:type" content="{{ 'website' if page.id == 'top' else 'article' }}">
+<meta property="og:site_name" content="{{ cfg.site.name }}">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#fbfbf2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1c24" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="{{ root }}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ root }}favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=BIZ+UDPMincho:wght@700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ root }}assets/css/site.css?v={{ versions.css }}">
+{% if preview %}
+<link rel="stylesheet" href="{{ root }}assets/css/preview.css?v={{ versions.preview_css }}">
+{% endif %}
+{% block head %}{% endblock %}
+</head>
+<body class="page-{{ page.id }}">
+<a class="skip" href="#main">本文へ進む</a>
+{% if preview %}
+<aside class="pv-bar" aria-label="プレビュー版の説明">
+  <p><strong>プレビュー版</strong>（確認用。公開用のサイトとは別です）　<span class="todo">未定</span> は決まっていない項目{% if site.checks_on %}、<span class="pv-check pv-check--sample">確認</span> は内容の確認が必要な所{% endif %}です。</p>
+  <p class="pv-bar__links"><a href="{{ root }}review.html">確認リストを見る</a>{% if site.checks_on %}<button type="button" class="pv-toggle" data-pv-toggle hidden>確認の目印を隠す</button>{% endif %}</p>
+</aside>
+{% endif %}
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="{{ root or './' }}"{% if page.id == 'top' %} aria-current="page"{% endif %}>
+      <svg class="brand__mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle class="brand__ring" cx="12" cy="12" r="9.5"/><circle class="brand__dot" cx="12" cy="12" r="4"/></svg>
+      <span class="brand__name">{{ cfg.site.name }}</span>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
+      <span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__label">メニュー</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="サイトの案内">
+      <ul>
+        {% for item in nav %}
+        <li><a href="{{ root }}{{ item.file }}"{% if page.id == item.id %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+        <li class="site-nav__cta"><a class="btn btn--primary btn--sm" href="{{ root }}contact.html"{% if page.id == 'contact' %} aria-current="page"{% endif %}>お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <p class="brand brand--footer">
+        <svg class="brand__mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle class="brand__ring" cx="12" cy="12" r="9.5"/><circle class="brand__dot" cx="12" cy="12" r="4"/></svg>
+        <span class="brand__name">{{ cfg.site.name }}</span>
+      </p>
+      <p class="site-footer__tagline">{{ cfg.site.tagline }}</p>
+      <p class="site-footer__sig">{{ cfg.site.name }}　{{ cfg.owner.name }}{% if site.shown('owner.affiliation') %}<br>{{ cfg.owner.affiliation }}{% endif %}</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="このサイトのページ">
+      <h2 class="site-footer__h">このサイト</h2>
+      <ul>
+        <li><a href="{{ root }}consulting.html">コンサルティング</a></li>
+        <li><a href="{{ root }}tutoring.html">個別指導</a></li>
+        <li><a href="{{ root }}kaigo-sagashi.html">介護施設さがしの紹介</a></li>
+        <li><a href="{{ root }}profile.html">プロフィール</a></li>
+        <li><a href="{{ root }}contact.html">お問い合わせ</a></li>
+        <li><a href="{{ root }}privacy.html">プライバシーポリシー</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__nav" aria-label="外部のサイト">
+      <h2 class="site-footer__h">ほかの場所</h2>
+      <ul>
+        <li>{{ site.ext_link('links.kaigo_sagashi', '介護施設さがし') }}</li>
+        {% if site.shown('links.coconala') %}<li>{{ site.ext_link('links.coconala', 'ココナラ') }}</li>{% endif %}
+        {% if site.shown('links.note') %}<li>{{ site.ext_link('links.note', 'note') }}</li>{% endif %}
+        {% if site.shown('contact.x_url') %}<li>{{ site.ext_link('contact.x_url', 'X') }}</li>{% endif %}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap site-footer__fine">
+    <p>Katan は、{{ cfg.owner.name }}が個人で営む事業です。所属する大学・研究室とは関係がなく、大学や研究室が運営・監修するものではありません。</p>
+    <p>トップページの分布図は、厚生労働省「介護サービス情報公表システム」のオープンデータ（{{ map.as_of }}時点、CC BY 4.0）を加工して作りました。陸地の形は Natural Earth によります。</p>
+    <p class="site-footer__copy"><small>© {{ year }} {{ cfg.site.name }}　{{ cfg.owner.name }}</small></p>
+  </div>
+</footer>
+<script src="{{ root }}assets/js/site.js?v={{ versions.js }}" defer></script>
+{% if preview %}
+<script src="{{ root }}assets/js/preview.js?v={{ versions.preview_js }}" defer></script>
+{% endif %}
+</body>
+</html>

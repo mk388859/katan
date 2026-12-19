@@ -1,0 +1,132 @@
+/* プレビュー用の目印。公開用のサイトには入りません。 */
+:root {
+  --pv-bg: #ffe27a;
+  --pv-ink: #2b2100;
+  --pv-line: #8a6d00;
+}
+
+.pv-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  padding: 8px var(--pad);
+  background: var(--pv-bg);
+  color: var(--pv-ink);
+  font-size: .8125rem;
+  line-height: 1.7;
+}
+.pv-bar p { margin: 0; }
+.pv-bar a { color: var(--pv-ink); font-weight: 700; }
+.pv-bar__links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.pv-toggle {
+  min-height: 32px;
+  padding: 2px 12px;
+  background: transparent;
+  border: 1.5px solid var(--pv-ink);
+  border-radius: 4px;
+  color: var(--pv-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pv-toggle:focus-visible, .pv-bar a:focus-visible { outline-color: var(--pv-ink); }
+html { scroll-padding-top: 72px; }
+
+/* 未定の項目 */
+.todo {
+  display: inline-block;
+  padding: 0 8px;
+  background: var(--pv-bg);
+  border: 1px dashed var(--pv-line);
+  border-radius: 4px;
+  color: var(--pv-ink);
+  font-family: var(--body);
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.8;
+  text-align: left;
+  vertical-align: .08em;
+}
+.pv-bar .todo { background: #fff6cf; }
+.is-todo {
+  color: var(--mute);
+  text-decoration: underline dashed;
+  text-underline-offset: .22em;
+  cursor: not-allowed;
+}
+.btn.is-todo {
+  background: transparent;
+  border: 1.5px dashed var(--mute);
+  color: var(--mute);
+  text-decoration: none;
+}
+.portrait--todo {
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--panel);
+  border: 1.5px dashed var(--mute);
+  text-align: center;
+}
+
+/* 内容の確認が必要な所 */
+.pv-check {
+  display: inline-block;
+  margin-inline: .3em;
+  padding: 0 7px;
+  background: var(--panel);
+  border: 1.5px solid var(--pv-line);
+  border-radius: 999px;
+  color: var(--ink) !important;
+  font-family: var(--body);
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.7;
+  text-decoration: none;
+  vertical-align: .15em;
+  white-space: nowrap;
+}
+a.pv-check:hover { background: var(--pv-bg); color: var(--pv-ink) !important; }
+.pv-check:target, .review-item:target { outline: 3px solid var(--pv-line); outline-offset: 4px; }
+.pv-hide .pv-check:not(.pv-check--sample) { display: none; }
+.pv-hide p:empty { display: none; }
+
+/* 確認リストのページ */
+.review-list { list-style: none; padding: 0; border-top: 2px solid var(--rule); }
+.review-item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 4px 16px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 80px;
+}
+.review-item__no { line-height: 1.9; }
+.review-item__no .pv-check { margin: 0; font-size: .75rem; }
+.review-item__title { margin-bottom: 6px; }
+.pv-new {
+  display: inline-block;
+  margin-left: .7em;
+  padding: 0 7px;
+  background: var(--pv-bg);
+  border-radius: 4px;
+  color: var(--pv-ink);
+  font-family: var(--body);
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.8;
+  vertical-align: .2em;
+  white-space: nowrap;
+}
+.review-item__body p { max-width: 46em; font-size: .9375rem; }
+.review-item__where { margin-top: 8px !important; color: var(--mute); }
+@media (max-width: 519px) {
+  .review-item { grid-template-columns: minmax(0, 1fr); }
+}

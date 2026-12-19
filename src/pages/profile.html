@@ -1,0 +1,115 @@
+{% extends "layout.html" %}
+{% set title = "プロフィール｜Katan" %}
+{% set description = cfg.owner.name ~ "（" ~ cfg.owner.kana ~ "）のプロフィール。Katan の屋号で、「介護施設さがし」の運営、介護施設向けのデータ分析、統計・データ分析の個別指導を行っています。" %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="profile-title">
+  <div class="wrap page-head__grid page-head__grid--profile">
+    <div class="page-head__text">
+      <p class="eyebrow">プロフィール</p>
+      <h1 id="profile-title" class="page-head__title page-head__title--name">{{ cfg.owner.name }}<span class="page-head__kana">{{ cfg.owner.kana }}</span></h1>
+      {% if site.shown('owner.affiliation') %}
+      <p class="lead">{{ cfg.site.name }} の屋号で、介護のデータを扱う仕事をしています。{{ cfg.owner.affiliation }}に在籍し、{{ cfg.owner.research }}を研究しています。{{ site.check('university') }}</p>
+      {% else %}
+      <p class="lead">{{ cfg.site.name }} の屋号で、介護のデータを扱う仕事をしています。大学院で、{{ cfg.owner.research }}を研究しています。</p>
+      {% endif %}
+    </div>
+    {% if site.shown('owner.photo') %}
+    <div class="page-head__figure">
+      {% if site.is_set('owner.photo') %}
+      <img class="portrait" src="assets/img/{{ cfg.owner.photo }}" alt="{{ cfg.owner.get('photo_alt') or (cfg.owner.name ~ 'のアイコン') }}" width="400" height="400" decoding="async">
+      {% else %}
+      <div class="portrait portrait--todo">{{ site.val('owner.photo') }}</div>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="profile-work">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="profile-work" class="section__title">していること</h2>
+    </header>
+    <dl class="split__body deflist deflist--wide">
+      <div>
+        <dt><a href="kaigo-sagashi.html">「介護施設さがし」の運営</a></dt>
+        <dd>全国の介護施設・高齢者向け住宅{{ cfg.kaigo_sagashi.count }}件を、同じ物差しで比べられるサイトです。ひとりで作って運営しています。</dd>
+      </div>
+      <div>
+        <dt><a href="consulting.html">介護施設向けのコンサルティング</a></dt>
+        <dd>公開データと施設のデータを組み合わせて、強みを数字で示すこと、人の配置を見直すことをお手伝いします。</dd>
+      </div>
+      <div>
+        <dt><a href="tutoring.html">統計・データ分析の個別指導</a></dt>
+        <dd>ビデオチャットで、1対1でお教えします。お申し込みはココナラから。</dd>
+      </div>
+      {% if site.shown('links.note') or site.shown('contact.x_url') %}
+      <div>
+        <dt>発信</dt>
+        <dd>
+          <span class="btn-row btn-row--tight">
+            {% if site.shown('links.note') %}{{ site.ext_link('links.note', 'note を読む', 'link-ext') }}{% endif %}
+            {% if site.shown('contact.x_url') %}{{ site.ext_link('contact.x_url', 'X を見る', 'link-ext') }}{% endif %}
+          </span>
+        </dd>
+      </div>
+      {% endif %}
+    </dl>
+  </div>
+</section>
+
+{% if site.shown('owner.career') %}
+<section class="section section--rule" aria-labelledby="profile-career">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="profile-career" class="section__title">経歴</h2>
+      {% if preview and site.is_set('owner.career') %}<p>{{ site.check('career') }}</p>{% endif %}
+    </header>
+    <div class="split__body">
+      {% if site.is_set('owner.career') %}
+      <dl class="timeline">
+        {% for row in site.career() %}
+        <div><dt>{{ row.when }}</dt><dd>{{ row.what }}</dd></div>
+        {% endfor %}
+      </dl>
+      {% else %}
+      <p>{{ site.val('owner.career') }}</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--rule" aria-labelledby="profile-relation">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="profile-relation" class="section__title">研究と事業の関係</h2>
+    </header>
+    <div class="split__body">
+      <p>{{ cfg.site.name }} は、{{ cfg.owner.name }}が個人で営む事業です。所属する大学・研究室とは関係がなく、大学や研究室が運営・監修するものではありません。</p>
+      <p>大学院での研究で使っているデータや、その分析の結果は、{{ cfg.site.name }} の仕事には使いません。{{ cfg.site.name }} の仕事でお預かりしたデータや、お問い合わせの内容を、研究に使うこともありません。</p>
+      <p>{{ cfg.site.name }} の仕事に使うのは、国が公開しているデータと、ご依頼主からお預かりしたデータだけです。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="profile-business">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="profile-business" class="section__title">事業の概要</h2>
+      {% if preview %}<p>{{ site.check('business-info') }}</p>{% endif %}
+
+    </header>
+    <dl class="split__body deflist">
+      <div><dt>屋号</dt><dd>{{ cfg.site.name }}</dd></div>
+      <div><dt>代表</dt><dd>{{ cfg.owner.name }}（{{ cfg.owner.kana }}）</dd></div>
+      <div><dt>形態</dt><dd>個人事業</dd></div>
+      <div><dt>事業の内容</dt><dd>介護施設を探すサイト「介護施設さがし」の運営、介護施設向けのデータ分析コンサルティング、統計・データ分析の個別指導</dd></div>
+      <div><dt>ご連絡</dt><dd><a href="contact.html">お問い合わせのページ</a>からお願いします。</dd></div>
+    </dl>
+  </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}

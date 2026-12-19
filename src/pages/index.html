@@ -1,0 +1,155 @@
+{% extends "layout.html" %}
+{% set title = "Katan｜介護のデータを、伝わるかたちに" %}
+{% set description = cfg.site.description %}
+
+{% block head %}
+{% if site_url %}
+<script type="application/ld+json">
+{{ json_ld }}
+</script>
+{% endif %}
+{% endblock %}
+
+{% block main %}
+<section class="hero" aria-labelledby="top-title">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <h1 id="top-title" class="hero__title"><span class="ph">介護のデータを、</span><span class="ph">伝わるかたちに。</span></h1>
+      <p class="hero__lead">Katan は、「介護施設さがし」の運営を軸に、介護施設向けのデータ分析と、統計・データ分析の個別指導を行う個人事業です。数字で言えることと言えないことを、分けてお伝えします。</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="consulting.html">コンサルティングを見る</a>
+        <a class="btn btn--ghost" href="tutoring.html">個別指導を見る</a>
+      </div>
+    </div>
+    <figure class="hero__figure">
+      <div class="map" role="img" aria-label="日本地図に、全国の介護施設の位置を点で示した図。東京、大阪、名古屋、福岡などの都市に点が集まり、海沿いや盆地に沿って全国に広がっている。">
+        {% include "partials/map-land.svg" %}
+        <span class="map__label" aria-hidden="true">沖縄・奄美</span>
+        <img class="map__dots" src="assets/img/map-dots-750.webp"
+             srcset="assets/img/map-dots-750.webp 750w, assets/img/map-dots-1500.webp 1500w"
+             sizes="(min-width: 960px) 600px, 92vw"
+             width="1500" height="1669" alt="" decoding="async" fetchpriority="high">
+      </div>
+      <figcaption class="hero__caption">
+        <p><b>図</b>　介護施設{{ map.shown | comma }}件の位置。点1つが1施設です。{{ site.check('map') }}</p>
+        <details class="fine-details">
+          <summary>この図のデータ</summary>
+          <p>介護保険の施設・居住系サービス（特別養護老人ホーム、介護老人保健施設、介護医療院、グループホーム、介護付きホームなど）の事業所を、厚生労働省「介護サービス情報公表システム」のオープンデータ（{{ map.as_of }}時点、CC BY 4.0）から取り出し、Katan が加工して作りました。位置を図に示せない{{ map.not_shown }}件は除いています。「介護施設さがし」に載せている{{ cfg.kaigo_sagashi.count }}件は、このオープンデータにない住宅型有料老人ホームやサービス付き高齢者向け住宅なども含むため、件数が違います。</p>
+        </details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="top-work">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="top-work" class="section__title">Katan の仕事</h2>
+      <p class="section__intro">どなたに向けたものかで、3つに分かれます。</p>
+    </header>
+    <ul class="index-rows">
+      <li class="index-row">
+        <p class="index-row__who">介護施設の方へ</p>
+        <div class="index-row__main">
+          <h3 class="index-row__name"><a href="consulting.html">コンサルティング</a></h3>
+          <p class="index-row__desc">国の公開データと施設のデータを組み合わせて、強みを数字で示すこと、人の配置を見直すことをお手伝いします。</p>
+        </div>
+        <p class="index-row__fig"><span class="index-row__figlabel">はじめの簡易レポート</span><span class="index-row__num">無料</span></p>
+        <span class="index-row__go" aria-hidden="true"></span>
+      </li>
+      <li class="index-row">
+        <p class="index-row__who">統計・データ分析を学ぶ方へ</p>
+        <div class="index-row__main">
+          <h3 class="index-row__name"><a href="tutoring.html">個別指導</a></h3>
+          <p class="index-row__desc">統計とデータ分析を、ビデオチャットで、1対1でお教えします。お申し込みはココナラから。</p>
+        </div>
+        <p class="index-row__fig"><span class="index-row__figlabel">ビデオチャット60分</span><span class="index-row__num">{{ cfg.pricing.lesson_60 }}</span></p>
+        <span class="index-row__go" aria-hidden="true"></span>
+      </li>
+      <li class="index-row">
+        <p class="index-row__who">施設を探すご家族・ケアマネジャーの方へ</p>
+        <div class="index-row__main">
+          <h3 class="index-row__name"><a href="kaigo-sagashi.html">介護施設さがし</a></h3>
+          <p class="index-row__desc">全国の介護施設・高齢者向け住宅から、条件に合って入れる施設を、点数の高い順に並べる無料のサイトです。</p>
+        </div>
+        <p class="index-row__fig"><span class="index-row__figlabel">掲載している施設</span><span class="index-row__num">{{ cfg.kaigo_sagashi.count }}<span class="index-row__unit">件</span></span></p>
+        <span class="index-row__go" aria-hidden="true"></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="top-flow">
+  <div class="wrap split">
+    <header class="split__head">
+      <p class="eyebrow">介護施設の方へ</p>
+      <h2 id="top-flow" class="section__title">はじめは、無料の簡易レポートから。</h2>
+      <p>施設のデータをいただく前に、まず公開データだけで分かることをお見せします。その先に進むかどうかは、内容をご覧になってから決めていただけます。</p>
+      <p><a class="link-arrow" href="consulting.html#consulting-flow">進め方と料金をくわしく見る</a></p>
+    </header>
+    <ol class="steps steps--rows split__body">
+      <li class="step">
+        <p class="step__name">簡易レポート</p>
+        <p class="step__price">無料</p>
+        <p class="step__desc">公開データだけで、地域の中での立ち位置を整理します。</p>
+      </li>
+      <li class="step">
+        <p class="step__name">内部データ分析レポート</p>
+        <p class="step__price">{{ cfg.pricing.report_from }}</p>
+        <p class="step__desc">施設のデータを組み合わせて、強みと課題を数字で示します。</p>
+      </li>
+      <li class="step">
+        <p class="step__name">顧問（月ごとの確認と提案）</p>
+        <p class="step__price step__price--text">料金はご相談</p>
+        <p class="step__desc">毎月の数字を追い、変化の読み取りと改善の案をお伝えします。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="top-values">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="top-values" class="section__title">大事にしていること</h2>
+    </header>
+    <ul class="trio">
+      <li>
+        <h3>根拠と限界を、あわせて示す</h3>
+        <p>数字で言えることと、言えないことを分けて書きます。分析の結果を、実際より大きく見せることはしません。</p>
+      </li>
+      <li>
+        <h3>データの出どころを明らかにする</h3>
+        <p>どのデータを、いつの時点のものを使い、どう計算したかをお伝えします。あとから確かめられる形にします。</p>
+      </li>
+      <li>
+        <h3>中立を保つ</h3>
+        <p>コンサルティングのご契約があってもなくても、「介護施設さがし」の点数や並び順は変わりません。{{ site.check('neutral') }}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="top-who">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="top-who" class="section__title">運営者</h2>
+    </header>
+    <div class="split__body who">
+      {% include "partials/who-head.html" %}
+      {% if site.shown('owner.affiliation') %}
+      <p>{{ cfg.owner.affiliation }}に在籍し、{{ cfg.owner.research }}を研究しています。{{ site.check('university') }}</p>
+      {% else %}
+      <p>大学院で、{{ cfg.owner.research }}を研究しています。</p>
+      {% endif %}
+      <p>全国の介護施設を同じ物差しで比べられる「介護施設さがし」を、ひとりで作って運営しています。Katan の仕事は、この研究とは切り離して、公開されているデータと、ご依頼主からお預かりしたデータだけで行います。</p>
+      <p class="btn-row">
+        <a class="link-arrow" href="profile.html">プロフィールを見る</a>
+        {% if site.shown('links.note') %}{{ site.ext_link('links.note', 'note を読む', 'link-ext') }}{% endif %}
+        {% if site.shown('contact.x_url') %}{{ site.ext_link('contact.x_url', 'X を見る', 'link-ext') }}{% endif %}
+      </p>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}

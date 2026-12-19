@@ -1,0 +1,15 @@
+# ビルドの出力（毎回作り直せるもの）
+/dist/
+/preview/
+
+# 内容を確かめる所のメモ（プレビューに出す。手元だけに置く）
+/src/checks.toml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS やエディタが作るファイル
+.DS_Store
+Thumbs.db

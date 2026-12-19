@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+{% set title = "プライバシーポリシー｜Katan" %}
+{% set description = "Katan のサイトでの、お問い合わせの情報などの扱いについて説明します。" %}
+{% set form_state = site.state('contact.form.provider') %}
+{% set provider = cfg.contact.form.provider %}
+
+{% block main %}
+<section class="page-head page-head--plain" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <h1 id="privacy-title" class="page-head__title">プライバシーポリシー</h1>
+    <p class="lead">{{ cfg.site.name }} のサイト（以下「このサイト」）と、{{ cfg.site.name }} へのお問い合わせでの、情報の扱いについて説明します。{{ site.check('privacy') }}</p>
+  </div>
+</section>
+
+<section class="section section--first" aria-label="プライバシーポリシーの本文">
+  <div class="wrap prose">
+    <h2 id="privacy-1">1. お問い合わせでいただく情報</h2>
+    <p>{{ site.ways_text() }}でお問い合わせをいただくと、お名前、施設・法人のお名前、メールアドレス{% if site.shown('contact.x_url') %}（X のときはアカウント）{% endif %}、お問い合わせの内容をお預かりします。</p>
+    <p>これらは、お返事と、ご依頼への対応にだけ使います。法令にもとづく場合を除き、ご本人の同意なく第三者に渡すことはありません。運営者の研究（論文などを含みます）に使うこともありません。</p>
+    <p>お預かりした情報は、対応に必要な間だけ保管し、いらなくなったものは消します。</p>
+
+    <h2 id="privacy-2">2. このサイトを開いたときに、外部に送られる情報</h2>
+    <p>このサイトを表示すると、お使いのブラウザから次の事業者に情報が送られます。</p>
+    {% macro sent_row(dest, info, purpose) -%}
+    <tr role="row"><th scope="row" role="rowheader">{{ dest }}</th><td role="cell" data-label="送られる情報">{{ info }}</td><td role="cell" data-label="目的">{{ purpose }}</td></tr>
+    {%- endmacro %}
+    {# 幅のせまい画面では、表を1件ずつ縦に並べます。display を変えても表として読み上げられるように、role を明記しています。 #}
+    <div class="table-wrap">
+      <table class="table table--stack" role="table" aria-label="外部に送られる情報">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">送り先（サービス、国）</th><th scope="col" role="columnheader">送られる情報</th><th scope="col" role="columnheader">目的</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          {{ sent_row('GitHub, Inc.（GitHub Pages、米国）', 'IP アドレス、ブラウザの種類、開いたページ', 'このサイトを表示するため') }}
+          {{ sent_row('Google LLC（Google Fonts、米国）', 'IP アドレス、ブラウザの種類、開いたページ', '文字の形（フォント）を表示するため') }}
+          {% if form_state == 'todo' -%}
+          {{ sent_row(site.val('contact.form.provider'), 'フォームに入力した内容、IP アドレス、ブラウザの種類', 'お問い合わせを受け取るため') }}
+          {%- elif provider == 'formspree' -%}
+          {{ sent_row('Formspree, Inc.（Formspree、米国）', 'フォームを送信したときだけ：フォームに入力した内容、IP アドレス、ブラウザの種類', 'お問い合わせを受け取り、運営者にメールで知らせるため') }}
+          {%- elif provider == 'google' -%}
+          {{ sent_row('Google LLC（Google フォーム、米国）', 'お問い合わせのページを開いたとき：IP アドレス、ブラウザの種類、Cookie などの識別子。送信したとき：フォームに入力した内容', 'フォームを表示し、お問い合わせを受け取るため') }}
+          {%- endif %}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="privacy-3">3. Cookie とアクセス解析</h2>
+    {% if provider == 'google' %}
+    <p>運営者は、このサイトで、アクセス解析や広告のための Cookie を使っていません。入力した内容を、お使いの端末に保存することもありません。ただし、お問い合わせのページに置いた Google フォームの枠の中では、Google が Cookie を使うことがあります。</p>
+    {% else %}
+    <p>このサイトでは、アクセス解析や広告のための Cookie を使っていません。入力した内容を、お使いの端末に保存することもありません。</p>
+    {% endif %}
+
+    <h2 id="privacy-4">4. コンサルティングでお預かりするデータ</h2>
+    <p>コンサルティングのために施設からお預かりするデータは、ご依頼の分析にだけ使います。扱いの決まりは、ご依頼のときに個別に取り決めます。考え方は、<a href="consulting.html#consulting-data">コンサルティングのページの「使うデータと、その扱い」</a>に書いています。</p>
+
+    <h2 id="privacy-5">5. 安全管理と、ご自分の情報についてのお問い合わせ</h2>
+    <p>お問い合わせでいただいた情報は、運営者 {{ cfg.owner.name }} が、ひとりで扱います（住所は、お求めに応じて遅滞なくお知らせします）。画面のロックをかけた端末と、2段階認証で守ったアカウントだけで扱います。</p>
+    <p>ご自分の情報の開示、訂正、利用の停止、削除のご希望や、扱いについての苦情は、<a href="contact.html">お問い合わせ</a>からお知らせください。ご本人であることを確かめたうえで、お答えします。</p>
+
+    <h2 id="privacy-6">6. 外部のサイトへのリンク</h2>
+    <p>このサイトからリンクしている外部のサイト（介護施設さがし、ココナラ、note、X など）での情報の扱いは、それぞれのサイトの方針に従います。</p>
+
+    <h2 id="privacy-7">7. 改定</h2>
+    <p>このポリシーは、必要に応じて改定し、このページでお知らせします。</p>
+    <p class="prose__sign">制定：{{ site.val('privacy.effective_date') }}<br>運営者：{{ cfg.site.name }}　{{ cfg.owner.name }}</p>
+  </div>
+</section>
+{% endblock %}

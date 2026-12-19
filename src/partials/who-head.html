@@ -1,0 +1,7 @@
+{#- 運営者・教える人の、名前の行。アイコンが決まっていれば、名前の左に小さく出す。 -#}
+<div class="who__head">
+  {% if site.is_set('owner.photo') %}
+  <img class="who__icon" src="{{ root }}assets/img/{{ cfg.owner.photo }}" alt="" width="72" height="72" loading="lazy" decoding="async">
+  {% endif %}
+  <p class="who__name">{{ cfg.owner.name }}<span class="who__kana">{{ cfg.owner.kana }}</span></p>
+</div>

@@ -1,0 +1,160 @@
+/* Katan サイトの動き：スマホのメニューと、お問い合わせフォーム。
+   JavaScript が動かないときも、メニューは並んで表示され、フォームはそのまま送れます。 */
+(function () {
+  'use strict';
+  var doc = document;
+
+  /* ---- スマホのメニュー ---- */
+  var toggle = doc.querySelector('.nav-toggle');
+  var nav = doc.getElementById('site-nav');
+  if (toggle && nav) {
+    var label = toggle.querySelector('.nav-toggle__label');
+    var setOpen = function (open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      if (label) label.textContent = open ? '閉じる' : 'メニュー';
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    window.matchMedia('(min-width: 860px)').addEventListener('change', function () { setOpen(false); });
+  }
+
+  /* ---- お問い合わせフォーム ---- */
+  var form = doc.getElementById('contact-form');
+  var api = { setTopic: function () {} };
+  if (form) {
+    var status = doc.getElementById('contact-status');
+    var done = doc.getElementById('contact-done');
+    var hint = doc.getElementById('contact-message-hint');
+    var defaultHint = hint.textContent;
+    var HINTS = {
+      report: '施設の所在地（市区町村まで）をお書きください。気になっていること（入居のご案内、採用、人の配置など）があれば、あわせてどうぞ。',
+      consulting: 'いまお困りのことや、分析してみたいデータを、分かる範囲でお書きください。',
+      tutoring: '相談したい内容（学びたいこと、お使いのソフト、締め切りなど）をお書きください。お申し込みは、ココナラで受け付けています。',
+      other: 'ご用件をお書きください。'
+    };
+    var MESSAGES = {
+      topic: 'ご用件を選んでください。',
+      name: 'お名前を入力してください。',
+      email: 'メールアドレスを入力してください。',
+      emailForm: 'メールアドレスの形を確かめてください（例：name@example.com）。',
+      message: 'お問い合わせの内容を入力してください。',
+      consent: 'プライバシーポリシーをお読みのうえ、チェックを入れてください。'
+    };
+
+    var checkedTopic = function () { return form.querySelector('input[name="topic"]:checked'); };
+    var updateHint = function () {
+      var c = checkedTopic();
+      hint.textContent = c && HINTS[c.dataset.topic] ? HINTS[c.dataset.topic] : defaultHint;
+    };
+    api.setTopic = function (key) {
+      var input = form.querySelector('input[name="topic"][data-topic="' + String(key).replace(/[^a-z-]/g, '') + '"]');
+      if (input) { input.checked = true; updateHint(); }
+    };
+    form.addEventListener('change', function (e) {
+      if (e.target.name === 'topic') updateHint();
+    });
+    try {
+      var asked = new URLSearchParams(window.location.search).get('topic');
+      if (asked) api.setTopic(asked);
+    } catch (e) { /* 古いブラウザでは何もしない */ }
+
+    /* 入力の確かめ。足りない所に、その場で理由を出す。 */
+    var showError = function (key, control, text) {
+      var box = doc.getElementById('contact-' + key + '-error');
+      if (!box) return;
+      var described = (control.getAttribute('aria-describedby') || '').split(' ').filter(function (id) {
+        return id && id !== box.id;
+      });
+      if (text) {
+        box.textContent = text;
+        box.hidden = false;
+        control.setAttribute('aria-invalid', 'true');
+        described.push(box.id);
+      } else {
+        box.textContent = '';
+        box.hidden = true;
+        control.removeAttribute('aria-invalid');
+      }
+      if (described.length) control.setAttribute('aria-describedby', described.join(' '));
+      else control.removeAttribute('aria-describedby');
+    };
+    var validate = function () {
+      var f = form.elements;
+      var firstTopic = form.querySelector('input[name="topic"]');
+      var email = f.email.value.trim();
+      var checks = [
+        ['topic', firstTopic, checkedTopic() ? '' : MESSAGES.topic],
+        ['name', f.name, f.name.value.trim() ? '' : MESSAGES.name],
+        ['email', f.email, !email ? MESSAGES.email : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : MESSAGES.emailForm)],
+        ['message', f.message, f.message.value.trim() ? '' : MESSAGES.message],
+        ['consent', f.consent, f.consent.checked ? '' : MESSAGES.consent]
+      ];
+      var bad = [];
+      checks.forEach(function (c) {
+        showError(c[0], c[1], c[2]);
+        if (c[2]) bad.push(c[1]);
+      });
+      return bad;
+    };
+
+    form.noValidate = true;
+    form.addEventListener('input', function (e) {
+      if (e.target.getAttribute && e.target.getAttribute('aria-invalid') === 'true') validate();
+    });
+    form.addEventListener('change', function () {
+      if (form.querySelector('[aria-invalid="true"]')) validate();
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = validate();
+      if (bad.length) {
+        status.textContent = '入力を確かめてほしい所が' + bad.length + 'つあります。';
+        bad[0].focus();
+        return;
+      }
+      if (form.dataset.mode !== 'send') {
+        status.textContent = 'プレビューのため、送信はしていません。公開したサイトでは、ここから送信できます。';
+        return;
+      }
+      var button = form.querySelector('button[type="submit"]');
+      var topic = checkedTopic();
+      form.elements._subject.value = '【Katan】' + (topic ? topic.value : 'お問い合わせ');
+      button.disabled = true;
+      status.textContent = '送信しています…';
+      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (res) {
+          if (res.ok) {
+            form.hidden = true;
+            done.hidden = false;
+            done.focus();
+            return;
+          }
+          /* サービス側が追加の確認（画像認証など）を求めたときは、ふつうの送信に切り替える。
+             ブラウザがサービスのページへ移り、そこで確認と送信が行われる。 */
+          form.submit();
+        })
+        .catch(function () {
+          button.disabled = false;
+          /* フォームのほかの方法（X の DM など）は、ページ側が data-other-ways で渡す。無ければ案内しない。 */
+          var other = form.dataset.otherWays || '';
+          status.textContent = '送信できませんでした。時間をおいてもう一度お試し' +
+            (other ? 'いただくか、' + other + 'でお知らせください。' : 'ください。');
+        });
+    });
+  }
+
+  window.KatanSite = api;
+})();

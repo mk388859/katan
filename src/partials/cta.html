@@ -1,0 +1,10 @@
+{#- ページの終わりに置く、お問い合わせへの案内。 -#}
+<section class="cta" aria-labelledby="{{ page.id }}-cta">
+  <div class="wrap cta__grid">
+    <div class="cta__text">
+      <h2 id="{{ page.id }}-cta" class="cta__title">{{ cta_title | default('ご相談・ご質問は、こちらから。') }}</h2>
+      <p>{{ cta_text | default(site.ways_text() ~ 'で受け付けています。無料の簡易レポートのご依頼も、ここからどうぞ。個人で運営しているため、お返事に数日いただくことがあります。') }}</p>
+    </div>
+    <p class="cta__action"><a class="btn btn--primary btn--lg" href="{{ cta_href | default('contact.html') }}">{{ cta_label | default('お問い合わせへ') }}</a></p>
+  </div>
+</section>

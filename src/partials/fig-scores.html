@@ -1,0 +1,16 @@
+{#- 介護施設さがし：5つの点数のイメージ。数値は「点数の付け方」のページの計算例と同じ。 -#}
+{%- set rows = [('地域', 80), ('費用', 60), ('介護度', 70), ('医療', 100), ('介護の質', 50)] -%}
+<figure class="plate plate--sample">
+  <p class="plate__tag">画面のイメージ</p>
+  <p class="scores__name">施設A<span>（架空の例）</span></p>
+  <dl class="meters">
+    {% for name, v in rows %}
+    <div class="meter">
+      <dt>{{ name }}</dt>
+      <dd><span class="meter__track"><span class="meter__fill" style="--v:{{ v }}"></span></span><span class="meter__num">{{ v }}<span class="sr-only">点</span></span></dd>
+    </div>
+    {% endfor %}
+  </dl>
+  <p class="scores__total"><span>総合点</span><b>72</b><span>点（5つの平均）</span></p>
+  <figcaption>「介護施設さがし」の「点数の付け方」にある計算の例を、図にしたものです。重視する項目を選ぶと、その項目を2倍、3倍に数えて平均します。</figcaption>
+</figure>

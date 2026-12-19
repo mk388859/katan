@@ -1,0 +1,47 @@
+{#- コンサルティング：簡易レポートの見本（半径5kmの同じ種類の施設）。地域と数値は架空。 -#}
+<figure class="plate plate--sample">
+  <p class="plate__tag">見本</p>
+  <div class="area">
+    <svg class="viz area__map" viewBox="0 0 340 300" role="img" aria-labelledby="fig-area-title fig-area-desc">
+      <title id="fig-area-title">簡易レポートの図の見本：半径5kmの中の同じ種類の施設</title>
+      <desc id="fig-area-desc">中心に貴施設があり、半径5kmの円の中に同じ種類の施設が8件、円の外に4件ある。架空の地域の例。</desc>
+      <circle class="viz-grid" cx="160" cy="150" r="56"/>
+      <circle class="viz-ref" cx="160" cy="150" r="112"/>
+      <g class="viz-dot viz-dot--out">
+        <circle cx="227.2" cy="33.6" r="5"><title>範囲の外の施設（6.0km）</title></circle>
+        <circle cx="28.3" cy="161.5" r="5"><title>範囲の外の施設（5.9km）</title></circle>
+        <circle cx="230.6" cy="272.2" r="5"><title>範囲の外の施設（6.3km）</title></circle>
+        <circle cx="71.7" cy="263" r="5"><title>範囲の外の施設（6.4km）</title></circle>
+      </g>
+      <g class="viz-dot viz-dot--peer">
+        <circle cx="180.6" cy="132.7" r="5"><title>同じ種類の施設（1.2km、定員100人）</title></circle>
+        <circle cx="143.9" cy="105.8" r="5"><title>同じ種類の施設（2.1km、定員80人）</title></circle>
+        <circle cx="96.9" cy="173" r="5"><title>同じ種類の施設（3.0km、定員60人）</title></circle>
+        <circle cx="187.6" cy="225.8" r="5"><title>同じ種類の施設（3.6km、定員90人）</title></circle>
+        <circle cx="253" cy="125.1" r="5"><title>同じ種類の施設（4.3km、定員54人）</title></circle>
+        <circle cx="210.4" cy="179.1" r="5"><title>同じ種類の施設（2.6km、定員108人）</title></circle>
+        <circle cx="70.8" cy="98.5" r="5"><title>同じ種類の施設（4.6km、定員70人）</title></circle>
+        <circle cx="146.2" cy="187.9" r="5"><title>同じ種類の施設（1.8km、定員50人）</title></circle>
+      </g>
+      <g class="viz-subject">
+        <circle class="viz-subject__ring" cx="160" cy="150" r="12"/>
+        <circle class="viz-subject__dot" cx="160" cy="150" r="6"><title>貴施設（定員80人）</title></circle>
+      </g>
+      <text class="viz-t viz-t--ink" x="141" y="154.5" text-anchor="end">貴施設</text>
+      <text class="viz-t" x="160" y="30" text-anchor="middle">半径5km</text>
+    </svg>
+    <div class="area__side">
+      <ul class="keys" aria-hidden="true">
+        <li class="key key--subject">貴施設</li>
+        <li class="key key--peer">同じ種類の施設</li>
+        <li class="key key--out">半径の外</li>
+      </ul>
+      <dl class="readout">
+        <div><dt>半径5kmの同じ種類の施設</dt><dd>8<span>件</span></dd></div>
+        <div><dt>その定員の合計</dt><dd>612<span>人</span></dd></div>
+        <div><dt>圏内の75歳以上の人口（2025年から2040年の推計）</dt><dd>18<span>%増</span></dd></div>
+      </dl>
+    </div>
+  </div>
+  <figcaption>簡易レポートに載せる図の例です。地域と数値は架空のものです。</figcaption>
+</figure>

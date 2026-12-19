@@ -1,0 +1,188 @@
+{% extends "layout.html" %}
+{% set title = "介護施設向けコンサルティング｜Katan" %}
+{% set description = "国の公開データと施設のデータを組み合わせて、介護施設の強みを数字で示すこと、人の配置を見直すことをお手伝いします。はじめの簡易レポートは無料です。" %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="consulting-title">
+  <div class="wrap page-head__grid">
+    <div class="page-head__text">
+      <p class="eyebrow">介護施設の方へ</p>
+      <h1 id="consulting-title" class="page-head__title"><span class="ph">介護施設の強みを、</span><span class="ph">数字で示す。</span></h1>
+      <p class="lead">国が公開しているデータと、施設がお持ちのデータを組み合わせて、強みを数字にして伝えること、人の配置を見直すことをお手伝いします。はじめの簡易レポートは無料です。</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="contact.html?topic=report">無料の簡易レポートを相談する</a>
+        <a class="btn btn--ghost" href="#consulting-flow">進め方と料金</a>
+      </div>
+    </div>
+    <div class="page-head__figure">
+      {% include "partials/fig-rewrite.html" %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="consulting-when">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="consulting-when" class="section__title">こんなときに</h2>
+    </header>
+    <ul class="split__body ticks">
+      <li>入居のご案内や採用の資料で、ほかの施設との違いを数字で説明したい。</li>
+      <li>職員の配置やシフトが、利用者の状況に合っているかを確かめたい。</li>
+      <li>記録やデータはたまっているのに、まとめて読み解く時間がない。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="consulting-what">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="consulting-what" class="section__title">お手伝いできること</h2>
+      <p class="section__intro">ご相談の中心は、次の2つです。どちらか一方だけでも承ります。{{ site.check('report-contents') }}</p>
+    </header>
+
+    <div class="feature">
+      <div class="feature__text">
+        <h3 class="feature__title">強みを数字にして、伝える</h3>
+        <p>「家庭的な雰囲気」「手厚い介護」といった言葉は、多くの施設の案内に並びます。同じ内容でも、数字と、比べる相手があると、伝わり方が変わります。</p>
+        <p>まず公開データで、地域の中での立ち位置を確かめます。次に施設のデータで裏づけて、入居のご案内や採用の資料に使える形にまとめます。</p>
+      </div>
+      <div class="feature__figure">
+        {% include "partials/fig-area.html" %}
+      </div>
+    </div>
+
+    <div class="feature feature--flip">
+      <div class="feature__text">
+        <h3 class="feature__title">人の配置を見直す</h3>
+        <p>勤務表や介助の記録などから、時間帯ごとに、必要な人手と実際の配置を並べて見えるようにします。</p>
+        <p>足りない時間帯と余裕のある時間帯が分かると、いまの人数のまま組み替える案を考えられます。案は、根拠の数字と一緒にお出しします。</p>
+      </div>
+      <div class="feature__figure">
+        {% include "partials/fig-staffing.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="consulting-flow" aria-labelledby="consulting-flow-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="consulting-flow-title" class="section__title">進め方と料金</h2>
+      <p class="section__intro">はじめは無料の簡易レポートです。その先に進むかどうかは、内容をご覧になってから決めていただけます。{{ site.check('pricing') }}</p>
+    </header>
+    <ol class="steps steps--detail">
+      <li class="step">
+        <p class="step__name">簡易レポート</p>
+        <p class="step__price">無料</p>
+        <p class="step__desc">公開データだけで、地域の中での立ち位置を整理します。</p>
+        <dl class="step__facts">
+          <div><dt>使うデータ</dt><dd>公開データだけ</dd></div>
+          <div><dt>ご用意いただくもの</dt><dd>施設名と所在地</dd></div>
+          <div><dt>内容の例</dt><dd>周辺の同じ種類の施設の数と定員、地域の高齢者人口の見通し</dd></div>
+        </dl>
+      </li>
+      <li class="step">
+        <p class="step__name">内部データ分析レポート</p>
+        <p class="step__price">{{ cfg.pricing.report_from }}</p>
+        <p class="step__desc">施設のデータを組み合わせて、強みと課題を数字で示します。</p>
+        <dl class="step__facts">
+          <div><dt>使うデータ</dt><dd>公開データと、施設の内部データ</dd></div>
+          <div><dt>ご用意いただくもの</dt><dd>分析に使うデータ（内容はご相談のうえ決めます）</dd></div>
+          <div><dt>料金</dt><dd>内容とデータの量で変わります。はじめにお見積りをお出しします。</dd></div>
+        </dl>
+      </li>
+      <li class="step">
+        <p class="step__name">顧問（月ごとの確認と提案）</p>
+        <p class="step__price step__price--text">料金はご相談</p>
+        <p class="step__desc">毎月の数字を追い、変化の読み取りと改善の案をお伝えします。</p>
+        <dl class="step__facts">
+          <div><dt>使うデータ</dt><dd>毎月の内部データ</dd></div>
+          <div><dt>内容</dt><dd>月ごとの数字の確認と、改善の提案</dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="consulting-data">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="consulting-data" class="section__title">使うデータと、その扱い</h2>
+    </header>
+    <div class="duo">
+      <div>
+        <h3>公開データ</h3>
+        <ul class="plain">
+          <li>厚生労働省「介護サービス情報公表システム」のオープンデータ（CC BY 4.0）</li>
+          <li>国土交通省「国土数値情報」</li>
+        </ul>
+        <p>レポートには、使ったデータの名前と時点、加工の方法を書きます。</p>
+      </div>
+      <div>
+        <h3>施設からお預かりするデータ {{ site.check('data-handling') }}</h3>
+        <ul class="plain">
+          <li>利用者や職員のお名前など、個人が分かる情報は、取り除いた形でお預かりします。</li>
+          <li>ご依頼の分析のためだけに使います。同意なく第三者に渡すことはありません。</li>
+          <li>研究（論文などを含みます）に使うことはありません。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="consulting-promise">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="consulting-promise" class="section__title">お約束</h2>
+    </header>
+    <dl class="split__body promises">
+      <div>
+        <dt>「介護施設さがし」とは切り離しています</dt>
+        <dd>ご契約があってもなくても、「介護施設さがし」の点数や並び順は変わりません。{{ site.check('neutral') }}</dd>
+      </div>
+      <div>
+        <dt>大学院での研究とは切り離しています</dt>
+        <dd>Katan は個人の事業です。研究で使っているデータや、その分析の結果は使いません。</dd>
+      </div>
+      <div>
+        <dt>分析は、判断の材料です</dt>
+        <dd>入居率や採用の結果を保証するものではありません。公開データは施設の届出にもとづくため、誤りや古い情報が含まれることがあります。分かっている限界は、レポートに書きます。</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="consulting-faq">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="consulting-faq" class="section__title">よくある質問</h2>
+      {% if preview %}<p>{{ site.check('faq') }}</p>{% endif %}
+
+    </header>
+    <div class="split__body faq">
+      <details>
+        <summary>簡易レポートだけの依頼でも構いませんか。</summary>
+        <p>はい。内容をご覧になってから、その先を決めていただけます。</p>
+      </details>
+      <details>
+        <summary>簡易レポートには、何を用意すればよいですか。</summary>
+        <p>施設名と所在地だけで作れます。公開データだけを使うので、施設のデータをご用意いただく必要はありません。</p>
+      </details>
+      <details>
+        <summary>内部データは、どんな形で渡せばよいですか。</summary>
+        <p>Excel や CSV など、いまお使いの形のままで構いません。必要な項目は、ご相談の内容に合わせてお伝えします。</p>
+      </details>
+      <details>
+        <summary>遠方の施設でも依頼できますか。</summary>
+        <p>はい。やり取りはメールとオンラインの打ち合わせで行うため、全国からご依頼いただけます。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% set cta_title = "まずは、無料の簡易レポートから。" %}
+{% set cta_text = "施設名と所在地を添えて、お問い合わせください。個人で運営しているため、お返事に数日いただくことがあります。" %}
+{% set cta_label = "簡易レポートを相談する" %}
+{% set cta_href = "contact.html?topic=report" %}
+{% include "partials/cta.html" %}
+{% endblock %}

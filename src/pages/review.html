@@ -1,0 +1,79 @@
+{% extends "layout.html" %}
+{% set title = "確認リスト（プレビュー用）｜Katan" %}
+{% set description = "公開の前に決めること、確かめることの一覧です。" %}
+
+{% block main %}
+<section class="page-head page-head--plain" aria-labelledby="review-title">
+  <div class="wrap">
+    <p class="eyebrow">プレビューだけのページ</p>
+    <h1 id="review-title" class="page-head__title">確認リスト</h1>
+    <p class="lead">{% if check_rows %}公開の前に決めることと、内容を確かめていただきたい所をまとめました。{% else %}まだ決まっていないことをまとめました。{% endif %}このページは、公開用のサイトには入りません。</p>
+  </div>
+</section>
+
+<section class="section section--first" aria-labelledby="review-todo">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="review-todo" class="section__title">まだ決まっていないこと（{{ todo_rows | length }}件）</h2>
+      {% if todo_rows %}
+      <p class="section__intro">ページの中では <span class="todo">未定</span> と出ています。決まったら site.config.toml に書くと、全部のページに入ります。1つでも残っていると、公開用のサイトは作れないようにしてあります。</p>
+      {% else %}
+      <p class="section__intro">決まっていない項目は、ありません。公開用のサイトを作れます。</p>
+      {% endif %}
+    </header>
+    {% if todo_rows %}
+    <div class="table-wrap">
+      <table class="table table--stack" role="table" aria-label="まだ決まっていないこと">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">決めること</th><th scope="col" role="columnheader">出ているページ</th></tr></thead>
+        <tbody role="rowgroup">
+          {% for row in todo_rows %}
+          <tr role="row">
+            <th scope="row" role="rowheader">{{ row.label }}</th>
+            <td role="cell" data-label="出ているページ">{% if row.everywhere %}全部のページ（フッターなど）{% else %}{% for p in row.pages %}<a href="{{ p.file }}">{{ p.label }}</a>{% if not loop.last %}、{% endif %}{% endfor %}{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if check_rows %}
+<section class="section section--rule" aria-labelledby="review-check">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="review-check" class="section__title">内容を確かめていただきたい所（{{ check_rows | length }}件）</h2>
+      <p class="section__intro">ページの中では <span class="pv-check pv-check--sample">確認</span> の目印を付けています。事業の概要や公開中のサイトをもとに書いた案なので、事実と違う所、載せたくない所があれば、お知らせください。</p>
+    </header>
+    <ol class="review-list">
+      {% for row in check_rows %}
+      <li class="review-item" id="review-{{ row.id }}">
+        <p class="review-item__no"><span class="pv-check pv-check--sample">確認{{ row.number }}</span></p>
+        <div class="review-item__body">
+          <h3 class="review-item__title">{{ row.title }}{% if row.new %}<span class="pv-new">あとから追加</span>{% endif %}</h3>
+          <p>{{ row.detail }}</p>
+          {% if row.pages %}
+          <p class="review-item__where">目印のあるページ：{% for p in row.pages %}<a href="{{ p.file }}#chk-{{ p.id }}-{{ row.id }}">{{ p.label }}</a>{% if not loop.last %}、{% endif %}{% endfor %}</p>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--rule" aria-labelledby="review-pages">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="review-pages" class="section__title">ページの一覧</h2>
+    </header>
+    <ul class="split__body linklist linklist--plain">
+      {% for p in pages.values() %}
+      <li><a class="link-arrow" href="{{ p.file }}">{{ p.label }}{% if p.id == 'notfound' %}（URL をまちがえたときに出るページ）{% endif %}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

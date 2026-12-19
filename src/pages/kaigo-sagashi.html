@@ -1,0 +1,119 @@
+{% extends "layout.html" %}
+{% set ks = cfg.links.kaigo_sagashi %}
+{% set title = "介護施設さがしの紹介｜Katan" %}
+{% set description = "「介護施設さがし」は、全国の介護施設・高齢者向け住宅" ~ cfg.kaigo_sagashi.count ~ "件から、条件に合って入れる施設を点数の高い順に並べる無料のサイトです。Katan が運営しています。" %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="kaigo-sagashi-title">
+  <div class="wrap page-head__grid">
+    <div class="page-head__text">
+      <p class="eyebrow">施設を探すご家族・ケアマネジャーの方へ</p>
+      <h1 id="kaigo-sagashi-title" class="page-head__title"><span class="ph">入れる施設を、</span><span class="ph">点数の高い順に。</span></h1>
+      <p class="lead">「介護施設さがし」は、全国の介護施設・高齢者向け住宅{{ cfg.kaigo_sagashi.count }}件から、条件に合って入れる施設を選び、点数の高い順に並べる無料のサイトです。Katan が運営しています。{{ site.check('service-name') }}</p>
+      <div class="btn-row">
+        {{ site.ext_link('links.kaigo_sagashi', '介護施設さがしを開く', 'btn btn--primary') }}
+        <a class="btn btn--ghost" href="#kaigo-sagashi-scores">5つの点数を見る</a>
+      </div>
+    </div>
+    <div class="page-head__figure">
+      <dl class="bigfacts">
+        <div><dt>掲載している施設</dt><dd>{{ cfg.kaigo_sagashi.count }}<span>件</span></dd></div>
+        <div><dt>対象の地域</dt><dd>47<span>都道府県</span></dd></div>
+        <div><dt>利用料・掲載料</dt><dd class="bigfacts__text">どちらも無料</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="kaigo-sagashi-how">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="kaigo-sagashi-how" class="section__title">使い方</h2>
+    </header>
+    <ol class="steps">
+      <li class="step">
+        <p class="step__name">探す場所を決める</p>
+        <p class="step__desc">自宅や、面会に通いやすい駅・職場の近くなど。地図を押して選べます。</p>
+      </li>
+      <li class="step">
+        <p class="step__name">入居する方のことを入れる</p>
+        <p class="step__desc">要介護度や予算など。制度の上で入れない施設は、先に外します。</p>
+      </li>
+      <li class="step">
+        <p class="step__name">大事にしたいことを選ぶ</p>
+        <p class="step__desc">近さ・費用・医療・介護の質のどれを重く見るかで、並び順が変わります。</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="kaigo-sagashi-scores" aria-labelledby="kaigo-sagashi-scores-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="kaigo-sagashi-scores-title" class="section__title">5つの点数で並べます</h2>
+      <p class="section__intro">入れる施設を、地域・費用・介護度・医療・介護の質の5つで0〜100点に採点し、その平均（総合点）の高い順に並べます。</p>
+    </header>
+    <div class="feature">
+      <div class="feature__text">
+        <dl class="deflist">
+          <div><dt>地域</dt><dd>探す場所の中心に近いほど、高い点になります。</dd></div>
+          <div><dt>費用</dt><dd>月額の目安が予算に収まるほど、高い点になります。</dd></div>
+          <div><dt>介護度</dt><dd>要介護度が近い入居者の割合が高いほど、高い点になります。</dd></div>
+          <div><dt>医療</dt><dd>必要な医療に対応していれば100点です。</dd></div>
+          <div><dt>介護の質</dt><dd>公表されている取り組みと職員の体制を、同じ種類の施設どうしで比べた順位です。</dd></div>
+        </dl>
+        <p class="aside">点数は、入力した条件との合い具合の目安です。ケアの良し悪しを直接はかったものではありません。見学や面談で、ご自身の目で確かめてください。</p>
+        <p>{{ site.href(ks ~ 'method.html', '点数の付け方をくわしく読む', 'link-ext') }}</p>
+      </div>
+      <div class="feature__figure">
+        {% include "partials/fig-scores.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="kaigo-sagashi-policy">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="kaigo-sagashi-policy" class="section__title">運営の方針</h2>
+    </header>
+    <div class="split__body">
+      <ul class="ticks">
+        <li>施設からの掲載料は、いただいていません。</li>
+        <li>広告や施設からの依頼で、順位が変わることはありません。</li>
+        <li>入力した条件は、お使いの端末の中だけで計算し、運営者には送りません。</li>
+        <li>どの施設を外し、どう点を付けるかを、すべて公開しています。</li>
+      </ul>
+      <p class="aside">Katan は介護施設向けのコンサルティングも行っていますが、ご契約があってもなくても、点数や並び順は変わりません。{{ site.check('neutral') }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="kaigo-sagashi-data">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="kaigo-sagashi-data" class="section__title">データの出どころ</h2>
+    </header>
+    <div class="split__body">
+      <p>施設の情報は、厚生労働省「介護サービス情報公表システム」の公表情報と、同システムのオープンデータ（CC BY 4.0）をもとに、計算・加工したものです。駅の位置は、国土交通省「国土数値情報（鉄道データ）」（CC BY 4.0）を加工しています。</p>
+      <p>施設が公表システムに記入した内容にもとづくため、記入の誤りや古い情報が含まれることがあります。</p>
+      <p class="btn-row">
+        {{ site.href(ks ~ 'guide.html', '施設の選び方ガイド', 'link-ext') }}
+        {{ site.href(ks ~ 'about.html', '運営者・お問い合わせ', 'link-ext') }}
+      </p>
+    </div>
+  </div>
+</section>
+
+{% set cta_title = "介護施設さがしを使ってみる" %}
+{% set cta_text = "どなたでも無料で使えます。掲載内容の誤りのお知らせや、施設の方からの訂正・削除のお申し出は、介護施設さがしの「運営者・お問い合わせ」のページからお願いします。" %}
+<section class="cta" aria-labelledby="kaigo-sagashi-cta">
+  <div class="wrap cta__grid">
+    <div class="cta__text">
+      <h2 id="kaigo-sagashi-cta" class="cta__title">{{ cta_title }}</h2>
+      <p>{{ cta_text }}</p>
+    </div>
+    <p class="cta__action">{{ site.ext_link('links.kaigo_sagashi', '介護施設さがしを開く', 'btn btn--primary btn--lg') }}</p>
+  </div>
+</section>
+{% endblock %}

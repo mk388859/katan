@@ -1,0 +1,50 @@
+# main ブランチに push すると、サイトを作って GitHub Pages に公開します。
+# はじめに 1 回だけ、リポジトリの Settings → Pages → Build and deployment の
+# Source を「GitHub Actions」にしてください。
+#
+# site.config.toml に未定の項目（""）が残っていると、ビルドの段階で止まり、公開されません。
+name: サイトを公開する
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 公開が重なったときは、あとから来たものを待たせる
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: サイトを作る
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 必要なものを入れる
+        run: pip install -r requirements.txt
+      - name: 公開用のサイトを作る
+        run: python build.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    name: 公開する
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,5 @@
+# サイトを作る（build.py）のに必要なもの
+Jinja2>=3.1,<4
+
+# 画像を作り直すとき（tools/make_map.py, tools/make_icons.py）だけ必要なもの:
+#   pip install pillow numpy
