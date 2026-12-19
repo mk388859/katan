@@ -15,6 +15,7 @@ import argparse
 import datetime
 import hashlib
 import json
+import re
 import shutil
 import sys
 import tomllib
@@ -54,13 +55,27 @@ CONFIG_LABELS = {
     "owner.career": "経歴（載せる内容）",
     "privacy.effective_date": "プライバシーポリシーを定めた日（公開する日）",
     "pricing.tax_label": "料金の税の表記（税込か税別か）",
+    "analytics.ga4_id": "アクセス解析（Google アナリティクス）の測定 ID",
+    "ads.adsense_client": "広告（Google アドセンス）の番号",
+    "ads.slot": "広告ユニットの番号（アドセンスで広告ユニットを作ると決まります）",
 }
 
 # あとから足した設定の、書かれていないときの値（"-" は「載せない・使わない」）。
 # 古い site.config.toml のままでも作れるようにするためのもの。
 CONFIG_DEFAULTS = {
     "pricing": {"tax_label": "-"},
+    "analytics": {"ga4_id": "-"},
+    "ads": {"adsense_client": "-", "slot": "-", "pages": ["top", "tutoring", "kaigo-sagashi", "profile"]},
 }
+
+# 外部のサービスの番号の形。書きまちがいを、公開の前に見つけるためのもの。
+ID_FORMATS = {
+    "analytics.ga4_id": (r"G-[A-Z0-9]{4,}", '"G-" で始まる測定 ID（例: "G-AB12CD34EF"）'),
+    "ads.adsense_client": (r"ca-pub-\d{10,}", '"ca-pub-" で始まる番号（パブリッシャー ID が pub-123… なら "ca-pub-123…"）'),
+    "ads.slot": (r"\d{6,}", "数字だけの、広告ユニットの番号"),
+}
+# 広告の枠を置けるページ。フォームのあるお問い合わせ、プライバシーポリシー、404 には置かない。
+AD_PAGES = ("top", "consulting", "tutoring", "kaigo-sagashi", "profile")
 
 EXT_ICON = Markup(
     '<svg class="ico-ext" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">'
@@ -186,6 +201,19 @@ class Site:
             return ways[0] + ("か " if ways[1].startswith("X") else "か") + ways[1]
         return "".join(ways)
 
+    # ---- アクセス解析と広告
+    def ads_on(self) -> bool:
+        """広告（Google アドセンス）を使う設定か。"""
+        return self.is_set("ads.adsense_client")
+
+    def ads_live(self) -> bool:
+        """広告ユニットの番号まで決まっていて、広告を出せるか。"""
+        return self.ads_on() and self.is_set("ads.slot")
+
+    def ad_here(self) -> bool:
+        """いま作っているページに、広告の枠を置くか（広告を出せるかどうかは ads_live で見る）。"""
+        return self.state("ads.adsense_client") != "off" and self.page["id"] in self.get("ads.pages")
+
     def career(self) -> list[dict]:
         """経歴（「見出し｜内容」を 1 行に 1 つ）を、表にしやすい形にして返す。"""
         rows = []
@@ -257,6 +285,21 @@ def build(preview: bool, out: Path, config: Path) -> int:
     if provider not in ("", "-", "formspree", "google"):
         print(f'contact.form.provider は "formspree" か "google" にしてください（いまは "{provider}"）。', file=sys.stderr)
         return 1
+    for key, (pattern, hint) in ID_FORMATS.items():
+        section, name = key.split(".")
+        value = str(cfg[section][name]).strip()
+        if value not in ("", "-") and not re.fullmatch(pattern, value):
+            print(f'{key} は、{hint}を書いてください（いまは "{value}"）。使わないときは "-" です。', file=sys.stderr)
+            return 1
+    ad_pages = cfg["ads"]["pages"]
+    if not isinstance(ad_pages, list) or any(p not in AD_PAGES for p in ad_pages):
+        print("ads.pages に書けるのは " + "、".join(f'"{p}"' for p in AD_PAGES) + " だけです"
+              f"（いまは {ad_pages!r}）。", file=sys.stderr)
+        return 1
+    if str(cfg["ads"]["adsense_client"]).strip() == "-" and str(cfg["ads"]["slot"]).strip() not in ("", "-"):
+        print('ads.slot（広告ユニットの番号）があるのに、ads.adsense_client が "-" です。'
+              'アドセンスの番号も書いてください。', file=sys.stderr)
+        return 1
     # 文の中の {件数} は、介護施設さがしの掲載件数に置きかえる（件数を 1 か所で直せるように）
     count = cfg["kaigo_sagashi"]["count"]
     cfg["site"]["description"] = cfg["site"]["description"].replace("{件数}", count)
@@ -291,6 +334,7 @@ def build(preview: bool, out: Path, config: Path) -> int:
     versions = {
         "css": file_hash(assets / "css" / "site.css"),
         "js": file_hash(assets / "js" / "site.js"),
+        "analytics_js": file_hash(assets / "js" / "analytics.js"),
         "preview_css": file_hash(assets / "css" / "preview.css"),
         "preview_js": file_hash(assets / "js" / "preview.js"),
     }
@@ -307,6 +351,7 @@ def build(preview: bool, out: Path, config: Path) -> int:
         year=datetime.date.today().year,
         today=datetime.date.today(),
         ext_icon=EXT_ICON,
+        ad_pages=[p for p in PAGES if p["id"] in ad_pages],
         json_ld=json_ld(cfg, site_url) if site_url else "",
     )
     env.filters["comma"] = lambda n: f"{int(n):,}"
@@ -319,6 +364,12 @@ def build(preview: bool, out: Path, config: Path) -> int:
     if not site_url:
         site.page = pages_by_id["top"]
         site.todo(CONFIG_LABELS["site.url"])
+    for key in ("analytics.ga4_id", "ads.adsense_client", "ads.slot"):
+        if key == "ads.slot" and site.state("ads.adsense_client") == "off":
+            continue        # 広告を使わないなら、広告ユニットの番号はいらない
+        if site.state(key) == "todo":
+            site.page = pages_by_id["top"]
+            site.todo(CONFIG_LABELS[key])
 
     for page in PAGES:
         site.page = page
@@ -343,7 +394,8 @@ def build(preview: bool, out: Path, config: Path) -> int:
             used = [pages_by_id[p] for p, c in site.checks if c == check_id]
             check_rows.append({"id": check_id, "number": list(site.checks_def).index(check_id) + 1,
                                "title": body["title"], "detail": body["detail"], "pages": used,
-                               "new": bool(body.get("new")), "done": str(body.get("done") or "")})
+                               "new": bool(body.get("new")), "updated": bool(body.get("updated")),
+                               "done": str(body.get("done") or "")})
         html = env.get_template("pages/review.html").render(
             page=site.page, root="", todo_rows=todo_rows, check_rows=check_rows)
         (out / "review.html").write_text(html, encoding="utf-8")
@@ -353,6 +405,8 @@ def build(preview: bool, out: Path, config: Path) -> int:
     if not preview:
         (out / "assets" / "css" / "preview.css").unlink()
         (out / "assets" / "js" / "preview.js").unlink()
+    if preview or not site.is_set("analytics.ga4_id"):
+        (out / "assets" / "js" / "analytics.js").unlink()     # 解析は、公開用で測定 ID があるときだけ
     # サイトの一番上に置くもの（favicon.ico など）
     for f in (SRC / "static").iterdir():
         shutil.copy2(f, out / f.name)
@@ -376,6 +430,15 @@ def build(preview: bool, out: Path, config: Path) -> int:
     if not failed:
         mode = "プレビュー用" if preview else "公開用"
         print(f"{mode}のサイトを {out} に作りました（{len(PAGES) + (1 if preview else 0)} ページ）。")
+        if not preview:
+            ga = cfg["analytics"]["ga4_id"] if site.is_set("analytics.ga4_id") else "なし"
+            if site.ads_live():
+                ads = "あり（" + "、".join(p["label"] for p in PAGES if p["id"] in ad_pages) + "）"
+            elif site.ads_on():
+                ads = "準備中（広告ユニットの番号が無いので、広告は読み込みません）"
+            else:
+                ads = "なし"
+            print(f"アクセス解析: {ga}　／　広告: {ads}")
     if todo_rows:
         print(f"{'' if failed else chr(10)}未定の項目が {len(todo_rows)} 件あります:")
         for row in todo_rows:

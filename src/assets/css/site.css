@@ -1258,6 +1258,8 @@ p.btn-row { margin-top: 1.4em; }
   line-height: 1.5;
 }
 .prose h2:first-of-type { margin-top: 0; }
+.prose h3 { margin: 1.9em 0 .5em; }
+.prose .table-wrap + p { margin-top: 0; }
 .prose__sign { margin-top: 2em; color: var(--mute); font-size: .9375rem; }
 
 @media (max-width: 519px) {
@@ -1413,6 +1415,21 @@ textarea.input { min-height: 11em; resize: vertical; }
 
 @media (max-width: 859px) {
   .contact { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- 広告の枠 ----------
+   広告が入るまでは、高さも余白もない。入ったときだけ（site.js が .is-filled を付ける）、
+   「広告」の見出しと余白を出す。広告が返ってこなかった枠は、消す。 */
+.adbox__label { display: none; }
+.adbox ins.adsbygoogle { display: block; text-decoration: none; }
+.adbox ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+.adbox.is-filled { padding-block: clamp(28px, 4vw, 44px); }
+.adbox.is-filled .adbox__label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--mute);
+  font-size: .8125rem;
+  letter-spacing: .1em;
 }
 
 /* ---------- フッター ---------- */

@@ -52,7 +52,7 @@
       <li class="review-item{% if row.done %} review-item--done{% endif %}" id="review-{{ row.id }}">
         <p class="review-item__no"><span class="pv-check pv-check--sample">確認{{ row.number }}</span></p>
         <div class="review-item__body">
-          <h3 class="review-item__title">{{ row.title }}{% if row.done %}<span class="pv-done">確認済み</span>{% elif row.new %}<span class="pv-new">あとから追加</span>{% endif %}</h3>
+          <h3 class="review-item__title">{{ row.title }}{% if row.done %}<span class="pv-done">確認済み</span>{% elif row.updated %}<span class="pv-new">書きかえました</span>{% elif row.new %}<span class="pv-new">あとから追加</span>{% endif %}</h3>
           {% if row.done %}
           <p>{{ row.done }}</p>
           {% else %}

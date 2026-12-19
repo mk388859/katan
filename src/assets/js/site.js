@@ -1,4 +1,4 @@
-/* Katan サイトの動き：スマホのメニューと、お問い合わせフォーム。
+/* Katan サイトの動き：スマホのメニュー、お問い合わせフォーム、広告の枠。
    JavaScript が動かないときも、メニューは並んで表示され、フォームはそのまま送れます。 */
 (function () {
   'use strict';
@@ -155,6 +155,22 @@
         });
     });
   }
+
+  /* ---- 広告 ----
+     広告が入った枠にだけ、「広告」の見出しと余白を出す。入らなかった枠は、場所を取らない。
+     （枠は、広告ユニットの番号を設定した公開用のサイトにだけあります） */
+  doc.querySelectorAll('.adbox').forEach(function (box) {
+    var ad = box.querySelector('ins');
+    if (!ad) return;
+    var sync = function () {
+      var state = ad.getAttribute('data-ad-status');   /* アドセンスが、読み込みのあとに付ける */
+      box.classList.toggle('is-filled', state === 'filled' || state === 'unfill-optimized');
+    };
+    if (window.MutationObserver) {
+      new MutationObserver(sync).observe(ad, { attributes: true, attributeFilter: ['data-ad-status'] });
+    }
+    sync();
+  });
 
   window.KatanSite = api;
 })();

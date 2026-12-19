@@ -10,6 +10,10 @@
 {% if preview or page.id == 'notfound' %}
 <meta name="robots" content="noindex">
 {% endif %}
+{# 広告（Google アドセンス）。番号の持ち主であることを Google に示す印。プレビューには入れない #}
+{% if not preview and site.ads_on() %}
+<meta name="google-adsense-account" content="{{ cfg.ads.adsense_client }}">
+{% endif %}
 {% if canonical and page.id != 'notfound' %}
 <link rel="canonical" href="{{ canonical }}">
 <meta property="og:url" content="{{ canonical }}">
@@ -36,6 +40,10 @@
 <link rel="stylesheet" href="{{ root }}assets/css/site.css?v={{ versions.css }}">
 {% if preview %}
 <link rel="stylesheet" href="{{ root }}assets/css/preview.css?v={{ versions.preview_css }}">
+{% endif %}
+{# 広告の読み込みは、広告の枠を置くページだけ。広告ユニットの番号が決まるまでは、読み込まない #}
+{% if not preview and site.ads_live() and site.ad_here() %}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ cfg.ads.adsense_client }}" crossorigin="anonymous"></script>
 {% endif %}
 {% block head %}{% endblock %}
 </head>
@@ -68,6 +76,25 @@
 </header>
 <main id="main">
 {% block main %}{% endblock %}
+{% if site.ad_here() %}
+{% if preview %}
+{# プレビューでは広告を読み込まず、枠の場所だけを示す #}
+<div class="pv-adbox">
+  <div class="wrap">
+    <p><strong>広告の枠</strong>（プレビュー用の目印です）　{% if site.ads_live() %}公開したサイトでは、ここに「広告」と書いた枠で広告が出ます。{% else %}アドセンスの審査に通って、広告ユニットの番号を設定すると、公開したサイトのここに広告が出ます。それまでは、何も出ません。{% endif %}</p>
+  </div>
+</div>
+{% elif site.ads_live() %}
+{# 広告が入るまでは、高さも余白もない。入ったときだけ、site.js が「広告」の見出しと余白を出す #}
+<div class="adbox">
+  <div class="wrap">
+    <p class="adbox__label">広告</p>
+    <ins class="adsbygoogle" data-ad-client="{{ cfg.ads.adsense_client }}" data-ad-slot="{{ cfg.ads.slot }}" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</div>
+{% endif %}
+{% endif %}
 </main>
 <footer class="site-footer">
   <div class="wrap site-footer__grid">
@@ -107,6 +134,10 @@
   </div>
 </footer>
 <script src="{{ root }}assets/js/site.js?v={{ versions.js }}" defer></script>
+{# アクセス解析（Google アナリティクス）。公開用で、測定 ID があるときだけ #}
+{% if not preview and site.is_set('analytics.ga4_id') %}
+<script src="{{ root }}assets/js/analytics.js?v={{ versions.analytics_js }}" data-ga4-id="{{ cfg.analytics.ga4_id }}" defer></script>
+{% endif %}
 {% if preview %}
 <script src="{{ root }}assets/js/preview.js?v={{ versions.preview_js }}" defer></script>
 {% endif %}

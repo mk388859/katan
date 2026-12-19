@@ -98,6 +98,22 @@ a.pv-check:hover { background: var(--pv-bg); color: var(--pv-ink) !important; }
 .pv-hide .pv-check:not(.pv-check--sample) { display: none; }
 .pv-hide p:empty { display: none; }
 
+/* 広告の枠の場所（公開用のサイトでは、広告ユニットの番号を設定すると、ここに広告が出る） */
+.pv-adbox { padding-block: 24px; }
+.pv-adbox p {
+  max-width: none;
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 1.5px dashed var(--mute);
+  border-radius: 6px;
+  color: var(--mute);
+  font-size: .875rem;
+  line-height: 1.8;
+}
+.pv-adbox strong { color: var(--ink); }
+.pv-hide .pv-adbox { display: none; }
+
 /* 確認リストのページ */
 .review-list { list-style: none; padding: 0; border-top: 2px solid var(--rule); }
 .review-item {

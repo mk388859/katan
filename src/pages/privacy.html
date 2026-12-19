@@ -3,6 +3,10 @@
 {% set description = "Katan のサイトでの、お問い合わせの情報などの扱いについて説明します。" %}
 {% set form_state = site.state('contact.form.provider') %}
 {% set provider = cfg.contact.form.provider %}
+{# アクセス解析と広告。使わない設定（"-"）のときは、説明ごと出さない。広告は、広告ユニットの番号が決まるまで「準備中」 #}
+{% set ga = site.state('analytics.ga4_id') != 'off' %}
+{% set ads = site.state('ads.adsense_client') != 'off' %}
+{% set ads_live = site.ads_live() %}
 
 {% block main %}
 <section class="page-head page-head--plain" aria-labelledby="privacy-title">
@@ -40,15 +44,65 @@
           {%- elif provider == 'google' -%}
           {{ sent_row('Google LLC（Google フォーム、米国）', 'お問い合わせのページを開いたとき：IP アドレス、ブラウザの種類、Cookie などの識別子。送信したとき：フォームに入力した内容', 'フォームを表示し、お問い合わせを受け取るため') }}
           {%- endif %}
+          {% if ga -%}
+          {{ sent_row('Google LLC（Google アナリティクス、米国）', 'Cookie（_ga など）の識別子、IP アドレス（おおよその地域を推定するためだけに使われ、保存されません）、開いたページ（「?」と「#」より後ろは除きます）とその前のページ、端末・ブラウザ・画面の大きさ・言語、ページを下まで読んだか、外部のサイトへのリンクを押したときの行き先', '何人がどのページを見ているかなど、このサイトの使われ方を知って、改善するため') }}
+          {%- endif %}
+          {% if ads -%}
+          {{ sent_row('Google LLC（Google アドセンス、米国）', '広告の枠があるページを開いたときだけ：Cookie などの識別子、IP アドレス、開いたページとその前のページ、端末とブラウザの情報', '広告の表示、興味に合わせた広告、広告の効果の測定と不正なクリックの防止のため') }}
+          {%- endif %}
         </tbody>
       </table>
     </div>
+    {% if ads %}
+    {% set ad_labels %}{% for p in ad_pages %}{{ '介護施設さがしの紹介' if p.id == 'kaigo-sagashi' else p.label }}{{ '、' if not loop.last }}{% endfor %}{% endset %}
+    {% if ads_live %}
+    <p>広告の枠は、{{ ad_labels }}の各ページの終わりにあります。興味に合わせた広告は、3の方法で止められます。</p>
+    {% else %}
+    <p>広告は準備中で、いまは、どのページにも広告の枠を出していません。そのあいだ、Google アドセンスには何も送られません。広告の枠は、{{ ad_labels }}の各ページの終わりに置く予定です。</p>
+    {% endif %}
+    {% endif %}
 
+    {% if not ga and not ads %}
     <h2 id="privacy-3">3. Cookie とアクセス解析</h2>
     {% if provider == 'google' %}
     <p>運営者は、このサイトで、アクセス解析や広告のための Cookie を使っていません。入力した内容を、お使いの端末に保存することもありません。ただし、お問い合わせのページに置いた Google フォームの枠の中では、Google が Cookie を使うことがあります。</p>
     {% else %}
     <p>このサイトでは、アクセス解析や広告のための Cookie を使っていません。入力した内容を、お使いの端末に保存することもありません。</p>
+    {% endif %}
+    {% else %}
+    <h2 id="privacy-3">3. {{ 'Cookie、アクセス解析、広告' if ga and ads else ('Cookie とアクセス解析' if ga else 'Cookie と広告') }}</h2>
+    <p>
+      {%- if ga -%}
+      運営者は、このサイトの使われ方を知るため、アクセス解析（Google アナリティクス）で、開いたページや端末の情報を集めています。
+      {%- else -%}
+      運営者は、Cookie やアクセス解析で、利用者の情報を集めていません。
+      {%- endif -%}
+      {%- if ads and ads_live -%}
+      {{ 'また' if ga else 'ただし' }}、広告（Google アドセンス）の配信のために、Google が Cookie を使います。
+      {%- elif ads -%}
+      {{ 'また' if ga else 'ただし' }}、広告（Google アドセンス）を載せる準備をしています。広告を出し始めると、広告の配信のために、Google が Cookie を使います。
+      {%- else -%}
+      広告のための Cookie は、使っていません。
+      {%- endif -%}
+    </p>
+    <p>お問い合わせのフォームに入力した内容は、{{ 'アクセス解析にも広告にも' if ga and ads else ('アクセス解析には' if ga else '広告には') }}送りません。入力した内容を、お使いの端末に保存することもありません。{% if provider == 'google' %}ただし、お問い合わせのページに置いた Google フォームの枠の中では、Google が Cookie を使うことがあります。{% endif %}</p>
+    {% if ga %}
+
+    <h3 id="privacy-analytics">アクセス解析（Google アナリティクス）{% if site.state('analytics.ga4_id') == 'todo' %} {{ site.val('analytics.ga4_id') }}{% endif %}</h3>
+    <p>アクセス解析では、Google シグナル（Google アカウントとの結び付け）と、広告のための利用を止めています。集めた情報は、人数や見られたページの数などの集計として、このサイトの改善のために運営者が見るだけで、一人ひとりを特定することには使いません。研究（論文などを含みます）に使うことや、研究のために誰かに渡すこともありません。</p>
+    <p>アクセス解析を止めたいときは、{{ site.href('https://tools.google.com/dlpage/gaoptout?hl=ja', 'Google アナリティクス オプトアウト アドオン') }}を使うか、ブラウザで Cookie を拒否してください。Google による情報の扱いは、「{{ site.href('https://policies.google.com/technologies/partner-sites?hl=ja', 'Google のサービスを使用するサイトやアプリから収集した情報の Google による使用') }}」をご覧ください。</p>
+    {% endif %}
+    {% if ads %}
+
+    <h3 id="privacy-ads">広告（Google アドセンス）{% if site.state('ads.adsense_client') == 'todo' %} {{ site.val('ads.adsense_client') }}{% endif %}</h3>
+    {% if ads_live %}
+    <p>このサイトは、運営の費用にあてるため、第三者配信の広告サービス「Google アドセンス」を使っています。広告は、「広告」と書いた枠にだけ出します。どの広告が出るかは Google が自動で決めており、運営者が広告主を選んだり、すすめたりしているものではありません。広告は、コンサルティングの分析や助言の内容、個別指導の内容には、一切関係しません。</p>
+    {% else %}
+    <p>このサイトには、運営の費用にあてるため、第三者配信の広告サービス「Google アドセンス」の広告を載せる予定です（準備中で、まだ出していません）。広告は、「広告」と書いた枠にだけ出します。どの広告が出るかは Google が自動で決めるもので、運営者が広告主を選んだり、すすめたりするものではありません。広告は、コンサルティングの分析や助言の内容、個別指導の内容には、一切関係しません。</p>
+    {% endif %}
+    <p>Google などの広告配信事業者は、Cookie を使って、このサイトや他のサイトへのアクセスの情報をもとに、利用者の興味に合わせた広告を出すことがあります。</p>
+    <p>興味に合わせた広告（パーソナライズ広告）は、{{ site.href('https://adssettings.google.com/', 'Google の広告設定') }}で無効にできます。また、{{ site.href('https://www.aboutads.info/choices/', 'www.aboutads.info') }} で、他の配信事業者の Cookie を無効にできます。Google による情報の扱いは、「{{ site.href('https://policies.google.com/technologies/ads?hl=ja', '広告に関する Google のポリシー') }}」をご覧ください。</p>
+    {% endif %}
     {% endif %}
 
     <h2 id="privacy-4">4. コンサルティングでお預かりするデータ</h2>
