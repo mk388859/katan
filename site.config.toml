@@ -88,4 +88,4 @@ pages = ["top", "tutoring", "kaigo-sagashi", "profile"]
 
 [privacy]
 # プライバシーポリシーを定めた日（ふつうは公開する日）。例: "2027年1月10日"
-effective_date = ""
+effective_date = "2026年12月20日"
