@@ -182,8 +182,12 @@ class Site:
         return "、".join(ways)
 
     def report_price(self) -> Markup:
-        """内部データ分析レポートの料金。税の表記（「税込」など）を、横に小さく添える。"""
-        price = escape(self.get("pricing.report_from"))
+        """内部データ分析レポートの料金。"""
+        return self.price("pricing.report_from")
+
+    def price(self, key: str, prefix: str = "") -> Markup:
+        """コンサルティングの料金。税の表記（「税込」など）を、横に小さく添える。"""
+        price = escape(prefix) + escape(self.get(key))
         state = self.state("pricing.tax_label")
         if state == "off":
             return price

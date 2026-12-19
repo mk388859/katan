@@ -1096,6 +1096,12 @@ p.btn-row { margin-top: 1.4em; }
   .bridge { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* 立地分析（コンサルティング） */
+.location__unit { margin-top: 4px; color: var(--mute); font-size: .875rem; }
+.location__facts { font-size: .9375rem; }
+.location__note { margin-top: 18px; color: var(--mute); font-size: .875rem; }
+.split__aside { font-size: .9375rem; }
+
 /* ---------- 箇条書きと表 ---------- */
 .plain { padding-left: 1.3em; }
 .plain li + li { margin-top: 6px; }

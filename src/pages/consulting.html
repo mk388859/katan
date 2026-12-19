@@ -29,6 +29,7 @@
       <li>入居のご案内や採用の資料で、ほかの施設との違いを数字で説明したい。</li>
       <li>職員の配置やシフトが、利用者の状況に合っているかを確かめたい。</li>
       <li>記録やデータはたまっているのに、まとめて読み解く時間がない。</li>
+      <li>施設の開設や増床を考えていて、候補地で需要が見込めるかを確かめたい。</li>
     </ul>
   </div>
 </section>
@@ -101,15 +102,47 @@
         </dl>
       </li>
       <li class="step">
-        <p class="step__name">顧問（月ごとの確認と提案）</p>
-        <p class="step__price step__price--text">料金はご相談</p>
-        <p class="step__desc">毎月の数字を追い、変化の読み取りと改善の案をお伝えします。</p>
+        <p class="step__name">月次レポート</p>
+        <p class="step__price">{{ site.price('pricing.monthly', '月額') }}</p>
+        <p class="step__desc">毎月の勤務表から同じ数字を出し直して、前の月からの変化をお伝えします。</p>
         <dl class="step__facts">
-          <div><dt>使うデータ</dt><dd>毎月の内部データ</dd></div>
-          <div><dt>内容</dt><dd>月ごとの数字の確認と、改善の提案</dd></div>
+          <div><dt>毎月お出しする数字</dt><dd><ul class="asks">
+            <li>時間帯ごとの配置</li>
+            <li>国の基準との差</li>
+            <li>残業や夜勤の偏り</li>
+          </ul></dd></div>
+          <div><dt>使うデータ</dt><dd>毎月の勤務表</dd></div>
+          <div><dt>レポートの形</dt><dd>1〜2ページ。前の月から変わったところを中心に書きます。</dd></div>
+          <div><dt>顧問のご相談</dt><dd>打ち合わせや、改善の案づくりまで続けてご希望のときは、内容に合わせてお見積りをお出しします。</dd></div>
         </dl>
       </li>
     </ol>
+  </div>
+</section>
+
+<section class="section section--rule" id="consulting-location" aria-labelledby="consulting-location-title">
+  <div class="wrap split">
+    <header class="split__head">
+      <p class="eyebrow">開設や増床をお考えの法人の方へ</p>
+      <h2 id="consulting-location-title" class="section__title">立地分析</h2>
+      <p class="step__price">{{ site.price('pricing.location_from') }}</p>
+      <p class="location__unit">候補地1か所の料金です。</p>
+    </header>
+    <div class="split__body">
+      <p>施設を新しく開くとき、定員を増やすときに、候補地のまわりで需要が見込めるかを、公開データで調べて数字にまとめます。上の3つとは別に、これだけでご依頼いただけます。</p>
+      <dl class="step__facts location__facts">
+        <div><dt>調べること</dt><dd><ul class="asks">
+          <li>候補地のまわりの高齢者人口と、要介護の認定を受けた人の数の見通し</li>
+          <li>すでにある施設の数、定員、料金の幅</li>
+          <li>自治体の整備計画</li>
+        </ul></dd></div>
+        <div><dt>使うデータ</dt><dd>公開データと、自治体が公表している計画</dd></div>
+        <div><dt>ご用意いただくもの</dt><dd>候補地の所在地と、お考えの施設の種類・定員</dd></div>
+        <div><dt>料金</dt><dd>候補地1か所で、{{ cfg.pricing.location_from }}{% if site.shown('pricing.tax_label') %}（{{ cfg.pricing.tax_label }}）{% endif %}です。調べる範囲が広いときは、はじめにお見積りをお出しします。</dd></div>
+      </dl>
+      <p class="location__note">数字は、判断の材料です。開設したあとの入居を保証するものではありません。公開データから言えないことは、言えないと書きます。{{ site.check('new-menu') }}</p>
+      <p><a class="link-arrow" href="contact.html?topic=consulting">立地分析を相談する</a></p>
+    </div>
   </div>
 </section>
 
