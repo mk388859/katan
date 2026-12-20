@@ -605,6 +605,7 @@ p.btn-row { margin-top: 1.4em; }
   height: 36px;
   border: 1.5px solid var(--ink);
   border-radius: 50%;
+  pointer-events: none; /* 動くと行全体のリンクの上に重なり、押しても飛ばなくなるため */
   transition: background-color .15s, border-color .15s, color .15s, transform .15s;
 }
 .index-row__go::before {
