@@ -162,6 +162,12 @@ python tools/make_map.py --csv-dir <CSV を置いたフォルダ> --countries <c
 # アイコン（マークを変えたとき）
 python tools/make_icons.py
 ```
+「レポートの見本」のページ（`src/pages/samples.html`）の図は、`tools/make_report_samples.py` で作ります。見本の数値はすべて架空で、スクリプトの上のほうに並んでいます。数値を変えたら、ページの本文に書いた数字も合わせて直してください。
+
+```
+python tools/make_report_samples.py
+```
+
 
 SNS でリンクを貼ったときに出る画像（`src/assets/img/ogp.png`）は、`tools/ogp.html` をブラウザで開き、1200×630 の大きさでスクリーンショットを撮ったものです。手順は、そのファイルの中に書いてあります。
 

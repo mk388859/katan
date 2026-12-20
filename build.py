@@ -32,6 +32,7 @@ SRC = ROOT / "src"
 PAGES = [
     {"id": "top", "file": "index.html", "label": "トップ"},
     {"id": "consulting", "file": "consulting.html", "label": "コンサルティング"},
+    {"id": "samples", "file": "samples.html", "label": "レポートの見本"},
     {"id": "tutoring", "file": "tutoring.html", "label": "個別指導"},
     {"id": "kaigo-sagashi", "file": "kaigo-sagashi.html", "label": "介護施設さがし"},
     {"id": "profile", "file": "profile.html", "label": "プロフィール"},

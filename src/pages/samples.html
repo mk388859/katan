@@ -1,0 +1,286 @@
+{% extends "layout.html" %}
+{% set title = "レポートの見本｜Katan" %}
+{% set description = "立地分析レポートと月次レポートが、どんなものになるかを示す見本です。地域、施設、数値は、すべて架空のものです。" %}
+
+{% block main %}
+<section class="page-head page-head--plain" aria-labelledby="samples-title">
+  <div class="wrap">
+    <p class="eyebrow">介護施設向けコンサルティング</p>
+    <h1 id="samples-title" class="page-head__title">レポートの見本</h1>
+    <p class="lead">お渡しするレポートが、どんなものになるかを示す見本です。地域、施設、数値は、すべて架空のものです。{{ site.check('samples') }}</p>
+    <div class="btn-row">
+      <a class="btn btn--ghost" href="#sample-location">立地分析の見本</a>
+      <a class="btn btn--ghost" href="#sample-monthly">月次レポートの見本</a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--first" aria-label="レポートの見本">
+  <div class="wrap rs">
+{# ================= 立地分析 ================= #}
+<article class="rs-sheet" id="sample-location" aria-labelledby="sample-location-title">
+  <header class="rs-cover">
+    <p class="rs-sample-flag">見本　地域・施設・数値はすべて架空です</p>
+    <h2 id="sample-location-title">立地分析レポート</h2>
+    <p class="rs-cover__sub">あおば市みどり町の候補地について</p>
+    <dl class="rs-meta">
+      <dt>候補地</dt><dd>あおば市みどり町2丁目</dd>
+      <dt>お考えの施設</dt><dd>介護付き有料老人ホーム、定員60人</dd>
+      <dt>調べた範囲</dt><dd>候補地から半径5km</dd>
+      <dt>作成</dt><dd>2026年12月　Katan 角谷正志</dd>
+    </dl>
+  </header>
+
+  <section class="rs-part" aria-labelledby="sample-loc-1">
+    <h3 class="rs-part__title" id="sample-loc-1"><span class="rs-part__no">1</span>まとめ</h3>
+    <dl class="rs-readout">
+      <div><dt>認定を受けた人の見通し（半径5km）</dt><dd>4,900<small>人</small> → 6,400<small>人</small></dd><p class="rs-sub">2025年から2040年。31%増</p></div>
+      <div><dt>同じ種類の施設（半径5km）</dt><dd>4<small>件</small>　248<small>人</small></dd><p class="rs-sub">件数と、定員の合計</p></div>
+      <div><dt>いまの整備計画の残りの枠</dt><dd>20<small>人分</small></dd><p class="rs-sub">お考えの定員は60人</p></div>
+    </dl>
+    <ul class="rs-points">
+      <li><b>需要の見通し</b><span>半径5kmの中で、要支援・要介護の認定を受けた人は、2040年ごろまで増える見込みです。2045年は、2040年とほぼ同じ水準です。</span></li>
+      <li><b>すでにある施設</b><span>介護付き有料老人ホームは4件で、定員は合わせて248人です。月額の料金は16.8万円から31.5万円で、中央値は21.4万円です。</span></li>
+      <li><b>整備計画</b><span>あおば市のいまの計画（2024〜2026年度）では、介護付き有料老人ホームの新しい枠は、残り20人分です。定員60人で開設するには、次の計画（2027〜2029年度）の枠を確かめる必要があります。次の計画は、このレポートの時点では公表されていません。</span></li>
+    </ul>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-loc-2">
+    <h3 class="rs-part__title" id="sample-loc-2"><span class="rs-part__no">2</span>高齢者の人口と、認定を受けた人の数の見通し</h3>
+    <p>75歳以上の人口は2035年ごろに最も多くなります。介護が必要になりやすい85歳以上は、その5年あとの2040年ごろまで増えます。認定を受けた人の数も、同じく2040年ごろが最も多くなる見込みです。</p>
+    <div class="rs-figs rs-figs--end">
+      <figure class="rs-fig">
+        <figcaption class="rs-fig__title">75歳以上の人口<span class="rs-fig__unit">（人）</span></figcaption>
+        <ul class="rs-keys" aria-hidden="true"><li><i class="rs-k-2"></i>85歳以上</li><li><i class="rs-k-0"></i>75〜84歳</li></ul>
+        {% include "partials/sample-loc-pop.html" %}
+      </figure>
+      <figure class="rs-fig">
+        <figcaption class="rs-fig__title">要支援・要介護の認定を受けた人<span class="rs-fig__unit">（人）</span></figcaption>
+        {% include "partials/sample-loc-nintei.html" %}
+      </figure>
+    </div>
+    <div class="rs-scroll">
+      <table>
+        <caption>半径5kmの中の見通し（人）</caption>
+        <thead><tr><th scope="col">年</th><th scope="col">75歳以上</th><th scope="col">うち85歳以上</th><th scope="col">認定を受けた人</th></tr></thead>
+        <tbody>
+{% include "partials/sample-loc-pop-rows.html" %}
+        </tbody>
+      </table>
+    </div>
+    <p class="rs-note">認定を受けた人の数は、年齢ごとの人口の推計に、あおば市のいまの認定率（年齢の区分ごと）をかけて出しました。認定率がいまのまま続くと仮定しています。認定率が変われば、この数字も変わります。2つの図は、縦の目盛りが違います。</p>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-loc-3">
+    <h3 class="rs-part__title" id="sample-loc-3"><span class="rs-part__no">3</span>すでにある施設</h3>
+    <p>半径5kmの中に、高齢者が入居できる施設と住宅は29件あります。そのうち、お考えの施設と同じ介護付き有料老人ホームは4件です。</p>
+    <div class="rs-figs">
+      <figure class="rs-fig">
+        <figcaption class="rs-fig__title">候補地のまわりの施設</figcaption>
+        <ul class="rs-keys" aria-hidden="true"><li><i class="rs-k-site"></i>候補地</li><li><i class="rs-k-1 rs-k-dot"></i>介護付き有料老人ホーム</li><li><i class="rs-k-0 rs-k-dot"></i>ほかの種類</li></ul>
+        {% include "partials/sample-loc-map.html" %}
+      </figure>
+      <div class="rs-fig">
+        <dl class="rs-readout rs-readout--stack">
+          <div><dt>認定を受けた人100人あたりの定員（半径5km）</dt><dd>27.8<small>人</small></dd><p class="rs-sub">県全体は25.3人</p></div>
+          <div><dt>介護付き有料老人ホームの月額の中央値</dt><dd>21.4<small>万円</small></dd><p class="rs-sub">4件。16.8万、19.6万、23.2万、31.5万円</p></div>
+        </dl>
+        <p class="rs-note">認定を受けた人に対する定員は、県全体と比べてやや多めです。施設が足りない地域とは言えません。</p>
+      </div>
+    </div>
+    <div class="rs-scroll">
+      <table>
+        <caption>種類ごとの件数、定員、月額の料金</caption>
+        <thead><tr><th scope="col">種類</th><th scope="col">件数</th><th scope="col">定員</th><th scope="col">月額の料金</th><th scope="col">中央値</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">介護付き有料老人ホーム</th><td>4</td><td>248人</td><td>16.8万〜31.5万円</td><td>21.4万円</td></tr>
+          <tr><th scope="row">住宅型有料老人ホーム</th><td>6</td><td>212人</td><td>11.2万〜19.8万円</td><td>14.6万円</td></tr>
+          <tr><th scope="row">サービス付き高齢者向け住宅</th><td>5</td><td>186戸</td><td>12.5万〜22.0万円</td><td>15.9万円</td></tr>
+          <tr><th scope="row">特別養護老人ホーム</th><td>5</td><td>410人</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">介護老人保健施設</th><td>2</td><td>180人</td><td>—</td><td>—</td></tr>
+          <tr><th scope="row">認知症グループホーム</th><td>7</td><td>126人</td><td>—</td><td>—</td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">合計</th><td>29</td><td>1,362</td><td></td><td></td></tr></tfoot>
+      </table>
+    </div>
+    <figure class="rs-fig">
+      <figcaption class="rs-fig__title">月額の料金の幅</figcaption>
+      <ul class="rs-keys" aria-hidden="true"><li><i class="rs-k-med"></i>中央値</li></ul>
+      <div class="rs-scroll"><div class="rs-min">{% include "partials/sample-loc-price.html" %}</div></div>
+    </figure>
+    <p class="rs-note">月額の料金は、家賃、管理費、食費を合わせた額です。介護保険の自己負担は入れていません。入居のときの一時金は、別にかかる施設があります。特別養護老人ホームなどの3つは、所得や要介護度で負担が変わるため、料金を載せていません。合計の定員は、人数と戸数を足した数です。</p>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-loc-4">
+    <h3 class="rs-part__title" id="sample-loc-4"><span class="rs-part__no">4</span>自治体の整備計画</h3>
+    <p>介護付き有料老人ホームは、市の介護保険事業計画で、新しく開ける定員の枠が決まっています。枠を超える開設は、指定を受けられないことがあります。</p>
+    <div class="rs-scroll">
+      <table>
+        <caption>あおば市 第9期介護保険事業計画（2024〜2026年度）の整備の枠</caption>
+        <thead><tr><th scope="col">種類</th><th scope="col">3年間の枠</th><th scope="col">事業者が決まった分</th><th scope="col">残り</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">介護付き有料老人ホーム<br><span class="rs-note">（特定施設入居者生活介護）</span></th><td>60人</td><td>40人</td><td class="rs-chg">20人</td></tr>
+          <tr><th scope="row">特別養護老人ホーム</th><td>100人</td><td>100人</td><td>0人</td></tr>
+          <tr><th scope="row">認知症グループホーム</th><td>36人</td><td>18人</td><td>18人</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="rs-ticks">
+      <li>残りの枠は20人分で、お考えの定員60人には足りません。</li>
+      <li>第10期の計画（2027〜2029年度）は、2027年3月ごろに公表される見込みです。枠の大きさは、公表されるまで分かりません。</li>
+      <li>住宅型有料老人ホームとサービス付き高齢者向け住宅は、この枠の対象ではありません。</li>
+    </ul>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-loc-5">
+    <h3 class="rs-part__title" id="sample-loc-5"><span class="rs-part__no">5</span>この数字から言えること、言えないこと</h3>
+    <div class="rs-two">
+      <div>
+        <h4>言えること</h4>
+        <ul class="rs-ticks">
+          <li>認定を受けた人は、2040年ごろまで増える見込みです。</li>
+          <li>入居できる施設と住宅の定員は、県全体と比べてやや多めです。</li>
+          <li>介護付き有料老人ホームとして定員60人で開設するには、いまの計画の枠では足りません。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>言えないこと</h4>
+        <ul class="rs-ticks">
+          <li>開設したあとに、何人が入居するか。</li>
+          <li>すでにある施設の空室や、待っている人の数。公開データにはないため、聞き取りが必要です。</li>
+          <li>次の計画の枠の大きさ。</li>
+          <li>土地の条件、建築費、採算、職員を採用できるかどうか。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="rs-caveat">数字は、判断の材料です。開設したあとの入居を保証するものではありません。</p>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-loc-6">
+    <h3 class="rs-part__title" id="sample-loc-6"><span class="rs-part__no">6</span>使ったデータ</h3>
+    <div class="rs-scroll">
+      <table>
+        <thead><tr><th scope="col">データ</th><th scope="col" class="rs-l">時点</th><th scope="col" class="rs-l">使いみち</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">国土交通省「国土数値情報」500mメッシュ別将来推計人口データ（R6国政局推計）</th><td class="rs-l">2020年の国勢調査をもとにした推計（2025年から5年ごと）</td><td class="rs-l">半径5kmの中の人口の見通し</td></tr>
+          <tr><th scope="row">厚生労働省「介護保険事業状況報告」（月報）</th><td class="rs-l">2026年3月末</td><td class="rs-l">あおば市の、年齢の区分ごとの認定率</td></tr>
+          <tr><th scope="row">厚生労働省「介護サービス情報公表システム」オープンデータ（CC BY 4.0）</th><td class="rs-l">2026年6月末</td><td class="rs-l">介護保険の施設の場所と定員</td></tr>
+          <tr><th scope="row">県の有料老人ホーム一覧、サービス付き高齢者向け住宅情報提供システム</th><td class="rs-l">2026年11月</td><td class="rs-l">住宅型有料老人ホームと、サービス付き高齢者向け住宅の場所と定員</td></tr>
+          <tr><th scope="row">各施設が公表している料金表</th><td class="rs-l">2026年11月</td><td class="rs-l">月額の料金</td></tr>
+          <tr><th scope="row">あおば市「第9期介護保険事業計画」と、公募の結果</th><td class="rs-l">2026年11月</td><td class="rs-l">整備の枠</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="rs-note">半径5kmの中の人口は、500mのます目ごとの推計人口を、円にかかる面積の割合で足し合わせました。公開データは施設の届出にもとづくため、誤りや古い情報が含まれることがあります。</p>
+    <p class="rs-sign">これは見本です。あおば市とその施設は実在しません。数値とデータの時点は、すべて見本のために作ったものです。</p>
+  </section>
+</article>
+
+{# ================= 月次レポート ================= #}
+<article class="rs-sheet" id="sample-monthly" aria-labelledby="sample-monthly-title">
+  <header class="rs-cover">
+    <p class="rs-sample-flag">見本　施設・数値はすべて架空です</p>
+    <h2 id="sample-monthly-title">月次レポート　2026年11月分</h2>
+    <dl class="rs-meta">
+      <dt>施設</dt><dd>特別養護老人ホーム みどりの丘（定員80人）</dd>
+      <dt>もとにしたもの</dt><dd>介護職員と看護職員の、11月の勤務表（実績）</dd>
+      <dt>作成</dt><dd>2026年12月5日　Katan 角谷正志</dd>
+    </dl>
+  </header>
+
+  <section class="rs-part" aria-labelledby="sample-mon-1">
+    <h3 class="rs-part__title" id="sample-mon-1">今月のまとめ</h3>
+    <ul class="rs-ticks">
+      <li>国の基準（入所者3人に職員1人）は満たしています。基準より3.4人多い配置ですが、前の月より0.7人減りました。</li>
+      <li>18時から20時の配置が、平均5.0人から4.2人に減りました。遅番に入ることの多かった職員が1人、10月末で勤務表から外れた影響です。</li>
+      <li>残業は合計212時間で、前の月より44時間増えました。そのうち38%が、3人に集まっています。</li>
+    </ul>
+    <dl class="rs-readout">
+      <div><dt>国の基準との差（常勤換算）</dt><dd>+3.4<small>人</small></dd><p class="rs-sub">前の月は +4.1人</p></div>
+      <div><dt>夜勤が基準の3人以上だった日</dt><dd>30<small>日 / 30日</small></dd><p class="rs-sub">前の月は31日 / 31日</p></div>
+      <div><dt>残業の合計</dt><dd>212<small>時間</small></dd><p class="rs-sub">前の月は168時間</p></div>
+      <div><dt>夜勤の回数</dt><dd>最多 8<small>回</small></dd><p class="rs-sub">平均は4.1回。前の月の最多は7回</p></div>
+    </dl>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-mon-2">
+    <h3 class="rs-part__title" id="sample-mon-2">時間帯ごとの配置</h3>
+    <figure class="rs-fig">
+      <figcaption class="rs-fig__title">時間帯ごとの平均の配置人数<span class="rs-fig__unit">（介護職員と看護職員、休憩を除く）</span></figcaption>
+      <ul class="rs-keys" aria-hidden="true"><li><i class="rs-k-1"></i>今月（11月）</li><li><i class="rs-k-prev"></i>前の月（10月）</li></ul>
+      <div class="rs-scroll"><div class="rs-min">{% include "partials/sample-mon-bands.html" %}</div></div>
+    </figure>
+    <details>
+      <summary>図の数字を表で見る</summary>
+      <div class="rs-scroll">
+        <table>
+          <thead><tr><th scope="col">時間帯</th><th scope="col">10月</th><th scope="col">11月</th><th scope="col">変化</th></tr></thead>
+          <tbody>
+{% include "partials/sample-mon-band-rows.html" %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="rs-note">国の基準は、1か月を通した職員の数（常勤換算）と、夜勤の人数で決まっています。日中の時間帯ごとの決まりはありません。この図は、基準との比較ではなく、前の月との比較です。</p>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-mon-3">
+    <h3 class="rs-part__title" id="sample-mon-3">残業と夜勤の偏り</h3>
+    <div class="rs-figs">
+      <figure class="rs-fig">
+        <figcaption class="rs-fig__title">夜勤の回数ごとの職員の人数<span class="rs-fig__unit">（夜勤に入った22人）</span></figcaption>
+        {% include "partials/sample-mon-nights.html" %}
+      </figure>
+      <div class="rs-fig">
+        <ul class="rs-ticks">
+          <li>夜勤は、22人で合わせて90回でした。1人あたりの平均は4.1回です。</li>
+          <li>7回以上の職員が2人います。前の月は1人でした。</li>
+          <li>残業は、多い順に31時間、27時間、23時間で、この3人で合計の38%になります。前の月は29%でした。</li>
+          <li>残業の多い3人のうち2人は、夜勤も6回以上です。</li>
+        </ul>
+        <p class="rs-note">職員は、お預かりした勤務表の記号（A、B、C…）で集計しています。お名前はお預かりしていません。どの記号の職員かは、別紙でお伝えします。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-mon-4">
+    <h3 class="rs-part__title" id="sample-mon-4">前の月から変わったところ</h3>
+    <div class="rs-scroll">
+      <table>
+        <thead><tr><th scope="col">項目</th><th scope="col">10月</th><th scope="col">11月</th><th scope="col">変化</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">基準の計算に使う入所者の数</th><td>78人</td><td>78人</td><td>—</td></tr>
+          <tr><th scope="row">基準で必要な職員（常勤換算）</th><td>26.0人</td><td>26.0人</td><td>—</td></tr>
+          <tr><th scope="row">実際の配置（常勤換算）</th><td>30.1人</td><td>29.4人</td><td class="rs-chg">−0.7人</td></tr>
+          <tr><th scope="row">基準との差</th><td>+4.1人</td><td>+3.4人</td><td class="rs-chg">−0.7人</td></tr>
+          <tr><th scope="row">夜勤が基準の3人以上だった日</th><td>31日 / 31日</td><td>30日 / 30日</td><td>—</td></tr>
+          <tr><th scope="row">18〜20時の平均の配置</th><td>5.0人</td><td>4.2人</td><td class="rs-chg">−0.8人</td></tr>
+          <tr><th scope="row">残業の合計</th><td>168時間</td><td>212時間</td><td class="rs-chg">+44時間</td></tr>
+          <tr><th scope="row">残業の多い3人が占める割合</th><td>29%</td><td>38%</td><td class="rs-chg">+9ポイント</td></tr>
+          <tr><th scope="row">夜勤の回数（最も多い人）</th><td>7回</td><td>8回</td><td class="rs-chg">+1回</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-mon-5">
+    <h3 class="rs-part__title" id="sample-mon-5">来月に確かめたいこと</h3>
+    <ul class="rs-ticks">
+      <li>18時から20時は、夕食と就寝の介助が重なる時間帯です。配置が減った分を、残業で補っていないかを確かめます。残業の多い3人は、いずれも遅番の多い職員です。</li>
+      <li>基準との差は、まだ3.4人あります。ただ、2か月続けて減ると、休みの取りやすさに影響が出はじめます。12月の数字で、減り方が続いているかを見ます。</li>
+    </ul>
+    <p class="rs-note">数字の読み方：常勤換算は、職員の勤務時間の合計を、常勤の職員が働く時間（この施設では週40時間）で割った数です。基準の計算に使う入所者の数は、前の年度の平均です。夜勤の基準は、入所者61〜80人の施設で3人以上です。このレポートは勤務表から計算したもので、基準を満たしているかどうかの正式な確認に代わるものではありません。</p>
+    <p class="rs-sign">これは見本です。「みどりの丘」は実在しません。数値は、すべて見本のために作ったものです。</p>
+  </section>
+</article>
+
+    <p class="rs-foot">実際のレポートでは、使ったデータの名前と時点、加工の方法を書きます。公開データから言えないことは、言えないと書きます。料金と進め方は、<a href="consulting.html#consulting-flow">コンサルティングのページ</a>にあります。</p>
+  </div>
+</section>
+
+{% set cta_title = "ご相談は、お問い合わせから。" %}
+{% set cta_text = "立地分析は、候補地の所在地と、お考えの施設の種類・定員を添えてください。個人で運営しているため、お返事に数日いただくことがあります。" %}
+{% set cta_label = "コンサルティングを相談する" %}
+{% set cta_href = "contact.html?topic=consulting" %}
+{% include "partials/cta.html" %}
+{% endblock %}
