@@ -30,6 +30,7 @@
       <li>職員の配置やシフトが、利用者の状況に合っているかを確かめたい。</li>
       <li>記録やデータはたまっているのに、まとめて読み解く時間がない。</li>
       <li>施設の開設や増床を考えていて、候補地で需要が見込めるかを確かめたい。</li>
+      <li>LIFE のフィードバックを受け取っているが、どこから読めばよいか分からない。</li>
     </ul>
   </div>
 </section>
@@ -143,6 +144,32 @@
       </dl>
       <p class="location__note">数字は、判断の材料です。開設したあとの入居を保証するものではありません。公開データから言えないことは、言えないと書きます。{{ site.check('new-menu') }}</p>
       <p class="btn-row btn-row--tight"><a class="link-arrow" href="samples.html#sample-location">立地分析レポートの見本を見る</a><a class="link-arrow" href="contact.html?topic=consulting">立地分析を相談する</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" id="consulting-life" aria-labelledby="consulting-life-title">
+  <div class="wrap split">
+    <header class="split__head">
+      <p class="eyebrow">LIFE に取り組んでいる施設の方へ</p>
+      <h2 id="consulting-life-title" class="section__title">LIFE フィードバックの読み解き</h2>
+      <p class="step__price">{{ site.price('pricing.life') }}</p>
+      <p class="location__unit">1回の料金です。</p>
+    </header>
+    <div class="split__body">
+      <p>LIFE（科学的介護情報システム）の事業所フィードバックを読んで、全国の値との差が大きい項目を抜き出します。勤務表の配置の数字と並べて、どこから確かめるとよいかをまとめます。これだけでご依頼いただけます。</p>
+      <dl class="step__facts location__facts">
+        <div><dt>お出しするもの</dt><dd><ul class="asks">
+          <li>全国の値との差が大きい項目の一覧</li>
+          <li>その項目の、これまでの動き</li>
+          <li>勤務表の配置の数字と並べた図</li>
+        </ul></dd></div>
+        <div><dt>使うデータ</dt><dd>事業所フィードバックと、勤務表1か月分</dd></div>
+        <div><dt>ご用意いただくもの</dt><dd>事業所フィードバックの内容と、勤務表。事業所フィードバックは LIFE の画面で見るものなので、お渡しの方法は、ご相談のときに決めます。利用者ごとのフィードバックは、お預かりしません。</dd></div>
+        <div><dt>料金</dt><dd>1回で、{{ cfg.pricing.life }}{% if site.shown('pricing.tax_label') %}（{{ cfg.pricing.tax_label }}）{% endif %}です。月次レポートをご利用中の施設は、追加{{ cfg.pricing.life_addon }}{% if site.shown('pricing.tax_label') %}（{{ cfg.pricing.tax_label }}）{% endif %}でお受けします。</dd></div>
+      </dl>
+      <p class="location__note">事業所フィードバックは、施設の利用者の平均の値を、全国の値と比べたものです。配置と関係がありそうだ、とは言えても、原因だとまでは言えません。その線を引いて書きます。{{ site.check('life-menu') }}</p>
+      <p><a class="link-arrow" href="contact.html?topic=consulting">LIFE フィードバックの読み解きを相談する</a></p>
     </div>
   </div>
 </section>

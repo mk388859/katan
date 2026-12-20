@@ -64,7 +64,7 @@ CONFIG_LABELS = {
 # あとから足した設定の、書かれていないときの値（"-" は「載せない・使わない」）。
 # 古い site.config.toml のままでも作れるようにするためのもの。
 CONFIG_DEFAULTS = {
-    "pricing": {"tax_label": "-"},
+    "pricing": {"tax_label": "-", "life": "20,000円", "life_addon": "5,000円"},
     "analytics": {"ga4_id": "-"},
     "ads": {"adsense_client": "-", "slot": "-", "pages": ["top", "tutoring", "kaigo-sagashi", "profile"]},
 }
