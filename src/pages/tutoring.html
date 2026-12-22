@@ -27,7 +27,7 @@
             <dd>{{ cfg.pricing.lesson_ext_30 }}</dd>
           </div>
         </dl>
-        {% if site.is_set('pricing.lesson_promo') %}<p class="price-card__promo">{{ cfg.pricing.lesson_promo }}</p>{% endif %}
+        {% if site.is_set('pricing.lesson_promo') %}<div class="price-card__promo"><p class="price-card__promo-label">期間限定</p><p>{{ cfg.pricing.lesson_promo }}</p></div>{% endif %}
         <p class="price-card__note">ココナラでの販売価格です。お支払いの方法と総額は、ココナラの画面でご確認ください。</p>
       </div>
     </div>
