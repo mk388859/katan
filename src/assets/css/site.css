@@ -336,7 +336,7 @@ p.btn-row { margin-top: 1.4em; }
   transform: rotate(90deg);
 }
 
-@media (max-width: 859px) {
+@media (max-width: 939px) {
   .js .nav-toggle { display: inline-flex; }
   .js .site-nav {
     display: none;

@@ -1,14 +1,15 @@
 {% extends "layout.html" %}
 {% set title = "レポートの見本｜Katan" %}
-{% set description = "立地分析レポートと月次レポートが、どんなものになるかを示す見本です。地域、施設、数値は、すべて架空のものです。" %}
+{% set description = "開設・増設判断レポート、立地分析、月次レポートが、どんなものになるかを示す見本です。地域、施設、数値は、すべて架空のものです。" %}
 
 {% block main %}
 <section class="page-head page-head--plain" aria-labelledby="samples-title">
   <div class="wrap">
-    <p class="eyebrow">介護施設向けコンサルティング</p>
+    <p class="eyebrow">開設・増設とコンサルティング</p>
     <h1 id="samples-title" class="page-head__title">レポートの見本</h1>
     <p class="lead">お渡しするレポートが、どんなものになるかを示す見本です。地域、施設、数値は、すべて架空のものです。{{ site.check('samples') }}</p>
     <div class="btn-row">
+      <a class="btn btn--ghost" href="#sample-opening">判断レポートの見本</a>
       <a class="btn btn--ghost" href="#sample-location">立地分析の見本</a>
       <a class="btn btn--ghost" href="#sample-monthly">月次レポートの見本</a>
     </div>
@@ -17,6 +18,8 @@
 
 <section class="section section--first" aria-label="レポートの見本">
   <div class="wrap rs">
+{% include "partials/sample-opening.html" %}
+
 {# ================= 立地分析 ================= #}
 <article class="rs-sheet" id="sample-location" aria-labelledby="sample-location-title">
   <header class="rs-cover">

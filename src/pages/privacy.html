@@ -19,7 +19,7 @@
 <section class="section section--first" aria-label="プライバシーポリシーの本文">
   <div class="wrap prose">
     <h2 id="privacy-1">1. お問い合わせでいただく情報</h2>
-    <p>{{ site.ways_text() }}でお問い合わせをいただくと、お名前、施設・法人のお名前、メールアドレス{% if site.shown('contact.x_url') %}（X のときはアカウント）{% endif %}、お問い合わせの内容をお預かりします。</p>
+    <p>{{ site.ways_text() }}でお問い合わせをいただくと、お名前、施設・法人のお名前、お立場、メールアドレス{% if site.shown('contact.x_url') %}（X のときはアカウント）{% endif %}、お問い合わせの内容をお預かりします。</p>
     <p>これらは、お返事と、ご依頼への対応にだけ使います。法令にもとづく場合を除き、ご本人の同意なく第三者に渡すことはありません。運営者の研究（論文などを含みます）に使うこともありません。</p>
     <p>お預かりした情報は、対応に必要な間だけ保管し、いらなくなったものは消します。</p>
 
@@ -117,7 +117,7 @@
 
     <h2 id="privacy-7">7. 改定</h2>
     <p>このポリシーは、必要に応じて改定し、このページでお知らせします。</p>
-    <p class="prose__sign">制定：{{ site.val('privacy.effective_date') }}<br>運営者：{{ cfg.site.name }}　{{ cfg.owner.name }}</p>
+    <p class="prose__sign">制定：{{ site.val('privacy.effective_date') }}{% if site.is_set('privacy.revised_date') %}<br>改定：{{ cfg.privacy.revised_date }}{% endif %}<br>運営者：{{ cfg.site.name }}　{{ cfg.owner.name }}</p>
   </div>
 </section>
 {% endblock %}
