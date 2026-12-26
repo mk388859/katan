@@ -66,8 +66,28 @@
       if (e.target.name === 'topic') updateHint();
     });
     try {
-      var asked = new URLSearchParams(window.location.search).get('topic');
+      var params = new URLSearchParams(window.location.search);
+      var asked = params.get('topic');
       if (asked) api.setTopic(asked);
+      /* 「介護施設さがし」の施設の欄から来たとき：施設の名前と所在地を、書き直せる形で先に入れておく。
+         アドレスの値は誰でも書き換えられるので、改行などを除き、長さを切って、決まった文の中にだけ入れる。 */
+      var given = function (key, max) {
+        return (params.get(key) || '').replace(/[\u0000-\u001f\u007f\s]+/g, ' ').trim().slice(0, max);
+      };
+      var facility = given('facility', 60);
+      if (asked === 'report' && facility) {
+        var kind = given('kind', 30);
+        var address = given('address', 100);
+        var org = form.elements.organization;
+        var message = form.elements.message;
+        if (!org.value) org.value = facility;
+        if (!message.value) {
+          message.value = '「介護施設さがし」のページから、無料の簡易レポートを依頼します。\n\n' +
+            '施設名：' + facility + (kind ? '（' + kind + '）' : '') + '\n' +
+            (address ? '所在地：' + address + '\n' : '') +
+            '気になっていること（あれば）：';
+        }
+      }
     } catch (e) { /* 古いブラウザでは何もしない */ }
 
     /* 入力の確かめ。足りない所に、その場で理由を出す。 */
