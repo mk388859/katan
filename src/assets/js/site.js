@@ -27,7 +27,7 @@
         toggle.focus();
       }
     });
-    window.matchMedia('(min-width: 860px)').addEventListener('change', function () { setOpen(false); });
+    window.matchMedia('(min-width: 940px)').addEventListener('change', function () { setOpen(false); });
   }
 
   /* ---- お問い合わせフォーム ---- */
@@ -39,6 +39,7 @@
     var hint = doc.getElementById('contact-message-hint');
     var defaultHint = hint.textContent;
     var HINTS = {
+      opening: '候補地の所在地（町の名前まででも構いません）、お考えの施設の種類と定員、決める時期を、分かる範囲でお書きください。支援会社の方は、お客さまのお名前を伏せたままで構いません。',
       report: '施設の所在地（市区町村まで）をお書きください。気になっていること（入居のご案内、採用、人の配置など）があれば、あわせてどうぞ。',
       consulting: 'いまお困りのことや、分析してみたいデータを、分かる範囲でお書きください。',
       tutoring: '相談したい内容（学びたいこと、お使いのソフト、締め切りなど）をお書きください。お申し込みは、ココナラで受け付けています。',

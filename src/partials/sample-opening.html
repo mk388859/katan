@@ -1,0 +1,125 @@
+{#- 開設・増設判断レポートの見本。地域・施設・数値は架空。立地分析の見本と同じ「あおば市みどり町」の設定なので、施設の数・定員・整備の枠は、samples.html の立地分析と合わせる。 -#}
+<article class="rs-sheet" id="sample-opening" aria-labelledby="sample-opening-title">
+  <header class="rs-cover">
+    <p class="rs-sample-flag">見本　地域・施設・数値はすべて架空です</p>
+    <h2 id="sample-opening-title">開設・増設判断レポート</h2>
+    <p class="rs-cover__sub">あおば市みどり町の候補地について</p>
+    <dl class="rs-meta">
+      <dt>候補地</dt><dd>あおば市みどり町2丁目</dd>
+      <dt>お考えの施設</dt><dd>介護付き有料老人ホーム、定員60人</dd>
+      <dt>調べた範囲</dt><dd>人口はあおば市の全体、施設は候補地から半径5km</dd>
+      <dt>作成</dt><dd>2026年12月　Katan 角谷正志</dd>
+    </dl>
+  </header>
+
+  <section class="rs-part" aria-labelledby="sample-open-1">
+    <h3 class="rs-part__title" id="sample-open-1"><span class="rs-part__no">1</span>まとめ</h3>
+    <dl class="rs-readout">
+      <div><dt>85歳以上の人口（あおば市）</dt><dd>9,500<small>人</small> → 14,500<small>人</small></dd><p class="rs-sub">2025年から2040年。53%増</p></div>
+      <div><dt>同じ種類の施設（半径5km）</dt><dd>4<small>件</small>　248<small>人</small></dd><p class="rs-sub">件数と、定員の合計</p></div>
+      <div><dt>いまの整備計画の残りの枠</dt><dd>20<small>人分</small></dd><p class="rs-sub">お考えの定員は60人</p></div>
+    </dl>
+    <ul class="rs-points">
+      <li><b>いちばんの論点</b><span>いまの計画の残りの枠は20人分で、定員60人では足りません。次の計画（2027〜2029年度）の枠を確かめるまでは、土地の契約などを急がないほうがよい状況です。</span></li>
+    </ul>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-open-2">
+    <h3 class="rs-part__title" id="sample-open-2"><span class="rs-part__no">2</span>高齢者の人口の見通し</h3>
+    <p>75歳以上は2035年ごろ、85歳以上は2040年ごろに最も多くなり、そのあとは少しずつ減る見込みです。</p>
+    <div class="rs-scroll">
+      <table>
+        <caption>あおば市の人口の見通し（人）</caption>
+        <thead><tr><th scope="col">年</th><th scope="col">75歳以上</th><th scope="col">うち85歳以上</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2025年</th><td>31,200</td><td>9,500</td></tr>
+          <tr><th scope="row">2030年</th><td>35,000</td><td>11,000</td></tr>
+          <tr><th scope="row">2035年</th><td>36,100</td><td>13,400</td></tr>
+          <tr><th scope="row">2040年</th><td>35,400</td><td>14,500</td></tr>
+          <tr><th scope="row">2045年</th><td>34,800</td><td>13,900</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-open-3">
+    <h3 class="rs-part__title" id="sample-open-3"><span class="rs-part__no">3</span>競合する施設</h3>
+    <p>半径5kmの中に、高齢者が入居できる施設と住宅は29件あります。同じ種類の介護付き有料老人ホームは4件です。</p>
+    <div class="rs-figs">
+      <figure class="rs-fig">
+        <figcaption class="rs-fig__title">候補地のまわりの施設</figcaption>
+        <ul class="rs-keys" aria-hidden="true"><li><i class="rs-k-site"></i>候補地</li><li><i class="rs-k-1 rs-k-dot"></i>介護付き有料老人ホーム</li><li><i class="rs-k-0 rs-k-dot"></i>ほかの種類</li></ul>
+        {% include "partials/sample-loc-map.html" %}
+      </figure>
+      <div class="rs-fig">
+        <div class="rs-scroll">
+          <table>
+            <caption>種類ごとの件数と定員（半径5km）</caption>
+            <thead><tr><th scope="col">種類</th><th scope="col">件数</th><th scope="col">定員</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">介護付き有料老人ホーム</th><td>4</td><td>248人</td></tr>
+              <tr><th scope="row">住宅型有料老人ホーム</th><td>6</td><td>212人</td></tr>
+              <tr><th scope="row">サービス付き高齢者向け住宅</th><td>5</td><td>186戸</td></tr>
+              <tr><th scope="row">特別養護老人ホーム</th><td>5</td><td>410人</td></tr>
+              <tr><th scope="row">介護老人保健施設</th><td>2</td><td>180人</td></tr>
+              <tr><th scope="row">認知症グループホーム</th><td>7</td><td>126人</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-open-4">
+    <h3 class="rs-part__title" id="sample-open-4"><span class="rs-part__no">4</span>介護サービスの供給</h3>
+    <dl class="rs-readout">
+      <div><dt>認定を受けた人（あおば市）</dt><dd>10,800<small>人</small></dd><p class="rs-sub">2026年3月末</p></div>
+      <div><dt>入居できる定員（あおば市）</dt><dd>2,830<small>人</small></dd><p class="rs-sub">上の6つの種類の合計</p></div>
+      <div><dt>認定を受けた人100人あたりの定員</dt><dd>26.2<small>人</small></dd><p class="rs-sub">県全体は25.3人</p></div>
+    </dl>
+    <p class="rs-note">県全体とほぼ同じ水準です。この数字だけで、施設が足りない地域とも、余っている地域とも言えません。サービス付き高齢者向け住宅は、戸数を人数として数えました。</p>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-open-5">
+    <h3 class="rs-part__title" id="sample-open-5"><span class="rs-part__no">5</span>自治体の計画と公募</h3>
+    <div class="rs-scroll">
+      <table>
+        <caption>あおば市 第9期介護保険事業計画（2024〜2026年度）の整備の枠</caption>
+        <thead><tr><th scope="col">種類</th><th scope="col">3年間の枠</th><th scope="col">決まった分</th><th scope="col">残り</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">介護付き有料<br>老人ホーム</th><td>60人</td><td>40人</td><td class="rs-chg">20人</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="rs-ticks">
+      <li>2026年度の公募は、8月に締め切られています。</li>
+      <li>前回の公募では、開設の時期、土地を確保できる見込み、資金の計画の提出が条件でした。</li>
+      <li>次の計画と公募の条件は、このレポートの時点では公表されていません。</li>
+    </ul>
+  </section>
+
+  <section class="rs-part" aria-labelledby="sample-open-6">
+    <h3 class="rs-part__title" id="sample-open-6"><span class="rs-part__no">6</span>判断の論点と、追加で調べること</h3>
+    <div class="rs-two">
+      <div>
+        <h4>判断の論点</h4>
+        <ul class="rs-ticks">
+          <li>次の計画の枠を待つか、定員を20人以下に変えるか、枠の対象ではない種類に変えるか。</li>
+          <li>85歳以上の人口は、2040年ごろを過ぎると減る見込みです。建物を使う年数と合うか。</li>
+          <li>半径5kmにある同じ種類の4件と、何で違いを出すか。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>追加で調べること</h4>
+        <ul class="rs-ticks">
+          <li>次の計画の枠と公募の時期。市の介護保険の担当課に確かめます。</li>
+          <li>まわりの施設の空室と、待っている人の数。公開データにはないため、施設や紹介会社への聞き取りが必要です。</li>
+          <li>職員を採用できる見込みと、採算。このレポートでは扱っていません。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="rs-caveat">数字は、判断の材料です。開設したあとの入居や採算を保証するものではありません。</p>
+    <p class="rs-note">使ったデータ：国土交通省「国土数値情報」500mメッシュ別将来推計人口データ（市の範囲で足し合わせ）、厚生労働省「介護保険事業状況報告」と「介護サービス情報公表システム」オープンデータ（CC BY 4.0）、県の有料老人ホーム一覧、サービス付き高齢者向け住宅情報提供システム、あおば市の計画と公募の資料。</p>
+    <p class="rs-sign">これは見本です。あおば市とその施設は実在しません。数値とデータの時点は、すべて見本のために作ったものです。</p>
+  </section>
+</article>

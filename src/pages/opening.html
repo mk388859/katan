@@ -1,0 +1,182 @@
+{% extends "layout.html" %}
+{% set title = "介護施設の開設・増設判断レポート｜Katan" %}
+{% set description = "介護施設の開設や増設を考えている法人と、開設や経営の支援会社へ。候補地のまわりの高齢者人口、競合する施設、自治体の計画を、公開データだけで調べてまとめます。" %}
+{% macro tax() %}{% if site.shown('pricing.tax_label') %}（{{ cfg.pricing.tax_label }}）{% endif %}{% endmacro %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="opening-title">
+  <div class="wrap page-head__grid">
+    <div class="page-head__text">
+      <p class="eyebrow">開設・増設をお考えの法人と、支援会社の方へ</p>
+      <h1 id="opening-title" class="page-head__title"><span class="ph">その場所で開くかを、</span><span class="ph">決めるための資料。</span></h1>
+      <p class="lead">候補地のまわりの高齢者人口、競合する施設、自治体の計画を調べて、判断に使う論点と一緒にまとめます。使うのは公開データだけです。施設や法人の内部の資料は、お預かりしません。</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="contact.html?topic=opening">レポートを相談する</a>
+        <a class="btn btn--ghost" href="samples.html#sample-opening">見本を見る</a>
+      </div>
+    </div>
+    <div class="page-head__figure">
+      <div class="price-card">
+        <p class="price-card__label">開設・増設判断レポート{{ site.check('opening') }}</p>
+        <dl class="price-list">
+          <div><dt>候補地1か所</dt><dd>{{ site.price('pricing.opening') }}</dd></div>
+          <div><dt>お渡しの目標</dt><dd>5営業日</dd></div>
+        </dl>
+        <p class="price-card__note">日数は、候補地と、お考えの施設の種類・定員が決まった日から数えた目安です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="opening-when">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="opening-when" class="section__title">こんなときに</h2>
+    </header>
+    <ul class="split__body ticks">
+      <li>理事会や役員会で、開設や増設の案を説明する資料がいる。</li>
+      <li>自治体の公募に応募するかどうかを、締め切りの前に決めたい。</li>
+      <li>候補地がいくつかあり、くわしく調べる場所をしぼりたい。</li>
+      <li>お客さまの開設を支援していて、商圏と競合の調べものを外に出したい。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="opening-contents">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="opening-contents" class="section__title">レポートに書くこと</h2>
+      <p><a class="link-arrow" href="samples.html#sample-opening">見本で確かめる</a></p>
+    </header>
+    <dl class="split__body promises">
+      <div>
+        <dt>高齢者の人口と、これからの見通し</dt>
+        <dd>候補地のある市区町村で、75歳以上と85歳以上の人口が、いつまで増え、いつから減るか。</dd>
+      </div>
+      <div>
+        <dt>競合する施設</dt>
+        <dd>候補地のまわりの施設の数、定員、場所。同じ種類の施設と、ほかの種類の施設を分けて示します。</dd>
+      </div>
+      <div>
+        <dt>介護サービスの供給</dt>
+        <dd>要介護などの認定を受けた人に対して、入居できる定員がどのくらいあるか。都道府県全体と比べます。</dd>
+      </div>
+      <div>
+        <dt>自治体の計画と公募</dt>
+        <dd>介護保険事業計画の整備の枠と、公表されている公募の条件。応募の前に確かめる点も書きます。</dd>
+      </div>
+      <div>
+        <dt>判断の論点と、追加で調べること</dt>
+        <dd>数字から見える論点と、公開データでは分からないこと。だれに何を聞けばよいかまで挙げます。</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--tint" id="opening-price" aria-labelledby="opening-price-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="opening-price-title" class="section__title">2つの調べ方と料金</h2>
+      <p class="section__intro">進めるかどうかを決めるときは判断レポート、場所がしぼれて細かく見たいときは立地分析、と使い分けていただけます。</p>
+    </header>
+    <div class="table-wrap">
+      <table class="table table--stack" role="table" aria-label="開設・増設判断レポートと立地分析の違い">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">比べること</th><th scope="col" role="columnheader">開設・増設判断レポート</th><th scope="col" role="columnheader">立地分析</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          {% macro row(name, a, b) -%}
+          <tr role="row"><th scope="row" role="rowheader">{{ name }}</th><td role="cell" data-label="開設・増設判断レポート">{{ a }}</td><td role="cell" data-label="立地分析">{{ b }}</td></tr>
+          {%- endmacro %}
+          {{ row('料金（候補地1か所）', cfg.pricing.opening ~ tax(), cfg.pricing.location_from ~ tax()) }}
+          {{ row('向いている場面', '進めるかどうか、どこをくわしく調べるかを決めるとき', '場所がほぼ決まり、計画の中身を詰めるとき') }}
+          {{ row('人口の見通し', '市区町村の全体', '候補地から半径5kmなど、実際の範囲で計算') }}
+          {{ row('認定を受けた人', 'いまの人数', 'これからの人数の見通しも計算') }}
+          {{ row('競合する施設', '数、定員、場所', '数、定員、場所に、月額の料金の幅を加える') }}
+          {{ row('自治体の計画と公募', '整備の枠と、公募の条件', '整備の枠と、公募の条件') }}
+        </tbody>
+      </table>
+    </div>
+    <p class="btn-row btn-row--tight"><a class="link-arrow" href="samples.html#sample-opening">判断レポートの見本</a><a class="link-arrow" href="samples.html#sample-location">立地分析の見本</a></p>
+    <p class="location__note">候補地が2か所以上のときや、調べる範囲が広いときは、はじめにお見積りをお出しします。</p>
+  </div>
+</section>
+
+<section class="section" id="opening-partner" aria-labelledby="opening-partner-title">
+  <div class="wrap split">
+    <header class="split__head">
+      <p class="eyebrow">開設・経営を支援する方へ</p>
+      <h2 id="opening-partner-title" class="section__title"><span class="ph">商圏と競合の</span><span class="ph">分析だけを、</span><span class="ph">外注で受けます。</span></h2>
+    </header>
+    <div class="split__body">
+      <p>開設支援会社、経営コンサルタント、中小企業診断士の方に向けた受け方です。介護事業者への支援のうち、公開データを集めて、計算し、図と表にするところを受け持ちます。お客さまへの説明と提案は、貴社でそのまま続けていただけます。{{ site.check('partner') }}</p>
+      <dl class="step__facts location__facts">
+        <div><dt>お渡しするもの</dt><dd>図、表、読み取れることの文章。貴社の資料に組み込みやすいファイルの形を、はじめにご相談します。</dd></div>
+        <div><dt>お知らせいただくもの</dt><dd>候補地の所在地と、施設の種類・定員。お客さまのお名前は、伏せたままで構いません。</dd></div>
+        <div><dt>情報の扱い</dt><dd>候補地やご相談の内容を、同意なくほかの人に伝えることはありません。秘密保持の取り決めにも応じます。</dd></div>
+        <div><dt>料金</dt><dd>1件ずつのときは、上の表と同じです。続けてご依頼いただくときや、項目を変えるときは、お見積りをお出しします。</dd></div>
+      </dl>
+      <p><a class="link-arrow" href="contact.html?topic=opening">外注について相談する</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="opening-limits">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="opening-limits" class="section__title">公開データで言えること、言えないこと</h2>
+    </header>
+    <div class="duo">
+      <div>
+        <h3>言えること</h3>
+        <ul class="plain">
+          <li>高齢者の人口が、これからどう変わる見込みか</li>
+          <li>まわりに、どの種類の施設が、どのくらいの定員であるか</li>
+          <li>自治体の計画に、新しく開ける枠が残っているか</li>
+        </ul>
+      </div>
+      <div>
+        <h3>言えないこと</h3>
+        <ul class="plain">
+          <li>開いたあとに、何人が入居するか、採算が合うか</li>
+          <li>まわりの施設の稼働率や、待っている人の数</li>
+          <li>職員を採用できるか、土地や建物の条件がどうか</li>
+        </ul>
+        <p>言えないことは、レポートにもそのまま書き、確かめる方法を添えます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="opening-faq">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="opening-faq" class="section__title">よくある質問</h2>
+    </header>
+    <div class="split__body faq">
+      <details>
+        <summary>候補地の番地まで決まっていません。</summary>
+        <p>町の名前や最寄り駅が分かれば作れます。市区町村だけが決まっているときも、ご相談ください。</p>
+      </details>
+      <details>
+        <summary>どんなデータを使いますか。</summary>
+        <p>国土交通省「国土数値情報」の将来推計人口、厚生労働省「介護サービス情報公表システム」のオープンデータと「介護保険事業状況報告」、自治体が公表している計画と公募の資料などです。使ったデータの名前と時点は、レポートに書きます。</p>
+      </details>
+      <details>
+        <summary>計画が外に知られることはありませんか。</summary>
+        <p>ご依頼の内容を、同意なく第三者に渡すことはありません。「介護施設さがし」に載せることも、研究に使うこともありません。</p>
+      </details>
+      <details>
+        <summary>無料の簡易レポートとは、何が違いますか。</summary>
+        <p>無料の簡易レポートは、すでにある施設が、地域の中での立ち位置を知るための概要です。判断レポートは、新しく開くかどうかを決めるために、人口の見通し、自治体の計画、論点と追加で調べることまで書きます。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% set cta_title = "候補地と、施設の種類をお知らせください。" %}
+{% set cta_text = "作れる内容と日程を、先にお返事します。ご依頼いただくかどうかは、そのあとで決めていただけます。" %}
+{% set cta_label = "レポートを相談する" %}
+{% set cta_href = "contact.html?topic=opening" %}
+{% include "partials/cta.html" %}
+{% endblock %}

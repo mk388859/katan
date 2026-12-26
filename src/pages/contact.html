@@ -1,6 +1,6 @@
 {% extends "layout.html" %}
 {% set title = "お問い合わせ｜Katan" %}
-{% set description = "Katan へのお問い合わせ。無料の簡易レポートのご依頼、コンサルティングや個別指導についてのご質問を受け付けています。" %}
+{% set description = "Katan へのお問い合わせ。開設・増設判断レポートや無料の簡易レポートのご依頼、コンサルティングや個別指導についてのご質問を受け付けています。" %}
 {% set ks = cfg.links.kaigo_sagashi %}
 {% set form_state = site.state('contact.form.provider') %}
 {% set provider = cfg.contact.form.provider %}
@@ -10,7 +10,7 @@
 <section class="page-head page-head--plain" aria-labelledby="contact-title">
   <div class="wrap">
     <h1 id="contact-title" class="page-head__title">お問い合わせ</h1>
-    <p class="lead">無料の簡易レポートのご依頼や、コンサルティング・個別指導についてのご質問は、こちらからお送りください。{{ site.ways_text() }}{{ 'のどれでも' if n_ways > 2 else ('のどちらでも' if n_ways == 2 else 'で') }}受け付けています。{{ site.check('contact-ways') }}</p>
+    <p class="lead">開設・増設判断レポートや無料の簡易レポートのご依頼、コンサルティング・個別指導についてのご質問は、こちらからお送りください。{{ site.ways_text() }}{{ 'のどれでも' if n_ways > 2 else ('のどちらでも' if n_ways == 2 else 'で') }}受け付けています。{{ site.check('contact-ways') }}</p>
   </div>
 </section>
 
@@ -49,12 +49,23 @@
         <fieldset class="field field--choices">
           <legend class="field__label">ご用件<span class="req">必須</span></legend>
           <div class="choices">
+            <label class="choice"><input type="radio" id="contact-topic-opening" name="topic" value="開設・増設のレポート" data-topic="opening"><span>開設・増設のレポート</span></label>
             <label class="choice"><input type="radio" id="contact-topic-report" name="topic" value="無料の簡易レポート" data-topic="report" required><span>無料の簡易レポート</span></label>
             <label class="choice"><input type="radio" id="contact-topic-consulting" name="topic" value="コンサルティングのご相談" data-topic="consulting"><span>コンサルティングのご相談</span></label>
             <label class="choice"><input type="radio" id="contact-topic-tutoring" name="topic" value="個別指導について" data-topic="tutoring"><span>個別指導について</span></label>
             <label class="choice"><input type="radio" id="contact-topic-other" name="topic" value="そのほか" data-topic="other"><span>そのほか</span></label>
           </div>
           <p class="field__error" id="contact-topic-error" hidden></p>
+        </fieldset>
+
+        <fieldset class="field field--choices">
+          <legend class="field__label">お立場<span class="opt">任意</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" id="contact-role-operator" name="role" value="施設・法人の方"><span>施設・法人の方</span></label>
+            <label class="choice"><input type="radio" id="contact-role-support" name="role" value="開設・経営の支援会社の方"><span>開設・経営の支援会社の方</span></label>
+            <label class="choice"><input type="radio" id="contact-role-family" name="role" value="ご本人・ご家族"><span>ご本人・ご家族</span></label>
+            <label class="choice"><input type="radio" id="contact-role-other" name="role" value="そのほか"><span>そのほか</span></label>
+          </div>
         </fieldset>
 
         <div class="field">

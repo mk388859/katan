@@ -29,7 +29,7 @@
       <li>入居のご案内や採用の資料で、ほかの施設との違いを数字で説明したい。</li>
       <li>職員の配置やシフトが、利用者の状況に合っているかを確かめたい。</li>
       <li>記録やデータはたまっているのに、まとめて読み解く時間がない。</li>
-      <li>施設の開設や増床を考えていて、候補地で需要が見込めるかを確かめたい。</li>
+      <li>生産性向上のための委員会で、話し合いのもとになる数字がほしい。</li>
       <li>LIFE のフィードバックを受け取っているが、どこから読めばよいか分からない。</li>
     </ul>
   </div>
@@ -66,6 +66,7 @@
         <h3 class="feature__title">人の配置を見直す</h3>
         <p>勤務表や介助の記録などから、時間帯ごとに、必要な人手と実際の配置を並べて見えるようにします。</p>
         <p>足りない時間帯と余裕のある時間帯が分かると、いまの人数のまま組み替える案を考えられます。案は、根拠の数字と一緒にお出しします。</p>
+        <p>勤務や夜勤の偏りも図にするので、生産性向上のための委員会で話し合う材料にも使えます。委員会の設置が義務になる時期や対象は、サービスの種類で違います。このレポートだけで、制度への対応が済むものではありません。</p>
       </div>
       <div class="feature__figure">
         {% include "partials/fig-staffing.html" %}
@@ -88,7 +89,7 @@
         <dl class="step__facts">
           <div><dt>使うデータ</dt><dd>公開データだけ</dd></div>
           <div><dt>ご用意いただくもの</dt><dd>施設名と所在地</dd></div>
-          <div><dt>内容の例</dt><dd>周辺の同じ種類の施設の数と定員、地域の高齢者人口の見通し</dd></div>
+          <div><dt>内容の例</dt><dd>周辺の施設の分布、地域の人口の動き</dd></div>
         </dl>
       </li>
       <li class="step" id="consulting-internal">
@@ -99,6 +100,7 @@
           <div><dt>確かめられることの例</dt><dd>{% include "partials/internal-questions.html" %}</dd></div>
           <div><dt>使うデータ</dt><dd>公開データと、施設の内部データ</dd></div>
           <div><dt>ご用意いただくもの</dt><dd>勤務表1か月分の Excel から始められます。</dd></div>
+          <div><dt>お渡しまで</dt><dd>データを受け取ってから14日以内</dd></div>
           <div><dt>料金</dt><dd>勤務表1か月分の分析で、{{ cfg.pricing.report_from }}{% if site.shown('pricing.tax_label') %}（{{ cfg.pricing.tax_label }}）{% endif %}です。ほかのデータも使うときは、はじめにお見積りをお出しします。</dd></div>
         </dl>
       </li>
@@ -125,25 +127,14 @@
 <section class="section section--rule" id="consulting-location" aria-labelledby="consulting-location-title">
   <div class="wrap split">
     <header class="split__head">
-      <p class="eyebrow">開設や増床をお考えの法人の方へ</p>
-      <h2 id="consulting-location-title" class="section__title">立地分析</h2>
-      <p class="step__price">{{ site.price('pricing.location_from') }}</p>
+      <p class="eyebrow">開設や増設をお考えの法人の方へ</p>
+      <h2 id="consulting-location-title" class="section__title"><span class="ph">開設・増設</span><span class="ph">判断レポート</span></h2>
+      <p class="step__price">{{ site.price('pricing.opening') }}から</p>
       <p class="location__unit">候補地1か所の料金です。</p>
     </header>
     <div class="split__body">
-      <p>施設を新しく開くとき、定員を増やすときに、候補地のまわりで需要が見込めるかを、公開データで調べて数字にまとめます。上の3つとは別に、これだけでご依頼いただけます。</p>
-      <dl class="step__facts location__facts">
-        <div><dt>調べること</dt><dd><ul class="asks">
-          <li>候補地のまわりの高齢者人口と、要介護の認定を受けた人の数の見通し</li>
-          <li>すでにある施設の数、定員、料金の幅</li>
-          <li>自治体の整備計画</li>
-        </ul></dd></div>
-        <div><dt>使うデータ</dt><dd>公開データと、自治体が公表している計画</dd></div>
-        <div><dt>ご用意いただくもの</dt><dd>候補地の所在地と、お考えの施設の種類・定員</dd></div>
-        <div><dt>料金</dt><dd>候補地1か所で、{{ cfg.pricing.location_from }}{% if site.shown('pricing.tax_label') %}（{{ cfg.pricing.tax_label }}）{% endif %}です。調べる範囲が広いときは、はじめにお見積りをお出しします。</dd></div>
-      </dl>
-      <p class="location__note">数字は、判断の材料です。開設したあとの入居を保証するものではありません。公開データから言えないことは、言えないと書きます。{{ site.check('new-menu') }}</p>
-      <p class="btn-row btn-row--tight"><a class="link-arrow" href="samples.html#sample-location">立地分析レポートの見本を見る</a><a class="link-arrow" href="contact.html?topic=consulting">立地分析を相談する</a></p>
+      <p>候補地のまわりの高齢者人口、競合する施設、自治体の計画を、公開データだけで調べてまとめます。内部のデータはいりません。候補地がしぼれたあとの、くわしい立地分析もあります。</p>
+      <p class="btn-row btn-row--tight"><a class="link-arrow" href="opening.html">内容と料金を見る</a><a class="link-arrow" href="samples.html#sample-opening">見本を見る</a></p>
     </div>
   </div>
 </section>

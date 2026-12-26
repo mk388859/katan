@@ -32,6 +32,7 @@ SRC = ROOT / "src"
 PAGES = [
     {"id": "top", "file": "index.html", "label": "トップ"},
     {"id": "consulting", "file": "consulting.html", "label": "コンサルティング"},
+    {"id": "opening", "file": "opening.html", "label": "開設・増設"},
     {"id": "samples", "file": "samples.html", "label": "レポートの見本"},
     {"id": "tutoring", "file": "tutoring.html", "label": "個別指導"},
     {"id": "kaigo-sagashi", "file": "kaigo-sagashi.html", "label": "介護施設さがし"},
@@ -40,7 +41,7 @@ PAGES = [
     {"id": "privacy", "file": "privacy.html", "label": "プライバシーポリシー"},
     {"id": "notfound", "file": "404.html", "label": "ページが見つかりません"},
 ]
-NAV = ["consulting", "tutoring", "kaigo-sagashi", "profile"]
+NAV = ["opening", "consulting", "tutoring", "kaigo-sagashi", "profile"]
 
 # 設定のうち、決まっていないと公開できないもの。値は確認リストに出す説明。
 CONFIG_LABELS = {
@@ -64,7 +65,8 @@ CONFIG_LABELS = {
 # あとから足した設定の、書かれていないときの値（"-" は「載せない・使わない」）。
 # 古い site.config.toml のままでも作れるようにするためのもの。
 CONFIG_DEFAULTS = {
-    "pricing": {"tax_label": "-", "life": "20,000円", "life_addon": "5,000円"},
+    "pricing": {"tax_label": "-", "opening": "9,800円", "life": "20,000円", "life_addon": "5,000円"},
+    "privacy": {"revised_date": "-"},
     "analytics": {"ga4_id": "-"},
     "ads": {"adsense_client": "-", "slot": "-", "pages": ["top", "tutoring", "kaigo-sagashi", "profile"]},
 }
