@@ -44,12 +44,12 @@
 
   <section class="rs-part" aria-labelledby="sample-open-3">
     <h3 class="rs-part__title" id="sample-open-3"><span class="rs-part__no">3</span>競合する施設</h3>
-    <p>半径5kmの中に、高齢者が入居できる施設と住宅は29件あります。同じ種類の介護付き有料老人ホームは4件です。</p>
+    <p>半径5kmの中に、国のオープンデータにある入居の施設は18件あります。同じ種類の介護付き有料老人ホームは4件です。</p>
     <div class="rs-figs">
       <figure class="rs-fig">
         <figcaption class="rs-fig__title">候補地のまわりの施設</figcaption>
         <ul class="rs-keys" aria-hidden="true"><li><i class="rs-k-site"></i>候補地</li><li><i class="rs-k-1 rs-k-dot"></i>介護付き有料老人ホーム</li><li><i class="rs-k-0 rs-k-dot"></i>ほかの種類</li></ul>
-        {% include "partials/sample-loc-map.html" %}
+        {% include "partials/sample-open-map.html" %}
       </figure>
       <div class="rs-fig">
         <div class="rs-scroll">
@@ -58,14 +58,13 @@
             <thead><tr><th scope="col">種類</th><th scope="col">件数</th><th scope="col">定員</th></tr></thead>
             <tbody>
               <tr><th scope="row">介護付き有料老人ホーム</th><td>4</td><td>248人</td></tr>
-              <tr><th scope="row">住宅型有料老人ホーム</th><td>6</td><td>212人</td></tr>
-              <tr><th scope="row">サービス付き高齢者向け住宅</th><td>5</td><td>186戸</td></tr>
               <tr><th scope="row">特別養護老人ホーム</th><td>5</td><td>410人</td></tr>
               <tr><th scope="row">介護老人保健施設</th><td>2</td><td>180人</td></tr>
               <tr><th scope="row">認知症グループホーム</th><td>7</td><td>126人</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="rs-note">住宅型有料老人ホームとサービス付き高齢者向け住宅は、このデータに入っていません。市の全体の定員を、次の「介護サービスの供給」に含めています。</p>
       </div>
     </div>
   </section>
@@ -74,7 +73,7 @@
     <h3 class="rs-part__title" id="sample-open-4"><span class="rs-part__no">4</span>介護サービスの供給</h3>
     <dl class="rs-readout">
       <div><dt>認定を受けた人（あおば市）</dt><dd>10,800<small>人</small></dd><p class="rs-sub">2026年3月末</p></div>
-      <div><dt>入居できる定員（あおば市）</dt><dd>2,830<small>人</small></dd><p class="rs-sub">上の6つの種類の合計</p></div>
+      <div><dt>入居できる定員（あおば市）</dt><dd>2,830<small>人</small></dd><p class="rs-sub">上の4つの種類に、住宅型とサービス付きを加えた合計</p></div>
       <div><dt>認定を受けた人100人あたりの定員</dt><dd>26.2<small>人</small></dd><p class="rs-sub">県全体は25.3人</p></div>
     </dl>
     <p class="rs-note">県全体とほぼ同じ水準です。この数字だけで、施設が足りない地域とも、余っている地域とも言えません。サービス付き高齢者向け住宅は、戸数を人数として数えました。</p>

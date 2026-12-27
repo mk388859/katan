@@ -55,7 +55,7 @@
       </div>
       <div>
         <dt>競合する施設</dt>
-        <dd>候補地のまわりの施設の数、定員、場所。同じ種類の施設と、ほかの種類の施設を分けて示します。</dd>
+        <dd>候補地から半径5kmの施設の数、定員、場所。同じ種類の施設と、ほかの種類の施設を分けて示します。</dd>
       </div>
       <div>
         <dt>介護サービスの供給</dt>
@@ -92,13 +92,45 @@
           {{ row('向いている場面', '進めるかどうか、どこをくわしく調べるかを決めるとき', '場所がほぼ決まり、計画の中身を詰めるとき') }}
           {{ row('人口の見通し', '市区町村の全体', '候補地から半径5kmなど、実際の範囲で計算') }}
           {{ row('認定を受けた人', 'いまの人数', 'これからの人数の見通しも計算') }}
-          {{ row('競合する施設', '数、定員、場所', '数、定員、場所に、月額の料金の幅を加える') }}
+          {{ row('競合する施設', '半径5kmの数、定員、場所', '数、定員、場所に、月額の料金の幅を加える') }}
           {{ row('自治体の計画と公募', '整備の枠と、公募の条件', '整備の枠と、公募の条件') }}
         </tbody>
       </table>
     </div>
     <p class="btn-row btn-row--tight"><a class="link-arrow" href="samples.html#sample-opening">判断レポートの見本</a><a class="link-arrow" href="samples.html#sample-location">立地分析の見本</a></p>
     <p class="location__note">候補地が2か所以上のときや、調べる範囲が広いときは、はじめにお見積りをお出しします。</p>
+  </div>
+</section>
+
+<section class="section section--rule" id="opening-scope" aria-labelledby="opening-scope-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="opening-scope-title" class="section__title">判断レポートの範囲</h2>
+      <p class="section__intro">判断レポートは、開設を決める前に、地域の状況を公開データで整理する資料です。{{ cfg.pricing.opening }}{{ tax() }}でお作りする範囲を、先に決めています。</p>
+    </header>
+    <div class="duo">
+      <div>
+        <h3>含むもの</h3>
+        <ul class="plain">
+          <li>候補地1か所と、施設の種類1つ</li>
+          <li>市区町村全体の人口の見通しと、半径5kmの競合する施設</li>
+          <li>公表されている整備の計画と、直近の公募の条件</li>
+          <li>判断の論点と、追加で調べること</li>
+          <li>決まった形のPDF、A4で5ページ前後</li>
+          <li>数字や事実の誤りの訂正</li>
+        </ul>
+      </div>
+      <div>
+        <h3>含まないもの</h3>
+        <ul class="plain">
+          <li>半径5kmだけの人口や、これからの認定者数の計算、月額の料金の比較（立地分析で扱います）</li>
+          <li>自治体や施設への聞き取りと、現地の調査</li>
+          <li>申請や公募の書類づくり</li>
+          <li>候補地、施設の種類、調べる範囲、分析の追加（先にお見積りをお出しします）</li>
+        </ul>
+      </div>
+    </div>
+    <p class="location__note">定員は、国のオープンデータに記載がある施設だけを載せ、ないときは「記載なし」と書きます。住宅型有料老人ホームとサービス付き高齢者向け住宅は、自治体の計画などに数字があれば、市区町村全体の数で示します。</p>
   </div>
 </section>
 

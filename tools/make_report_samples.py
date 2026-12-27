@@ -80,7 +80,8 @@ def chart_nintei():
             f'2025年の4,900人から2040年の6,400人まで増え、2045年は6,300人。">' + "\n".join(s) + "</svg>")
 
 
-def chart_map():
+def chart_map(n_others=25):
+    """n_others = ほかの種類の施設の数。判断レポートは、住宅型とサ高住（11件）を除く14件"""
     cx, cy, R5 = 160, 150, 112
     k = R5 / 5
     same = [(1.4, 40, 60), (2.8, 150, 54), (3.9, 262, 84), (4.5, 330, 50)]
@@ -88,7 +89,7 @@ def chart_map():
     rnd = random.Random(7)
     pts = [(cx + d * k * math.cos(math.radians(a)), cy - d * k * math.sin(math.radians(a))) for d, a, _ in same]
     others = []
-    while len(others) < 25:
+    while len(others) < n_others:
         d, a = 5 * math.sqrt(rnd.uniform(0.03, 0.97)), rnd.uniform(0, 360)
         p = (cx + d * k * math.cos(math.radians(a)), cy - d * k * math.sin(math.radians(a)))
         if all(math.dist(p, q) > 15 for q in pts + others + [(cx, cy)]) and not (cx - 70 < p[0] < cx + 10 and abs(p[1] - cy) < 12) \
@@ -103,7 +104,7 @@ def chart_map():
     s.append(f'<text class="c-t c-ink" x="{cx-16}" y="{cy+4}" text-anchor="end">候補地</text>')
     s.append(f'<text class="c-t" x="{cx}" y="{cy-R5+15}" text-anchor="middle">半径5km</text>')
     return ('<svg class="chart chart--map" viewBox="0 0 320 300" role="img" aria-label="候補地から半径5kmの中の施設。'
-            '介護付き有料老人ホームが4件、ほかの種類の施設が25件ある。">' + "\n".join(s) + "</svg>")
+            f'介護付き有料老人ホームが4件、ほかの種類の施設が{n_others}件ある。">' + "\n".join(s) + "</svg>")
 
 
 PRICES = [("介護付き有料老人ホーム", 16.8, 31.5, 21.4, "m-1"),
@@ -201,7 +202,7 @@ def main() -> None:
         for i, b in enumerate(BANDS))
     parts = {
         "sample-loc-pop": prefixed(chart_pop()), "sample-loc-nintei": prefixed(chart_nintei()),
-        "sample-loc-map": prefixed(chart_map()), "sample-loc-price": prefixed(chart_price()),
+        "sample-loc-map": prefixed(chart_map()), "sample-open-map": prefixed(chart_map(14)), "sample-loc-price": prefixed(chart_price()),
         "sample-mon-bands": prefixed(chart_bands()), "sample-mon-nights": prefixed(chart_nights()),
         "sample-loc-pop-rows": pop_rows, "sample-mon-band-rows": band_rows,
     }
