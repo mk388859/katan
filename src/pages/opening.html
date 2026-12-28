@@ -12,7 +12,7 @@
       <p class="lead">候補地のまわりの高齢者人口、競合する施設、自治体の計画を調べて、判断に使う論点と一緒にまとめます。使うのは公開データだけです。施設や法人の内部の資料は、お預かりしません。</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="contact.html?topic=opening">レポートを相談する</a>
-        <a class="btn btn--ghost" href="samples.html#sample-opening">見本を見る</a>
+        <a class="btn btn--ghost" href="#opening-real">見本を見る</a>
       </div>
     </div>
     <div class="page-head__figure">
@@ -46,7 +46,7 @@
   <div class="wrap split">
     <header class="split__head">
       <h2 id="opening-contents" class="section__title">レポートに書くこと</h2>
-      <p><a class="link-arrow" href="samples.html#sample-opening">見本で確かめる</a></p>
+      <p><a class="link-arrow link-arrow--down" href="#opening-real">見本で確かめる</a></p>
     </header>
     <dl class="split__body promises">
       <div>
@@ -70,6 +70,33 @@
         <dd>数字から見える論点と、公開データでは分からないこと。だれに何を聞けばよいかまで挙げます。</dd>
       </div>
     </dl>
+  </div>
+</section>
+
+<section class="section section--rule" id="opening-real" aria-labelledby="opening-real-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="opening-real-title" class="section__title">実際のデータで作った見本</h2>
+      <p class="section__intro">奈良県生駒市で、定員18人の認知症グループホームを開くとしたら、という設定で作りました。お渡しするものと同じ形の、A4で5ページのPDFです。</p>
+      <p class="real__flag">数字は実在の公開データ、開設の計画は架空です</p>
+    </header>
+    <div class="real">
+      <ul class="real__pages">
+        {% for n, alt in [(1, '1ページ目。候補地とまとめ'), (2, '2ページ目。85歳以上の人口のグラフと、介護サービスの供給の表'), (3, '3ページ目。半径5kmの施設の地図と一覧')] %}
+        <li><a href="sample-report-ikoma.pdf#page={{ n }}"><img src="assets/img/sample-ikoma-{{ n }}.webp" width="720" height="1019" loading="lazy" alt="見本の{{ alt }}"></a></li>
+        {% endfor %}
+      </ul>
+      <div class="real__text">
+        <h3>この見本で分かったこと</h3>
+        <ul class="plain">
+          <li>85歳以上の人口は、2025年の5,883人から、2035年には10,232人に増える見込みです。</li>
+          <li>候補地から半径5kmに、グループホームは25件あります。生駒市の中が8件、市の外が17件です。</li>
+          <li>市の次の計画（2027〜2029年度）の案には、グループホームを増やす数が書かれていません。土地や建物の契約に進む前に、市に確かめる必要があります。</li>
+        </ul>
+        <p class="btn-row"><a class="btn btn--primary" href="sample-report-ikoma.pdf">見本を開く（PDF、5ページ）</a></p>
+      </div>
+    </div>
+    <p class="location__note">2026年12月27日に確認した資料で作りました。市の計画は意見を募集している段階の案で、決まった計画ではありません。生駒市や、見本に出てくる施設から依頼を受けて作ったものではありません。出典は、生駒市の計画案と公募の資料、厚生労働省「介護サービス情報公表システム」オープンデータ（2026年6月末時点、CC BY 4.0）と「介護保険事業状況報告（暫定版）」、国土交通省「国土数値情報」です。Katanが集計・加工しました。</p>
   </div>
 </section>
 
@@ -97,7 +124,7 @@
         </tbody>
       </table>
     </div>
-    <p class="btn-row btn-row--tight"><a class="link-arrow" href="samples.html#sample-opening">判断レポートの見本</a><a class="link-arrow" href="samples.html#sample-location">立地分析の見本</a></p>
+    <p class="btn-row btn-row--tight"><a class="link-arrow" href="#opening-real">判断レポートの見本</a><a class="link-arrow" href="samples.html#sample-location">立地分析の見本</a></p>
     <p class="location__note">候補地が2か所以上のときや、調べる範囲が広いときは、はじめにお見積りをお出しします。</p>
   </div>
 </section>
