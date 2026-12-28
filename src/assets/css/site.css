@@ -1103,6 +1103,33 @@ p.btn-row { margin-top: 1.4em; }
 .location__note { margin-top: 18px; color: var(--mute); font-size: .875rem; }
 .split__aside { font-size: .9375rem; }
 
+/* 実際のデータで作った見本（開設・増設） */
+.real__flag {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: var(--accent);
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.real {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 32px clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+.real__pages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.real__pages a { display: block; border: 1px solid var(--field-line); }
+.real__pages a:hover { border-color: var(--accent); }
+.real__pages img { display: block; width: 100%; height: auto; }
+.real__text h3 { margin-bottom: 10px; }
+@media (max-width: 859px) {
+  .real { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- 箇条書きと表 ---------- */
 .plain { padding-left: 1.3em; }
 .plain li + li { margin-top: 6px; }
