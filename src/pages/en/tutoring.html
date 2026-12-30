@@ -1,0 +1,133 @@
+{% extends "layout.html" %}
+{% set title = "One-to-one statistics and data analysis tutoring | Katan" %}
+{% set description = "One-to-one lessons in statistics and data analysis by video call. " ~ yen(cfg.pricing.lesson_60) ~ " for 60 minutes, " ~ yen(cfg.pricing.lesson_ext_30) ~ " per 30-minute extension. Book through Coconala." %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="tutoring-title">
+  <div class="wrap page-head__grid">
+    <div class="page-head__text">
+      <p class="eyebrow">For people learning statistics and data analysis</p>
+      <h1 id="tutoring-title" class="page-head__title">Statistics and data analysis, one to one.</h1>
+      <p class="lead">Lessons by video call, built around your own data and questions. Booking and scheduling are done through Coconala, a Japanese marketplace for skills.</p>
+      <div class="btn-row">
+        {{ site.ext_link('links.coconala', 'Book on Coconala (Japanese)', 'btn btn--primary') }}
+        <a class="btn btn--ghost" href="#tutoring-flow">See how it works</a>
+      </div>
+      {% include "partials/en/language-note.html" %}
+    </div>
+    <div class="page-head__figure">
+      <div class="price-card">
+        <p class="price-card__label">Price</p>
+        <dl class="price-list">
+          <div>
+            <dt>Video call<span>60 minutes</span></dt>
+            <dd>{{ yen(cfg.pricing.lesson_60) }}</dd>
+          </div>
+          <div>
+            <dt>Extension<span>30 minutes</span></dt>
+            <dd>{{ yen(cfg.pricing.lesson_ext_30) }}</dd>
+          </div>
+        </dl>
+        {% if site.is_set('pricing.lesson_promo') and site.is_set('en.lesson_promo') %}<div class="price-card__promo"><p class="price-card__promo-label">Limited time</p><p>{{ cfg.en.lesson_promo }}</p></div>{% endif %}
+        <p class="price-card__note">These are the prices on Coconala. Please check the payment methods and total on Coconala’s screen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="tutoring-topics">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="tutoring-topics" class="section__title">What you can bring</h2>
+    </header>
+    <div class="split__body">
+      <ul class="ticks">
+        <li>You want to understand the basics, such as averages, spread, tests and confidence intervals, using your own data.</li>
+        <li>You want advice on which method to use for a thesis or for data at work.</li>
+        <li>You want to know how to run an analysis in R or Python, and how to read the results.</li>
+        <li>You want to work out how to present your results in a report or a talk.</li>
+      </ul>
+      <p class="aside">I do not write reports or papers for you. The aim is to help you become able to do it yourself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="tutoring-how">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="tutoring-how" class="section__title">How I teach</h2>
+    </header>
+    <div class="feature">
+      <div class="feature__text">
+        <ul class="trio trio--stack">
+          <li>
+            <h3>We start from your data and your question</h3>
+            <p>We begin with what you are stuck on now, not with chapter one of a textbook.</p>
+          </li>
+          <li>
+            <h3>Pictures and words come before formulas</h3>
+            <p>Once you can see what is being calculated, we move on to the formulas and steps.</p>
+          </li>
+          <li>
+            <h3>We check what the result can and can’t say</h3>
+            <p>We don’t stop at getting a result. We also work on how to read it and write it up.</p>
+          </li>
+        </ul>
+      </div>
+      <div class="feature__figure">
+        {% include "partials/fig-regression.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="tutoring-flow" aria-labelledby="tutoring-flow-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="tutoring-flow-title" class="section__title">How it works</h2>
+    </header>
+    <ol class="steps steps--four">
+      <li class="step">
+        <p class="step__name">Book</p>
+        <p class="step__desc">Book from the service page on Coconala.</p>
+      </li>
+      <li class="step">
+        <p class="step__name">Agree on topic and time</p>
+        <p class="step__desc">I ask about your topic and schedule through Coconala messages.</p>
+      </li>
+      <li class="step">
+        <p class="step__name">Video call</p>
+        <p class="step__desc">On the day, we talk for 60 minutes by video call.</p>
+      </li>
+      <li class="step">
+        <p class="step__name">Extend if needed</p>
+        <p class="step__desc">If time runs short, you can extend in 30-minute steps.</p>
+      </li>
+    </ol>
+    <p class="btn-row btn-row--center">{{ site.ext_link('links.coconala', 'Book on Coconala (Japanese)', 'btn btn--primary') }}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="tutoring-who">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="tutoring-who" class="section__title">Your tutor</h2>
+    </header>
+    <div class="split__body who">
+      {% include "partials/who-head.html" %}
+      {% if site.shown('owner.affiliation') %}
+      <p>A master’s student at the {{ cfg.en.affiliation }}, researching {{ cfg.en.research }}. I built and run Kaigo Shisetsu Sagashi, a site that compares care facilities across Japan on the same scale, by myself.</p>
+      {% else %}
+      <p>A graduate student researching {{ cfg.en.research }}. I built and run Kaigo Shisetsu Sagashi, a site that compares care facilities across Japan on the same scale, by myself.</p>
+      {% endif %}
+      <p><a class="link-arrow" href="profile.html">See the profile</a></p>
+    </div>
+  </div>
+</section>
+
+{% set cta_title = "Questions before booking are welcome." %}
+{% set cta_text = "If you are not sure whether your topic fits, ask through the contact page." %}
+{% set cta_label = "Ask a question" %}
+{% set cta_href = "contact.html?topic=tutoring" %}
+{% include "partials/cta.html" %}
+{% endblock %}

@@ -103,3 +103,19 @@ pages = ["top", "tutoring", "kaigo-sagashi", "profile"]
 effective_date = "2026年12月20日"
 # 最後に改定した日。改定していないときは "-"
 revised_date = "2026年12月26日"
+
+[en]
+# 英語のページ（en/）に出す文。上の設定の日本語を変えたら、対応するこちらも直してください。
+# 金額、日付、件数は、上の設定から自動で英語の書き方（¥9,800 など）になるので、ここには書きません。
+tagline = "Care data, made clear."
+description = "Katan is the sole proprietorship of Masashi Kadoya in Japan: a free search site covering {件数} care facilities, site reports for new care facilities, data analysis for care facilities, and one-to-one statistics tutoring."
+name = "Masashi Kadoya"
+affiliation = "Graduate School of Data Science, Shiga University"
+research = "how to measure the quality of care facilities"
+photo_alt = "Masashi Kadoya’s icon: an illustration of a person wearing glasses and a mole wearing a helmet."
+career = """
+Before｜Completed a graduate program at the Graduate School of Economics, Osaka University, then worked at a systems integrator developing business systems.
+Now｜Enrolled in the master’s program at the Graduate School of Data Science, Shiga University, researching how to measure the quality of care facilities. Under the name Katan, runs Kaigo Shisetsu Sagashi, a search site for comparing {件数} care facilities across Japan, and offers analysis combining public data with facilities’ own data, and one-to-one tutoring in statistics and data analysis.
+"""
+# 個別指導の特別価格の案内（pricing.lesson_promo の英語）。上を "-" にすると、こちらも出なくなります
+lesson_promo = "Special price until January 30, 2027, for the first three people: ¥3,000 for 60 minutes and ¥1,500 per 30-minute extension."

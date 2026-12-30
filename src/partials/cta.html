@@ -2,9 +2,9 @@
 <section class="cta" aria-labelledby="{{ page.id }}-cta">
   <div class="wrap cta__grid">
     <div class="cta__text">
-      <h2 id="{{ page.id }}-cta" class="cta__title">{{ cta_title | default('ご相談・ご質問は、こちらから。') }}</h2>
-      <p>{{ cta_text | default(site.ways_text() ~ 'で受け付けています。無料の簡易レポートのご依頼も、ここからどうぞ。個人で運営しているため、お返事に数日いただくことがあります。') }}</p>
+      <h2 id="{{ page.id }}-cta" class="cta__title">{{ cta_title | default(tr('ご相談・ご質問は、こちらから。', 'Questions and enquiries')) }}</h2>
+      <p>{{ cta_text | default(('You can reach me through ' ~ site.ways_text() ~ '. Requests for the free overview report are welcome here too. Katan is a one-person business, so a reply may take a few days.') if site.en else site.ways_text() ~ 'で受け付けています。無料の簡易レポートのご依頼も、ここからどうぞ。個人で運営しているため、お返事に数日いただくことがあります。') }}</p>
     </div>
-    <p class="cta__action"><a class="btn btn--primary btn--lg" href="{{ cta_href | default('contact.html') }}">{{ cta_label | default('お問い合わせへ') }}</a></p>
+    <p class="cta__action"><a class="btn btn--primary btn--lg" href="{{ cta_href | default('contact.html') }}">{{ cta_label | default(tr('お問い合わせへ', 'Contact Katan')) }}</a></p>
   </div>
 </section>

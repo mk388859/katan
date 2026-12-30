@@ -1,0 +1,248 @@
+{% extends "layout.html" %}
+{% set title = "Consulting for care facilities in Japan | Katan" %}
+{% set description = "Combining Japan’s national public data with a facility’s own data to show its strengths in numbers and review how staff are deployed. The first overview report is free." %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="consulting-title">
+  <div class="wrap page-head__grid">
+    <div class="page-head__text">
+      <p class="eyebrow">For care facilities</p>
+      <h1 id="consulting-title" class="page-head__title">Show your facility’s strengths in numbers.</h1>
+      <p class="lead">I combine data published by the government with the data you hold, to put your strengths into numbers and to review how staff are deployed. The first overview report is free.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="contact.html?topic=report">Ask for a free overview report</a>
+        <a class="btn btn--ghost" href="#consulting-flow">Steps and prices</a>
+      </div>
+      {% include "partials/en/language-note.html" %}
+    </div>
+    <div class="page-head__figure">
+      {% include "partials/fig-rewrite.html" %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="consulting-when">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="consulting-when" class="section__title">When it helps</h2>
+    </header>
+    <ul class="split__body ticks">
+      <li>You want admission or recruitment materials to explain in numbers how you differ from other facilities.</li>
+      <li>You want to check whether staffing and shifts match the residents’ situation.</li>
+      <li>You have records and data piling up but no time to read through them.</li>
+      <li>Your productivity improvement committee needs figures to discuss.</li>
+      <li>You receive LIFE feedback but don’t know where to start reading.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="consulting-what">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="consulting-what" class="section__title">What I can help with</h2>
+      <p class="section__intro">Most requests are about these two things. You can ask for just one of them.</p>
+    </header>
+
+    <div class="feature">
+      <div class="feature__text">
+        <h3 class="feature__title">Put your strengths into numbers</h3>
+        <p>Many facilities’ brochures say “a homely atmosphere” or “attentive care”. The same point comes across differently when it has a number and something to compare it with.</p>
+        <p>First I check your position in the area using public data. Then I back it up with your own data and put it into a form you can use in admission and recruitment materials.</p>
+      </div>
+      <div class="feature__figure">
+        {% include "partials/fig-area.html" %}
+      </div>
+    </div>
+
+    <aside class="bridge" aria-labelledby="consulting-bridge">
+      <p id="consulting-bridge" class="bridge__lead">That is as far as public data goes. With your own data, I can answer questions like these.</p>
+      <div class="bridge__body">
+        {% include "partials/internal-questions.html" %}
+        <p><a class="link-arrow link-arrow--down" href="#consulting-internal">See what internal data can show</a></p>
+      </div>
+    </aside>
+
+    <div class="feature feature--flip">
+      <div class="feature__text">
+        <h3 class="feature__title">Review how staff are deployed</h3>
+        <p>From duty rosters, care records and similar data, I set out the staff needed and the staff on duty side by side for each time of day.</p>
+        <p>Once you can see which hours are short and which have room, you can consider rearranging shifts with the same number of people. I present the options together with the figures behind them.</p>
+        <p>I also chart how evenly work and night shifts are shared, which your productivity improvement committee can use in its discussions. When such a committee becomes mandatory, and for whom, depends on the type of service. This report alone does not meet the regulatory requirements.</p>
+      </div>
+      <div class="feature__figure">
+        {% include "partials/fig-staffing.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="consulting-flow" aria-labelledby="consulting-flow-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="consulting-flow-title" class="section__title">Steps and prices</h2>
+      <p class="section__intro">It starts with a free overview report. Read it first, then decide whether to go further.</p>
+    </header>
+    <ol class="steps steps--detail">
+      <li class="step">
+        <p class="step__name">Overview report</p>
+        <p class="step__price">Free</p>
+        <p class="step__desc">Your position in the local area, from public data only.</p>
+        <dl class="step__facts">
+          <div><dt>Data used</dt><dd>Public data only</dd></div>
+          <div><dt>What I need from you</dt><dd>The facility’s name and location</dd></div>
+          <div><dt>Example contents</dt><dd>Where nearby facilities are, and how the local population is changing</dd></div>
+        </dl>
+      </li>
+      <li class="step" id="consulting-internal">
+        <p class="step__name">Internal data report</p>
+        <p class="step__price">{{ site.report_price() }}</p>
+        <p class="step__desc">Your own data answers what public data can’t.</p>
+        <dl class="step__facts">
+          <div><dt>Example questions</dt><dd>{% include "partials/internal-questions.html" %}</dd></div>
+          <div><dt>Data used</dt><dd>Public data and your internal data</dd></div>
+          <div><dt>What I need from you</dt><dd>You can start with an Excel file of one month’s duty roster.</dd></div>
+          <div><dt>Delivery</dt><dd>Within 14 days of receiving the data</dd></div>
+          <div><dt>Price</dt><dd>{{ yen(cfg.pricing.report_from) }}{{ site.tax() }} for analyzing one month’s duty roster. If other data is used too, I give you a quote first.</dd></div>
+        </dl>
+      </li>
+      <li class="step">
+        <p class="step__name">Monthly report</p>
+        <p class="step__price">{{ site.price('pricing.monthly', suffix='/month') }}</p>
+        <p class="step__desc">The same figures recalculated from each month’s duty roster, with changes from the month before.</p>
+        <dl class="step__facts">
+          <div><dt>Figures each month</dt><dd><ul class="asks">
+            <li>Staffing by time of day</li>
+            <li>Difference from the national standard</li>
+            <li>How evenly overtime and night shifts are shared</li>
+          </ul></dd></div>
+          <div><dt>Data used</dt><dd>Each month’s duty roster</dd></div>
+          <div><dt>Format</dt><dd>One or two pages, focused on what changed from the month before.</dd></div>
+          <div><dt>Sample</dt><dd><a href="{{ root }}samples.html#sample-monthly" hreflang="ja">See a sample monthly report (Japanese)</a></dd></div>
+          <div><dt>Ongoing advice</dt><dd>If you would also like regular meetings or help drawing up improvements, I give you a quote based on what you need.</dd></div>
+        </dl>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--rule" id="consulting-location" aria-labelledby="consulting-location-title">
+  <div class="wrap split">
+    <header class="split__head">
+      <p class="eyebrow">For organizations planning to open or expand</p>
+      <h2 id="consulting-location-title" class="section__title">New-facility report</h2>
+      <p class="step__price">{{ site.price('pricing.opening', 'from ') }}</p>
+      <p class="location__unit">Price for one candidate site.</p>
+    </header>
+    <div class="split__body">
+      <p>I research the older population, competing facilities and municipal plans around a candidate site using public data only. No internal data is needed. A more detailed location analysis is available once you have narrowed down the site.</p>
+      <p class="btn-row btn-row--tight"><a class="link-arrow" href="opening.html">See contents and prices</a><a class="link-arrow" href="{{ root }}samples.html#sample-opening" hreflang="ja">See a sample (Japanese)</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" id="consulting-life" aria-labelledby="consulting-life-title">
+  <div class="wrap split">
+    <header class="split__head">
+      <p class="eyebrow">For facilities using LIFE</p>
+      <h2 id="consulting-life-title" class="section__title">Reading your LIFE feedback</h2>
+      <p class="step__price">{{ site.price('pricing.life') }}</p>
+      <p class="location__unit">Price for one time.</p>
+    </header>
+    <div class="split__body">
+      <p>LIFE (Long-term care Information system For Evidence) is the national database for evidence-based care. I read the facility-level feedback it gives you, pick out the items that differ most from the national figures, set them beside the staffing figures from your duty roster, and suggest where to look first. You can order this on its own.</p>
+      <dl class="step__facts location__facts">
+        <div><dt>What you receive</dt><dd><ul class="asks">
+          <li>A list of the items that differ most from the national figures</li>
+          <li>How those items have changed over time</li>
+          <li>Charts setting them beside staffing figures from your duty roster</li>
+        </ul></dd></div>
+        <div><dt>Data used</dt><dd>Facility-level feedback and one month’s duty roster</dd></div>
+        <div><dt>What I need from you</dt><dd>The contents of the facility-level feedback, and the duty roster. The feedback is viewed on the LIFE screen, so we decide how to hand it over when we talk. I do not take feedback on individual residents.</dd></div>
+        <div><dt>Price</dt><dd>{{ yen(cfg.pricing.life) }}{{ site.tax() }} for one time. For facilities already receiving the monthly report, it can be added for {{ yen(cfg.pricing.life_addon) }}{{ site.tax() }}.</dd></div>
+      </dl>
+      <p class="location__note">Facility-level feedback compares the average for your residents with the national figures. It may suggest a link with staffing, but it can’t show that staffing is the cause. The report keeps that line clear.</p>
+      <p><a class="link-arrow" href="contact.html?topic=consulting">Ask about reading LIFE feedback</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="consulting-data">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="consulting-data" class="section__title">The data used, and how it is handled</h2>
+    </header>
+    <div class="duo">
+      <div>
+        <h3>Public data</h3>
+        <ul class="plain">
+          <li>Open data (CC BY 4.0) from the Long-Term Care Service Information Publication System, Ministry of Health, Labour and Welfare</li>
+          <li>National Land Numerical Information, Ministry of Land, Infrastructure, Transport and Tourism</li>
+        </ul>
+        <p>Reports state the name and date of the data used and how it was processed.</p>
+      </div>
+      <div>
+        <h3>Data you entrust to me</h3>
+        <ul class="plain">
+          <li>I receive it with names of residents and staff, and anything else that identifies a person, removed.</li>
+          <li>I use it only for the analysis you ordered, and never pass it to third parties without your consent.</li>
+          <li>I do not use it for research, including papers.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="consulting-promise">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="consulting-promise" class="section__title">What I promise</h2>
+    </header>
+    <dl class="split__body promises">
+      <div>
+        <dt>Separate from Kaigo Shisetsu Sagashi</dt>
+        <dd>Scores and rankings on Kaigo Shisetsu Sagashi stay the same whether or not you are a client.</dd>
+      </div>
+      <div>
+        <dt>Separate from my graduate research</dt>
+        <dd>Katan is a personal business. I do not use my research data or the results of analyzing it.</dd>
+      </div>
+      <div>
+        <dt>Analysis is input for your decision</dt>
+        <dd>It does not guarantee occupancy or recruitment results. Public data is based on what facilities report, so it may contain errors or old information. Known limits are written in the report.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="consulting-faq">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="consulting-faq" class="section__title">Questions</h2>
+    </header>
+    <div class="split__body faq">
+      <details>
+        <summary>Can I ask for just the overview report?</summary>
+        <p>Yes. Read it first, then decide what to do next.</p>
+      </details>
+      <details>
+        <summary>What do I need to prepare for the overview report?</summary>
+        <p>Only the facility’s name and location. It uses public data only, so you don’t need to prepare any of your own.</p>
+      </details>
+      <details>
+        <summary>What format should internal data be in?</summary>
+        <p>Whatever you use now, such as Excel or CSV, is fine. I will tell you which items are needed for your request.</p>
+      </details>
+      <details>
+        <summary>Can a facility far away order?</summary>
+        <p>Yes. We communicate by email and online meetings, so facilities anywhere in Japan can order.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% set cta_title = "Start with a free overview report." %}
+{% set cta_text = "Send me the facility’s name and location. Katan is a one-person business, so a reply may take a few days." %}
+{% set cta_label = "Ask for an overview report" %}
+{% set cta_href = "contact.html?topic=report" %}
+{% include "partials/cta.html" %}
+{% endblock %}

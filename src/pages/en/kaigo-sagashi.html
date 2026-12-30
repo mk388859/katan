@@ -1,0 +1,117 @@
+{% extends "layout.html" %}
+{% set ks = cfg.links.kaigo_sagashi %}
+{% set title = "Kaigo Shisetsu Sagashi, a care facility search site | Katan" %}
+{% set description = "Kaigo Shisetsu Sagashi is a free site that picks out, from " ~ cfg.kaigo_sagashi.count ~ " care facilities and senior housing across Japan, those that can accept a person, and lists them from the highest score. Run by Katan." %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="kaigo-sagashi-title">
+  <div class="wrap page-head__grid">
+    <div class="page-head__text">
+      <p class="eyebrow">For families and care managers looking for a facility</p>
+      <h1 id="kaigo-sagashi-title" class="page-head__title">Facilities that can accept you, highest score first.</h1>
+      <p class="lead">Kaigo Shisetsu Sagashi (<span lang="ja">介護施設さがし</span>, “care facility search”) is a free site. From {{ cfg.kaigo_sagashi.count }} care facilities and senior housing across Japan, it picks out those that match your conditions and can accept the person, and lists them from the highest score. It is run by Katan and is available in Japanese only.</p>
+      <div class="btn-row">
+        {{ site.ext_link('links.kaigo_sagashi', 'Open the site (Japanese)', 'btn btn--primary') }}
+        <a class="btn btn--ghost" href="#kaigo-sagashi-scores">See the five scores</a>
+      </div>
+    </div>
+    <div class="page-head__figure">
+      <dl class="bigfacts">
+        <div><dt>Facilities listed</dt><dd>{{ cfg.kaigo_sagashi.count }}</dd></div>
+        <div><dt>Area covered</dt><dd>47<span> prefectures</span></dd></div>
+        <div><dt>Cost to use or be listed</dt><dd class="bigfacts__text">Both free</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="kaigo-sagashi-how">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="kaigo-sagashi-how" class="section__title">How to use it</h2>
+    </header>
+    <ol class="steps">
+      <li class="step">
+        <p class="step__name">Choose where to look</p>
+        <p class="step__desc">Near home, or near a station or workplace that makes visiting easy. You can pick a point on the map.</p>
+      </li>
+      <li class="step">
+        <p class="step__name">Enter details of the person moving in</p>
+        <p class="step__desc">Care level, budget and so on. Facilities the rules do not allow them to enter are removed first.</p>
+      </li>
+      <li class="step">
+        <p class="step__name">Choose what matters most</p>
+        <p class="step__desc">The order changes depending on whether you give more weight to distance, cost, medical care or quality of care.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="kaigo-sagashi-scores" aria-labelledby="kaigo-sagashi-scores-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="kaigo-sagashi-scores-title" class="section__title">Ordered by five scores</h2>
+      <p class="section__intro">Each facility that can accept the person is scored from 0 to 100 on location, cost, care level, medical care and quality of care. Facilities are listed by the average of the five, the overall score.</p>
+    </header>
+    <div class="feature">
+      <div class="feature__text">
+        <dl class="deflist">
+          <div><dt>Location</dt><dd>Higher the closer it is to the center of the area you chose.</dd></div>
+          <div><dt>Cost</dt><dd>Higher the better the estimated monthly cost fits your budget.</dd></div>
+          <div><dt>Care level</dt><dd>Higher when more of the residents have a similar care level.</dd></div>
+          <div><dt>Medical care</dt><dd>100 if the facility can provide the medical care needed.</dd></div>
+          <div><dt>Quality of care</dt><dd>A ranking, among facilities of the same type, of published practices and staffing.</dd></div>
+        </dl>
+        <p class="aside">The scores are a guide to how well a facility fits the conditions you entered. They do not measure directly how good its care is. Please visit, talk to the staff and see for yourself.</p>
+        <p>{{ site.href(ks ~ 'method.html', 'Read how the scores work (Japanese)', 'link-ext') }}</p>
+      </div>
+      <div class="feature__figure">
+        {% include "partials/fig-scores.html" %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="kaigo-sagashi-policy">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="kaigo-sagashi-policy" class="section__title">How the site is run</h2>
+    </header>
+    <div class="split__body">
+      <ul class="ticks">
+        <li>Facilities pay no listing fee.</li>
+        <li>Neither advertising nor requests from facilities change the ranking.</li>
+        <li>The conditions you enter are processed only on your own device and are not sent to me.</li>
+        <li>How facilities are excluded and scored is fully published.</li>
+      </ul>
+      <p class="aside">Katan also offers consulting to care facilities, but scores and rankings stay the same whether or not a facility is a client.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="kaigo-sagashi-data">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="kaigo-sagashi-data" class="section__title">Where the data comes from</h2>
+    </header>
+    <div class="split__body">
+      <p>Facility information is calculated and processed from the information published in the Ministry of Health, Labour and Welfare’s Long-Term Care Service Information Publication System, and from that system’s open data (CC BY 4.0). Station locations are processed from the railway data in National Land Numerical Information (CC BY 4.0) by the Ministry of Land, Infrastructure, Transport and Tourism.</p>
+      <p>Because it is based on what facilities entered in the system, it may contain mistakes or out-of-date information.</p>
+      <p class="btn-row">
+        {{ site.href(ks ~ 'guide.html', 'Guide to choosing a facility (Japanese)', 'link-ext') }}
+        {{ site.href(ks ~ 'about.html', 'About and contact (Japanese)', 'link-ext') }}
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="kaigo-sagashi-cta">
+  <div class="wrap cta__grid">
+    <div class="cta__text">
+      <h2 id="kaigo-sagashi-cta" class="cta__title">Try Kaigo Shisetsu Sagashi</h2>
+      <p>It is free for everyone. To report a mistake, or to ask for a correction or removal as a facility, please use the “About and contact” page on that site.</p>
+    </div>
+    <p class="cta__action">{{ site.ext_link('links.kaigo_sagashi', 'Open the site (Japanese)', 'btn btn--primary btn--lg') }}</p>
+  </div>
+</section>
+{% endblock %}

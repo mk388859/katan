@@ -1,0 +1,138 @@
+{% extends "layout.html" %}
+{% set title = "Contact | Katan" %}
+{% set description = "Contact Katan to ask for a new-facility report or a free overview report, or with questions about consulting and tutoring." %}
+{% set ks = cfg.links.kaigo_sagashi %}
+{% set provider = cfg.contact.form.provider %}
+
+{% block main %}
+<section class="page-head page-head--plain" aria-labelledby="contact-title">
+  <div class="wrap">
+    <h1 id="contact-title" class="page-head__title">Contact</h1>
+    <p class="lead">Ask here for a new-facility report or a free overview report, or send questions about consulting and tutoring. You can use {{ site.ways_text() }}.</p>
+  </div>
+</section>
+
+<section class="section section--first" aria-label="Ways to get in touch">
+  <div class="wrap contact">
+    {% if provider == 'google' and site.is_set('contact.form.embed_url') %}
+    <div class="contact__main">
+      <h2 id="contact-form-title" class="section__title section__title--sm">Use the form</h2>
+      <div class="embed">
+        <iframe src="{{ cfg.contact.form.embed_url }}" title="Contact form (Google Forms)" loading="lazy" width="640" height="1200">Loading…</iframe>
+      </div>
+    </div>
+    {% elif provider == 'formspree' %}
+    {% set form_mode = 'send' if site.is_set('contact.form.endpoint') and not preview else 'demo' %}
+    <div class="contact__main">
+      <h2 id="contact-form-title" class="section__title section__title--sm">Use the form</h2>
+      {% if preview %}
+      <p class="form-note" lang="ja">プレビューでは、押しても送信されません。公開したサイトでは、このフォームから Formspree を通して届きます。</p>
+      {% endif %}
+      {# 選んだ用件とお立場は、日本語のページと同じ言葉で届く（受け取る側で見分けやすいように） #}
+      <form id="contact-form" class="form" method="post" accept-charset="UTF-8"
+            action="{{ cfg.contact.form.endpoint if form_mode == 'send' else '#contact-form' }}" data-mode="{{ form_mode }}" data-other-ways="{{ site.other_ways_text() }}">
+        <fieldset class="field field--choices">
+          <legend class="field__label">What is it about?<span class="req">Required</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" id="contact-topic-opening" name="topic" value="開設・増設のレポート" data-topic="opening"><span>New-facility report</span></label>
+            <label class="choice"><input type="radio" id="contact-topic-report" name="topic" value="無料の簡易レポート" data-topic="report" required><span>Free overview report</span></label>
+            <label class="choice"><input type="radio" id="contact-topic-consulting" name="topic" value="コンサルティングのご相談" data-topic="consulting"><span>Consulting</span></label>
+            <label class="choice"><input type="radio" id="contact-topic-tutoring" name="topic" value="個別指導について" data-topic="tutoring"><span>Tutoring</span></label>
+            <label class="choice"><input type="radio" id="contact-topic-other" name="topic" value="そのほか" data-topic="other"><span>Something else</span></label>
+          </div>
+          <p class="field__error" id="contact-topic-error" hidden></p>
+        </fieldset>
+
+        <fieldset class="field field--choices">
+          <legend class="field__label">Who are you?<span class="opt">Optional</span></legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" id="contact-role-operator" name="role" value="施設・法人の方"><span>A facility or its operator</span></label>
+            <label class="choice"><input type="radio" id="contact-role-support" name="role" value="開設・経営の支援会社の方"><span>A firm supporting openings or management</span></label>
+            <label class="choice"><input type="radio" id="contact-role-family" name="role" value="ご本人・ご家族"><span>A resident or family member</span></label>
+            <label class="choice"><input type="radio" id="contact-role-other" name="role" value="そのほか"><span>Someone else</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label class="field__label" for="contact-name">Name<span class="req">Required</span></label>
+          <input class="input" id="contact-name" name="name" type="text" autocomplete="name" required>
+          <p class="field__error" id="contact-name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-org">Facility or organization<span class="opt">Optional</span></label>
+          <input class="input" id="contact-org" name="organization" type="text" autocomplete="organization" aria-describedby="contact-org-hint">
+          <p class="field__hint" id="contact-org-hint">If you would like an overview report, please give the facility’s name.</p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-email">Email address<span class="req">Required</span></label>
+          <input class="input" id="contact-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="contact-email-hint">
+          <p class="field__hint" id="contact-email-hint">I will reply to this address.</p>
+          <p class="field__error" id="contact-email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="contact-message">Message<span class="req">Required</span></label>
+          <textarea class="input" id="contact-message" name="message" rows="8" required aria-describedby="contact-message-hint contact-message-care"></textarea>
+          <p class="field__hint" id="contact-message-hint">If you would like an overview report, please also give the facility’s location (the municipality is enough).</p>
+          <p class="field__hint" id="contact-message-care">Please do not include residents’ names or anything else that identifies a person.</p>
+          <p class="field__error" id="contact-message-error" hidden></p>
+        </div>
+
+        <div class="field field--consent">
+          <p class="field__hint">Please read the <a href="privacy.html">privacy policy</a> before sending.</p>
+          <label class="check"><input type="checkbox" id="contact-consent" name="consent" value="同意する" required><span>I agree to the privacy policy<span class="req">Required</span></span></label>
+          <p class="field__error" id="contact-consent-error" hidden></p>
+        </div>
+
+        <p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" id="contact-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" id="contact-subject" name="_subject" value="Katan のサイトからのお問い合わせ（英語のページ）">
+        <input type="hidden" id="contact-language" name="language" value="英語のページ">
+
+        <div class="form__actions">
+          <button type="submit" class="btn btn--primary btn--lg">Send</button>
+          <p class="form__status" id="contact-status" role="status"></p>
+        </div>
+      </form>
+      <div class="form-done" id="contact-done" tabindex="-1" hidden>
+        <h3 class="form-done__title">Sent</h3>
+        <p>Thank you for your message. Katan is a one-person business, so a reply may take a few days.</p>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="contact__side">
+      {% if site.shown('contact.email') %}
+      <section class="contact__way" aria-labelledby="contact-mail">
+        <h2 id="contact-mail" class="contact__h">By email</h2>
+        <p class="contact__value">{{ site.email_link() }}</p>
+        <p>Please write what it is about and your name (and your facility’s name, if you work at one).</p>
+      </section>
+      {% endif %}
+      {% if site.shown('contact.x_url') %}
+      <section class="contact__way" aria-labelledby="contact-x">
+        <h2 id="contact-x" class="contact__h">By direct message on X</h2>
+        <p class="contact__value">{{ site.ext_link('contact.x_url', 'Open the X profile', 'link-ext') }}</p>
+        <p>Please send a direct message from the profile page.</p>
+      </section>
+      {% endif %}
+      <section class="contact__way" aria-labelledby="contact-reply">
+        <h2 id="contact-reply" class="contact__h">About replies</h2>
+        <ul class="plain">
+          <li>Katan is a one-person business, so a reply may take a few days.</li>
+          <li>If you have not heard back after a week, please try again another way.</li>
+          <li>I may not reply to sales messages.</li>
+          <li>Reports and lessons are currently provided in Japanese.</li>
+          <li>I can’t recommend individual facilities or advise on moving into one. Please ask your care manager or your local community general support center.</li>
+        </ul>
+      </section>
+      <section class="contact__way" aria-labelledby="contact-ks">
+        <h2 id="contact-ks" class="contact__h">About listings on Kaigo Shisetsu Sagashi</h2>
+        <p>To report a mistake, or to ask for a correction or removal as a facility, please use that site’s own contact page.</p>
+        <p>{{ site.href(ks ~ 'about.html', 'Kaigo Shisetsu Sagashi: About and contact (Japanese)', 'link-ext') }}</p>
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

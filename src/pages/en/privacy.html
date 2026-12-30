@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+{% set title = "Privacy policy | Katan" %}
+{% set description = "How enquiry details and other information are handled on the Katan site." %}
+{% set provider = cfg.contact.form.provider %}
+{# 日本語のページ（src/pages/privacy.html）と同じ条件で、文を出し分ける。どちらかを直したら、もう一方もそろえること #}
+{% set ga = site.state('analytics.ga4_id') != 'off' %}
+{% set ads = site.state('ads.adsense_client') != 'off' %}
+{% set ads_live = site.ads_live() %}
+
+{% block main %}
+<section class="page-head page-head--plain" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <h1 id="privacy-title" class="page-head__title">Privacy policy</h1>
+    <p class="lead">This page explains how information is handled on the {{ cfg.site.name }} site (“this site”) and in enquiries to {{ cfg.site.name }}. It is an English translation of the <a href="../privacy.html" hreflang="ja">Japanese policy</a>. If the two differ, the Japanese version applies.</p>
+  </div>
+</section>
+
+<section class="section section--first" aria-label="Privacy policy text">
+  <div class="wrap prose">
+    <h2 id="privacy-1">1. Information you give when you get in touch</h2>
+    <p>When you contact me through {{ site.ways_text() }}, I receive your name, the name of your facility or organization, who you are (such as a facility or a family member), your email address{% if site.shown('contact.x_url') %} (or your account, on X){% endif %} and your message.</p>
+    <p>I use these only to reply and to handle your request. I do not give them to third parties without your consent, except as required by law. I do not use them for my own research, including papers.</p>
+    <p>I keep the information only as long as it is needed and delete it when it is no longer necessary.</p>
+
+    <h2 id="privacy-2">2. Information sent to outside services when you open this site</h2>
+    <p>When you view this site, your browser sends information to the following companies.</p>
+    {% macro sent_row(dest, info, purpose) -%}
+    <tr role="row"><th scope="row" role="rowheader">{{ dest }}</th><td role="cell" data-label="Information sent">{{ info }}</td><td role="cell" data-label="Purpose">{{ purpose }}</td></tr>
+    {%- endmacro %}
+    <div class="table-wrap">
+      <table class="table table--stack" role="table" aria-label="Information sent to outside services">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Recipient (service, country)</th><th scope="col" role="columnheader">Information sent</th><th scope="col" role="columnheader">Purpose</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          {{ sent_row('GitHub, Inc. (GitHub Pages, USA)', 'IP address, browser type, page opened', 'To display this site') }}
+          {{ sent_row('Google LLC (Google Fonts, USA)', 'IP address, browser type, page opened', 'To display fonts') }}
+          {% if provider == 'formspree' -%}
+          {{ sent_row('Formspree, Inc. (Formspree, USA)', 'Only when you send the form: what you entered, IP address, browser type', 'To receive your message and notify me by email') }}
+          {%- elif provider == 'google' -%}
+          {{ sent_row('Google LLC (Google Forms, USA)', 'When you open the contact page: IP address, browser type, and identifiers such as cookies. When you send the form: what you entered', 'To display the form and receive your message') }}
+          {%- endif %}
+          {% if ga -%}
+          {{ sent_row('Google LLC (Google Analytics, USA)', 'Cookie identifiers (such as _ga), IP address (used only to estimate your approximate region, and not stored), the page opened (without anything after “?” or “#”) and the page before it, your device, browser, screen size and language, whether you scrolled to the end of a page, and the destination when you follow a link to an outside site', 'To learn how this site is used, such as how many people view which page, and improve it') }}
+          {%- endif %}
+          {% if ads -%}
+          {{ sent_row('Google LLC (Google AdSense, USA)', 'Only when you open a page with an ad space: identifiers such as cookies, IP address, the page opened and the page before it, and device and browser information', 'To show ads, including personalized ads, measure their effect and prevent invalid clicks') }}
+          {%- endif %}
+        </tbody>
+      </table>
+    </div>
+    {% if ads %}
+    {% set ad_labels %}{% for p in ad_pages_en %}{{ p.label }}{{ ', ' if not loop.last }}{% endfor %}{% endset %}
+    {% if ads_live %}
+    <p>Ad spaces are at the end of these pages in Japanese: {{ ad_labels }}. The English pages have no ad spaces. You can turn off personalized ads as described in section 3.</p>
+    {% else %}
+    <p>Advertising is being prepared, and no page shows an ad space at the moment. Until then, nothing is sent to Google AdSense. Ad spaces are planned for the end of these pages in Japanese: {{ ad_labels }}. The English pages will have none.</p>
+    {% endif %}
+    {% endif %}
+
+    {% if not ga and not ads %}
+    <h2 id="privacy-3">3. Cookies and analytics</h2>
+    <p>This site does not use cookies for analytics or advertising, and does not store what you enter on your device.{% if provider == 'google' %} However, Google may use cookies inside the Google Forms frame on the contact page.{% endif %}</p>
+    {% else %}
+    <h2 id="privacy-3">3. {{ 'Cookies, analytics and advertising' if ga and ads else ('Cookies and analytics' if ga else 'Cookies and advertising') }}</h2>
+    <p>
+      {%- if ga -%}
+      To learn how this site is used, I collect information about the pages opened and the devices used through analytics (Google Analytics).
+      {%- else -%}
+      I do not collect information about visitors through cookies or analytics.
+      {%- endif %}
+      {{ ' ' }}
+      {%- if ads and ads_live -%}
+      Google also uses cookies to deliver ads (Google AdSense).
+      {%- elif ads -%}
+      I am also preparing to carry ads (Google AdSense). Once ads start, Google will use cookies to deliver them.
+      {%- else -%}
+      No cookies are used for advertising.
+      {%- endif -%}
+    </p>
+    <p>What you enter in the contact form is not sent to {{ 'analytics or advertising services' if ga and ads else ('analytics services' if ga else 'advertising services') }}, and is not stored on your device.{% if provider == 'google' %} However, Google may use cookies inside the Google Forms frame on the contact page.{% endif %}</p>
+    {% if ga %}
+
+    <h3 id="privacy-analytics">Analytics (Google Analytics)</h3>
+    <p>Google signals (linking with Google accounts) and use for advertising are turned off. I look at the information only as totals, such as numbers of visitors and pages viewed, to improve this site, and do not use it to identify individuals. I do not use it for research, including papers, or give it to anyone for research.</p>
+    <p>To stop analytics, use the {{ site.href('https://tools.google.com/dlpage/gaoptout?hl=en', 'Google Analytics opt-out browser add-on') }} or block cookies in your browser. For how Google handles information, see “{{ site.href('https://policies.google.com/technologies/partner-sites?hl=en', 'How Google uses information from sites or apps that use our services') }}”.</p>
+    {% endif %}
+    {% if ads %}
+
+    <h3 id="privacy-ads">Advertising (Google AdSense)</h3>
+    {% if ads_live %}
+    <p>To cover its running costs, this site uses Google AdSense, a third-party advertising service. Ads appear only in spaces marked as advertising. Google chooses the ads automatically. I do not select or recommend the advertisers. Ads have nothing to do with the analysis or advice in consulting, or with the content of tutoring.</p>
+    {% else %}
+    <p>To cover its running costs, this site plans to carry ads from Google AdSense, a third-party advertising service. This is being prepared, and no ads are shown yet. Ads will appear only in spaces marked as advertising. Google chooses the ads automatically. I do not select or recommend the advertisers. Ads have nothing to do with the analysis or advice in consulting, or with the content of tutoring.</p>
+    {% endif %}
+    <p>Google and other ad vendors may use cookies to show ads that match your interests, based on your visits to this site and other sites.</p>
+    <p>You can turn off personalized ads in {{ site.href('https://adssettings.google.com/', 'Google’s ad settings') }}, and other vendors’ cookies at {{ site.href('https://www.aboutads.info/choices/', 'www.aboutads.info') }}. For how Google handles information, see {{ site.href('https://policies.google.com/technologies/ads?hl=en', 'Google’s advertising policy') }}.</p>
+    {% endif %}
+    {% endif %}
+
+    <h2 id="privacy-4">4. Data entrusted to me for consulting</h2>
+    <p>Data I receive from facilities for consulting is used only for the analysis ordered. We agree on how it is handled for each order. The general approach is described in <a href="consulting.html#consulting-data">“The data used, and how it is handled”</a> on the consulting page.</p>
+
+    <h2 id="privacy-5">5. Security, and requests about your own information</h2>
+    <p>Information from enquiries is handled only by me, {{ cfg.en.name }} (I will give my address without delay on request). I handle it only on devices with a screen lock and in accounts protected by two-step verification.</p>
+    <p>To ask for your information to be disclosed, corrected, no longer used or deleted, or to complain about how it is handled, please use the <a href="contact.html">contact page</a>. I will reply after confirming that the request comes from you.</p>
+
+    <h2 id="privacy-6">6. Links to other sites</h2>
+    <p>Information on the outside sites this site links to (Kaigo Shisetsu Sagashi, Coconala, note, X and others) is handled under each site’s own policy.</p>
+
+    <h2 id="privacy-7">7. Changes</h2>
+    <p>I may revise this policy when necessary and will announce changes on this page.</p>
+    <p class="prose__sign">Established: {{ en_date(cfg.privacy.effective_date) }}{% if site.is_set('privacy.revised_date') %}<br>Revised: {{ en_date(cfg.privacy.revised_date) }}{% endif %}<br>Operator: {{ cfg.site.name }}, {{ cfg.en.name }}</p>
+  </div>
+</section>
+{% endblock %}

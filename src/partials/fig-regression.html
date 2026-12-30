@@ -1,9 +1,9 @@
 {#- 個別指導：回帰直線と残差の説明図。データは架空（20個の点と、その最小二乗法の直線）。 -#}
 <figure class="plate plate--sample">
-  <p class="plate__tag">説明用の図</p>
+  <p class="plate__tag">{{ tr('説明用の図', 'Illustration') }}</p>
   <svg class="viz" viewBox="0 0 340 250" role="img" aria-labelledby="fig-reg-title fig-reg-desc">
-    <title id="fig-reg-title">散布図と回帰直線の説明図</title>
-    <desc id="fig-reg-desc">右上がりに並ぶ20個の点に、1本の回帰直線を引いた図。点のひとつについて、直線からのずれ（残差）を縦の点線で示している。データは架空。</desc>
+    <title id="fig-reg-title">{{ tr('散布図と回帰直線の説明図', 'Scatter plot with a regression line') }}</title>
+    <desc id="fig-reg-desc">{{ tr('右上がりに並ぶ20個の点に、1本の回帰直線を引いた図。点のひとつについて、直線からのずれ（残差）を縦の点線で示している。データは架空。', 'Twenty points rising to the right with one regression line through them. For one point, a vertical dotted line shows its distance from the line, the residual. The data is fictional.') }}</desc>
     <path class="viz-axis" d="M38 26V222H322"/>
     <path class="viz-line" d="M52 185.6 313.9 64.6"/>
     <path class="viz-ref" d="M204.8 99V115"/>
@@ -14,10 +14,10 @@
       <circle cx="204.8" cy="92.9" r="4"/><circle cx="231.6" cy="78.9" r="4"/><circle cx="250.3" cy="75.6" r="4"/><circle cx="263.8" cy="120.6" r="4"/>
       <circle cx="265.8" cy="85.7" r="4"/><circle cx="274.2" cy="105.1" r="4"/><circle cx="281.6" cy="84.7" r="4"/><circle cx="293.8" cy="61.3" r="4"/>
     </g>
-    <text class="viz-t viz-t--ink" x="198" y="109" text-anchor="end">残差</text>
-    <text class="viz-t viz-t--ink" x="318" y="46" text-anchor="end">回帰直線</text>
-    <text class="viz-t" x="322" y="241" text-anchor="end">x（説明変数）</text>
-    <text class="viz-t" x="38" y="16">y（目的変数）</text>
+    <text class="viz-t viz-t--ink" x="198" y="109" text-anchor="end">{{ tr('残差', 'Residual') }}</text>
+    <text class="viz-t viz-t--ink" x="318" y="46" text-anchor="end">{{ tr('回帰直線', 'Regression line') }}</text>
+    <text class="viz-t" x="322" y="241" text-anchor="end">{{ tr('x（説明変数）', 'x (explanatory variable)') }}</text>
+    <text class="viz-t" x="38" y="16">{{ tr('y（目的変数）', 'y (response variable)') }}</text>
   </svg>
-  <figcaption>「この直線は何を表していて、点とのずれをどう読むのか」から、ご自分のデータでご一緒に確かめます。図のデータは架空のものです。</figcaption>
+  <figcaption>{{ tr('「この直線は何を表していて、点とのずれをどう読むのか」から、ご自分のデータでご一緒に確かめます。図のデータは架空のものです。', 'What does this line represent, and how should you read the gaps between it and the points? We start there and check it together on your own data. The data shown is fictional.') }}</figcaption>
 </figure>

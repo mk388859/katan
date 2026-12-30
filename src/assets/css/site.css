@@ -170,6 +170,13 @@ b, strong { font-weight: 700; }
 }
 .skip:focus { top: 12px; }
 
+/* 英語のページ。欧文は行の間を少しつめ、見出しの字間をあけない */
+html[lang="en"] body { line-height: 1.7; }
+html[lang="en"] :is(h1, h2, .hero__title) { line-height: 1.25; letter-spacing: 0; }
+html[lang="en"] .hero__lead { line-height: 1.75; max-width: 34em; }
+html[lang="en"] .fine-details summary::after,
+html[lang="en"] .fine-details[open] summary::after { content: none; }
+
 /* ---------- ボタンとリンク ---------- */
 .btn {
   display: inline-flex;
@@ -284,6 +291,29 @@ p.btn-row { margin-top: 1.4em; }
 .brand__ring { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .brand__dot { fill: var(--accent-fill); }
 
+/* 日本語と英語の切り替え。せまい画面では、もう一方の言葉だけを出す */
+.lang {
+  display: flex;
+  align-items: center;
+  order: 3;
+  font-size: .875rem;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.lang__item { padding: 10px 0; color: var(--ink); }
+.lang__item.is-current { font-weight: 700; }
+.lang__item + .lang__item { position: relative; margin-left: 10px; padding-left: 10px; }
+.lang__item + .lang__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1em;
+  margin-top: -.5em;
+  border-left: 1px solid var(--field-line);
+}
+
+.site-nav { margin-left: auto; }
 .site-nav ul {
   display: flex;
   flex-wrap: wrap;
@@ -336,8 +366,9 @@ p.btn-row { margin-top: 1.4em; }
   transform: rotate(90deg);
 }
 
-@media (max-width: 939px) {
-  .js .nav-toggle { display: inline-flex; }
+@media (max-width: 1119px) {
+  .js .nav-toggle { display: inline-flex; order: 4; }
+  .lang { margin-left: auto; }
   .js .site-nav {
     display: none;
     position: absolute;
@@ -356,6 +387,19 @@ p.btn-row { margin-top: 1.4em; }
   .js .site-nav a:not(.btn)[aria-current="page"] { color: var(--accent); }
   .js .site-nav .site-nav__cta { border: 0; padding-top: 20px; }
   .js .site-nav .site-nav__cta .btn { display: flex; min-height: 48px; }
+}
+
+@media (max-width: 479px) {
+  .lang__item.is-current { display: none; }
+  .lang__item + .lang__item { margin-left: 0; padding-left: 0; }
+  .lang__item + .lang__item::before { content: none; }
+  .site-header__bar { column-gap: 14px; }
+  .nav-toggle { gap: 8px; padding-inline: 10px; }
+}
+@media (max-width: 359px) {
+  .site-header__bar { column-gap: 10px; }
+  .site-header .brand { gap: 6px; font-size: 1.25rem; }
+  .site-header .brand__mark { width: 18px; height: 18px; }
 }
 
 /* ---------- トップの大きな見出し（海の色の帯と分布図） ---------- */

@@ -1,0 +1,158 @@
+{% extends "layout.html" %}
+{% set title = "Katan | Care data, made clear" %}
+{% set description = cfg.en.description %}
+
+{% block main %}
+<section class="hero" aria-labelledby="top-title">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <h1 id="top-title" class="hero__title"><span class="ph">Care data,</span> <span class="ph">made clear.</span></h1>
+      <p class="hero__lead">Katan is a one-person business in Japan built around Kaigo Shisetsu Sagashi, a search site for care facilities. It also prepares reports for deciding whether to open or expand a facility, analyzes facilities’ data, and teaches statistics. I separate what the numbers can tell you from what they can’t.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="opening.html">See the new-facility report</a>
+        <a class="btn btn--ghost" href="consulting.html">See data analysis for facilities</a>
+      </div>
+    </div>
+    <figure class="hero__figure">
+      <div class="map" role="img" aria-label="Map of Japan with a dot for each care facility. Dots cluster in cities such as Tokyo, Osaka, Nagoya and Fukuoka, and spread across the country along coasts and basins.">
+        {% include "partials/map-land.svg" %}
+        <span class="map__label" aria-hidden="true">Okinawa and Amami</span>
+        <img class="map__dots" src="{{ root }}assets/img/map-dots-750.webp"
+             srcset="{{ root }}assets/img/map-dots-750.webp 750w, {{ root }}assets/img/map-dots-1500.webp 1500w"
+             sizes="(min-width: 960px) 600px, 92vw"
+             width="1500" height="1669" alt="" decoding="async" fetchpriority="high">
+      </div>
+      <figcaption class="hero__caption">
+        <p><b>Figure</b> Locations of {{ map.shown | comma }} care facilities. Each dot is one facility.</p>
+        <details class="fine-details">
+          <summary>About this data</summary>
+          <p>These are providers of residential services under Japan’s long-term care insurance, such as special nursing homes, geriatric health services facilities, integrated facilities for medical and long-term care, dementia group homes and care homes with in-house care. Katan extracted and processed them from open data (as of {{ en_date(map.as_of) }}, CC BY 4.0) in the Ministry of Health, Labour and Welfare’s Long-Term Care Service Information Publication System. {{ map.not_shown }} providers whose location could not be plotted are left out. Kaigo Shisetsu Sagashi lists {{ cfg.kaigo_sagashi.count }} facilities, a different number, because it also covers homes that are not in this open data, such as residential-type private homes and serviced housing for older people.</p>
+        </details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="top-work">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="top-work" class="section__title">What Katan does</h2>
+      <p class="section__intro">Four kinds of work, for four groups of people.</p>
+    </header>
+    <ul class="index-rows">
+      <li class="index-row">
+        <p class="index-row__who">For organizations planning a facility, and the firms that support them</p>
+        <div class="index-row__main">
+          <h3 class="index-row__name"><a href="opening.html">New-facility report</a></h3>
+          <p class="index-row__desc">Using public data only, I research the older population, competing facilities and municipal plans around a candidate site, and set out the points to weigh.</p>
+        </div>
+        <p class="index-row__fig"><span class="index-row__figlabel">One site{{ site.tax() }}</span><span class="index-row__num">{{ yen(cfg.pricing.opening) }}</span></p>
+        <span class="index-row__go" aria-hidden="true"></span>
+      </li>
+      <li class="index-row">
+        <p class="index-row__who">For care facilities</p>
+        <div class="index-row__main">
+          <h3 class="index-row__name"><a href="consulting.html">Consulting</a></h3>
+          <p class="index-row__desc">I combine national public data with your own data to show your strengths in numbers and to review how staff are deployed.</p>
+        </div>
+        <p class="index-row__fig"><span class="index-row__figlabel">First overview report</span><span class="index-row__num">Free</span></p>
+        <span class="index-row__go" aria-hidden="true"></span>
+      </li>
+      <li class="index-row">
+        <p class="index-row__who">For people learning statistics and data analysis</p>
+        <div class="index-row__main">
+          <h3 class="index-row__name"><a href="tutoring.html">Tutoring</a></h3>
+          <p class="index-row__desc">One-to-one lessons in statistics and data analysis by video call. Book through Coconala, a Japanese marketplace for skills.</p>
+        </div>
+        <p class="index-row__fig"><span class="index-row__figlabel">60-minute video call</span><span class="index-row__num">{{ yen(cfg.pricing.lesson_60) }}</span></p>
+        <span class="index-row__go" aria-hidden="true"></span>
+      </li>
+      <li class="index-row">
+        <p class="index-row__who">For families and care managers looking for a facility</p>
+        <div class="index-row__main">
+          <h3 class="index-row__name"><a href="kaigo-sagashi.html">Kaigo Shisetsu Sagashi</a></h3>
+          <p class="index-row__desc">A free site that finds the care facilities and senior housing in Japan that can accept a person, and lists them from the highest score.</p>
+        </div>
+        <p class="index-row__fig"><span class="index-row__figlabel">Facilities listed</span><span class="index-row__num">{{ cfg.kaigo_sagashi.count }}</span></p>
+        <span class="index-row__go" aria-hidden="true"></span>
+      </li>
+    </ul>
+    {% include "partials/en/language-note.html" %}
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="top-flow">
+  <div class="wrap split">
+    <header class="split__head">
+      <p class="eyebrow">For care facilities</p>
+      <h2 id="top-flow" class="section__title">Start with a free overview report.</h2>
+      <p>Before I ask for any of your data, I show you what public data alone can tell. Read it first, then decide whether to go further.</p>
+      <p><a class="link-arrow" href="consulting.html#consulting-flow">See the steps and prices</a></p>
+      <p class="split__aside">If you are planning to open or expand a facility, see the <a href="opening.html">new-facility report</a>.</p>
+    </header>
+    <ol class="steps steps--rows split__body">
+      <li class="step">
+        <p class="step__name">Overview report</p>
+        <p class="step__price">Free</p>
+        <p class="step__desc">Your position in the local area, from public data only.</p>
+      </li>
+      <li class="step">
+        <p class="step__name">Internal data report</p>
+        <p class="step__price">{{ site.report_price() }}</p>
+        <p class="step__desc">Your own data answers what public data can’t: for example, which morning and night hours are short-staffed and by how many people, or how your staffing compares with the national standard.</p>
+      </li>
+      <li class="step">
+        <p class="step__name">Monthly report</p>
+        <p class="step__price">{{ site.price('pricing.monthly', suffix='/month') }}</p>
+        <p class="step__desc">The same figures recalculated from each month’s duty roster, with changes from the month before on one or two pages.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="top-values">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="top-values" class="section__title">Principles</h2>
+    </header>
+    <ul class="trio">
+      <li>
+        <h3>Show the evidence and its limits</h3>
+        <p>I write down separately what the numbers can and can’t say, and never make a result look bigger than it is.</p>
+      </li>
+      <li>
+        <h3>Name the source of the data</h3>
+        <p>I tell you which data I used, what date it is from and how I calculated it, so that it can be checked later.</p>
+      </li>
+      <li>
+        <h3>Stay neutral</h3>
+        <p>Whether or not a facility is a consulting client, its scores and ranking on Kaigo Shisetsu Sagashi stay the same.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="top-who">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="top-who" class="section__title">Who runs Katan</h2>
+    </header>
+    <div class="split__body who">
+      {% include "partials/who-head.html" %}
+      {% if site.shown('owner.affiliation') %}
+      <p>A master’s student at the {{ cfg.en.affiliation }}, researching {{ cfg.en.research }}.</p>
+      {% else %}
+      <p>A graduate student researching {{ cfg.en.research }}.</p>
+      {% endif %}
+      <p>I built and run Kaigo Shisetsu Sagashi, which compares care facilities across Japan on the same scale, by myself. Katan’s work is kept apart from my research and uses only public data and data entrusted to me by clients.</p>
+      <p class="btn-row">
+        <a class="link-arrow" href="profile.html">See the profile</a>
+        {% if site.shown('links.note') %}{{ site.ext_link('links.note', 'Read note (Japanese)', 'link-ext') }}{% endif %}
+        {% if site.shown('contact.x_url') %}{{ site.ext_link('contact.x_url', 'See X', 'link-ext') }}{% endif %}
+      </p>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}

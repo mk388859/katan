@@ -43,6 +43,25 @@ PAGES = [
 ]
 NAV = ["opening", "consulting", "tutoring", "kaigo-sagashi", "profile"]
 
+# 英語のページ（src/pages/en/ → 公開先の en/）。id とファイル名は日本語のページと同じにして、
+# 日本語と英語の切り替えで、同じ内容のページへ移れるようにする。
+# ここに無いページ（レポートの見本、404）は日本語だけ。そこで「English」を押すと、英語のトップへ移る。
+EN_LABELS = {
+    "top": "Home",
+    "consulting": "Consulting",
+    "opening": "New facilities",
+    "tutoring": "Tutoring",
+    "kaigo-sagashi": "Facility search",
+    "profile": "Profile",
+    "contact": "Contact",
+    "privacy": "Privacy policy",
+}
+for _p in PAGES:
+    _p.update(lang="ja", path=_p["file"], has_en=_p["id"] in EN_LABELS)
+PAGES_EN = [{"id": p["id"], "file": p["file"], "label": EN_LABELS[p["id"]],
+             "lang": "en", "path": "en/" + p["file"], "has_en": True}
+            for p in PAGES if p["id"] in EN_LABELS]
+
 # 設定のうち、決まっていないと公開できないもの。値は確認リストに出す説明。
 CONFIG_LABELS = {
     "site.url": "公開する URL（GitHub のリポジトリ名か独自ドメインで決まります）",
@@ -86,6 +105,32 @@ EXT_ICON = Markup(
     'stroke-linecap="round" stroke-linejoin="round"/></svg>'
 )
 NEW_TAB = Markup('<span class="sr-only">（別のタブで開きます）</span>')
+NEW_TAB_EN = Markup('<span class="sr-only"> (opens in a new tab)</span>')
+
+
+# ---- 英語のページでの、金額と日付の書き方（設定は日本語の書き方のまま、1 か所で直せるように）
+MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December")
+TAX_EN = {"税込": "tax included", "税別": "plus tax", "税抜": "plus tax"}
+
+
+def yen(text: str) -> str:
+    """「9,800円」→「¥9,800」、「50,000円から」→「from ¥50,000」。"""
+    m = re.fullmatch(r"([\d,]+)円(から|〜|～)?", str(text).strip())
+    if not m:
+        raise ValueError(f'英語のページで使えない金額の書き方です: "{text}"（「9,800円」か「50,000円から」の形にしてください）')
+    return ("from " if m.group(2) else "") + "¥" + m.group(1)
+
+
+def en_date(text: str) -> str:
+    """「2026年12月20日」→「December 20, 2026」、「2026年6月末」→「the end of June 2026」。"""
+    m = re.fullmatch(r"(\d{4})年(\d{1,2})月(?:(\d{1,2})日|(末))?", str(text).strip())
+    if not m:
+        raise ValueError(f'英語のページで使えない日付の書き方です: "{text}"（「2026年12月20日」の形にしてください）')
+    month = MONTHS[int(m.group(2)) - 1]
+    if m.group(3):
+        return f"{month} {int(m.group(3))}, {m.group(1)}"
+    return ("the end of " if m.group(4) else "") + f"{month} {m.group(1)}"
 
 
 class Site:
@@ -100,6 +145,26 @@ class Site:
         self.recording = True     # False の間は、未定・要確認を数えない（確認リストのページ用）
         self.todos = []           # [(page_id, label)]
         self.checks = []          # [(page_id, check_id)]
+
+    # ---- 日本語と英語
+    @property
+    def en(self) -> bool:
+        """いま作っているのが、英語のページか。"""
+        return bool(self.page) and self.page.get("lang") == "en"
+
+    def tr(self, ja: str, en: str) -> str:
+        """日本語と英語で共通の部品（枠や図）の文字を、いまのページの言葉で返す。"""
+        return en if self.en else ja
+
+    def new_tab(self) -> Markup:
+        return NEW_TAB_EN if self.en else NEW_TAB
+
+    def tax(self) -> str:
+        """文の中の金額に添える税の表記（「（税込）」「 (tax included)」）。出さない設定なら空。"""
+        if not self.shown("pricing.tax_label"):
+            return ""
+        label = self.get("pricing.tax_label")
+        return f" ({TAX_EN.get(label, label)})" if self.en else f"（{label}）"
 
     # ---- 設定の読み取り
     def get(self, key: str):
@@ -148,13 +213,13 @@ class Site:
                 Markup(' class="{} is-todo"').format(cls) if cls else Markup(' class="is-todo"'),
                 text, self.todo(CONFIG_LABELS.get(key, key)))
         return Markup('<a{} href="{}" target="_blank" rel="noopener">{}{}{}</a>').format(
-            cls_attr, self.get(key), text, EXT_ICON if icon else "", NEW_TAB)
+            cls_attr, self.get(key), text, EXT_ICON if icon else "", self.new_tab())
 
     def href(self, url: str, text: str, cls: str = "", icon: bool = True) -> Markup:
         """URL を直接書く外部リンク（介護施設さがしの下のページなど）。"""
         cls_attr = Markup(' class="{}"').format(cls) if cls else Markup("")
         return Markup('<a{} href="{}" target="_blank" rel="noopener">{}{}{}</a>').format(
-            cls_attr, url, text, EXT_ICON if icon else "", NEW_TAB)
+            cls_attr, url, text, EXT_ICON if icon else "", self.new_tab())
 
     def email_link(self, cls: str = "") -> Markup:
         state = self.state("contact.email")
@@ -170,40 +235,49 @@ class Site:
         """問い合わせの方法のうち、載せるもの。"""
         ways = []
         if self.shown("contact.form.provider"):
-            ways.append("フォーム")
+            ways.append(self.tr("フォーム", "the form"))
         if self.shown("contact.email"):
-            ways.append("メール")
+            ways.append(self.tr("メール", "email"))
         if self.shown("contact.x_url"):
-            ways.append("X の DM ")      # うしろの空白は、続く日本語との間をあけるため
+            ways.append(self.tr("X の DM ", "a direct message on X"))      # うしろの空白は、続く日本語との間をあけるため
         return ways
 
     def ways_text(self) -> str:
         """問い合わせの方法を、文の中に入れる形で返す（「フォームと X の DM 」「フォーム、メール、X の DM 」）。"""
         ways = self.contact_ways()
+        if self.en:
+            return self.join_en(ways)
         if len(ways) == 2:
             return ways[0] + ("と " if ways[1].startswith("X") else "と") + ways[1]
         return "、".join(ways)
+
+    @staticmethod
+    def join_en(ways: list[str]) -> str:
+        """「the form, email or a direct message on X」の形にする。"""
+        return ", ".join(ways[:-1]) + " or " + ways[-1] if len(ways) > 1 else "".join(ways)
 
     def report_price(self) -> Markup:
         """内部データ分析レポートの料金。"""
         return self.price("pricing.report_from")
 
-    def price(self, key: str, prefix: str = "") -> Markup:
+    def price(self, key: str, prefix: str = "", suffix: str = "") -> Markup:
         """コンサルティングの料金。税の表記（「税込」など）を、横に小さく添える。"""
-        price = escape(prefix) + escape(self.get(key))
+        price = escape(prefix) + escape(yen(self.get(key)) if self.en else self.get(key)) + escape(suffix)
         state = self.state("pricing.tax_label")
         if state == "off":
             return price
         if state == "todo":
             return price + Markup(" ") + self.todo(CONFIG_LABELS["pricing.tax_label"])
-        return price + Markup('<span class="step__tax">（{}）</span>').format(self.get("pricing.tax_label"))
+        return price + Markup('<span class="step__tax">{}</span>').format(self.tax())
 
     def other_ways_text(self) -> str:
         """フォームのほかの問い合わせの方法（「X の DM 」「メールか X の DM 」）。無ければ空。
 
         フォームから送れなかったときの案内に使う。
         """
-        ways = [w for w in self.contact_ways() if w != "フォーム"]
+        ways = [w for w in self.contact_ways() if w not in ("フォーム", "the form")]
+        if self.en:
+            return self.join_en(ways)
         if len(ways) == 2:
             return ways[0] + ("か " if ways[1].startswith("X") else "か") + ways[1]
         return "".join(ways)
@@ -218,13 +292,13 @@ class Site:
         return self.ads_on() and self.is_set("ads.slot")
 
     def ad_here(self) -> bool:
-        """いま作っているページに、広告の枠を置くか（広告を出せるかどうかは ads_live で見る）。"""
-        return self.state("ads.adsense_client") != "off" and self.page["id"] in self.get("ads.pages")
+        """いま作っているページに、広告の枠を置くか（広告を出せるかどうかは ads_live で見る）。英語のページには置かない。"""
+        return not self.en and self.state("ads.adsense_client") != "off" and self.page["id"] in self.get("ads.pages")
 
     def career(self) -> list[dict]:
         """経歴（「見出し｜内容」を 1 行に 1 つ）を、表にしやすい形にして返す。"""
         rows = []
-        for line in str(self.get("owner.career")).splitlines():
+        for line in str(self.get("en.career" if self.en else "owner.career")).splitlines():
             line = line.strip()
             if not line or line == "-":
                 continue
@@ -266,7 +340,7 @@ def json_ld(cfg: dict, site_url: str) -> Markup:
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "WebSite", "@id": site_url + "#website", "url": site_url,
-             "name": cfg["site"]["name"], "inLanguage": "ja",
+             "name": cfg["site"]["name"], "inLanguage": ["ja", "en"],
              "publisher": {"@id": site_url + "#katan"}},
             {"@type": "Organization", "@id": site_url + "#katan", "name": cfg["site"]["name"],
              "url": site_url, "logo": site_url + "assets/img/apple-touch-icon.png",
@@ -311,6 +385,8 @@ def build(preview: bool, out: Path, config: Path) -> int:
     count = cfg["kaigo_sagashi"]["count"]
     cfg["site"]["description"] = cfg["site"]["description"].replace("{件数}", count)
     cfg["owner"]["career"] = cfg["owner"]["career"].replace("{件数}", count)
+    for key in ("description", "career"):
+        cfg["en"][key] = cfg["en"][key].replace("{件数}", count)
 
     # 確認メモは、手元だけに置くファイル（リポジトリには入れない）。無ければ、目印を付けずに作る
     checks_file = SRC / "checks.toml"
@@ -353,12 +429,17 @@ def build(preview: bool, out: Path, config: Path) -> int:
         site_url=site_url,
         map=map_meta,
         nav=[pages_by_id[i] for i in NAV],
+        nav_en=[p for i in NAV for p in PAGES_EN if p["id"] == i],
+        tr=site.tr,
+        yen=yen,
+        en_date=en_date,
         pages=pages_by_id,
         versions=versions,
         year=datetime.date.today().year,
         today=datetime.date.today(),
         ext_icon=EXT_ICON,
         ad_pages=[p for p in PAGES if p["id"] in ad_pages],
+        ad_pages_en=[p for p in PAGES_EN if p["id"] in ad_pages],
         json_ld=json_ld(cfg, site_url) if site_url else "",
     )
     env.filters["comma"] = lambda n: f"{int(n):,}"
@@ -386,6 +467,15 @@ def build(preview: bool, out: Path, config: Path) -> int:
         html = env.get_template(f"pages/{page['file']}").render(page=page, root=root)
         (out / page["file"]).write_text(html, encoding="utf-8")
 
+    # 英語のページ。部品（CSS、画像など）は、1 つ上のフォルダのものを使う
+    (out / "en").mkdir()
+    for page in PAGES_EN:
+        site.page = page
+        html = env.get_template(f"pages/en/{page['file']}").render(page=page, root="../")
+        # 本文の書体では ’ が全角の幅になり、「Katan’ s」のように間があくので、幅のせまい ' にする
+        html = html.replace("’", "'")
+        (out / page["path"]).write_text(html, encoding="utf-8")
+
     # 未定の項目を、決めることごとにまとめる（出てきた順）
     todo_groups = {}
     for page_id, label in site.todos:
@@ -394,7 +484,8 @@ def build(preview: bool, out: Path, config: Path) -> int:
                  for label, used in todo_groups.items()]
 
     if preview:
-        site.page = {"id": "review", "file": "review.html", "label": "確認リスト"}
+        site.page = {"id": "review", "file": "review.html", "label": "確認リスト",
+                     "lang": "ja", "path": "review.html", "has_en": False}
         site.recording = False
         check_rows = []
         for check_id, body in site.checks_def.items():
@@ -420,8 +511,8 @@ def build(preview: bool, out: Path, config: Path) -> int:
     (out / ".nojekyll").write_text("", encoding="utf-8")
 
     if not preview and site_url:
-        urls = [site_url + ("" if p["file"] == "index.html" else p["file"])
-                for p in PAGES if p["id"] != "notfound"]
+        urls = [site_url + p["path"].removesuffix("index.html")
+                for p in PAGES + PAGES_EN if p["id"] != "notfound"]
         xml = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
         xml += [f"  <url><loc>{u}</loc></url>" for u in urls]
@@ -436,7 +527,7 @@ def build(preview: bool, out: Path, config: Path) -> int:
     failed = bool(todo_rows) and not preview
     if not failed:
         mode = "プレビュー用" if preview else "公開用"
-        print(f"{mode}のサイトを {out} に作りました（{len(PAGES) + (1 if preview else 0)} ページ）。")
+        print(f"{mode}のサイトを {out} に作りました（{len(PAGES) + len(PAGES_EN) + (1 if preview else 0)} ページ）。")
         if not preview:
             ga = cfg["analytics"]["ga4_id"] if site.is_set("analytics.ga4_id") else "なし"
             if site.ads_live():

@@ -1,16 +1,16 @@
 {#- 介護施設さがし：5つの点数のイメージ。数値は「点数の付け方」のページの計算例と同じ。 -#}
-{%- set rows = [('地域', 80), ('費用', 60), ('介護度', 70), ('医療', 100), ('介護の質', 50)] -%}
+{%- set rows = [(tr('地域', 'Location'), 80), (tr('費用', 'Cost'), 60), (tr('介護度', 'Care level'), 70), (tr('医療', 'Medical care'), 100), (tr('介護の質', 'Quality of care'), 50)] -%}
 <figure class="plate plate--sample">
-  <p class="plate__tag">画面のイメージ</p>
-  <p class="scores__name">施設A<span>（架空の例）</span></p>
+  <p class="plate__tag">{{ tr('画面のイメージ', 'What the screen shows') }}</p>
+  <p class="scores__name">{{ tr('施設A', 'Facility A') }}<span>{{ tr('（架空の例）', ' (fictional)') }}</span></p>
   <dl class="meters">
     {% for name, v in rows %}
     <div class="meter">
       <dt>{{ name }}</dt>
-      <dd><span class="meter__track"><span class="meter__fill" style="--v:{{ v }}"></span></span><span class="meter__num">{{ v }}<span class="sr-only">点</span></span></dd>
+      <dd><span class="meter__track"><span class="meter__fill" style="--v:{{ v }}"></span></span><span class="meter__num">{{ v }}<span class="sr-only">{{ tr('点', ' points') }}</span></span></dd>
     </div>
     {% endfor %}
   </dl>
-  <p class="scores__total"><span>総合点</span><b>72</b><span>点（5つの平均）</span></p>
-  <figcaption>「介護施設さがし」の「点数の付け方」にある計算の例を、図にしたものです。重視する項目を選ぶと、その項目を2倍、3倍に数えて平均します。</figcaption>
+  <p class="scores__total"><span>{{ tr('総合点', 'Overall') }}</span><b>72</b><span>{{ tr('点（5つの平均）', '/ 100 (average of the five)') }}</span></p>
+  <figcaption>{{ tr('「介護施設さがし」の「点数の付け方」にある計算の例を、図にしたものです。重視する項目を選ぶと、その項目を2倍、3倍に数えて平均します。', 'A drawing of the worked example on the site’s scoring page. If you choose what matters most to you, that score counts two or three times in the average.') }}</figcaption>
 </figure>

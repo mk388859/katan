@@ -1,7 +1,14 @@
 {#- 全ページ共通のレイアウト。各ページは title と description を決めて、main ブロックに中身を書く。 -#}
-{%- set canonical = (site_url ~ ('' if page.file == 'index.html' else page.file)) if site_url else '' -%}
+{#- root は部品（CSS、画像など）の置き場、base は同じ言葉のページの置き場。英語のページは en/ の中にある。 -#}
+{%- set en = page.lang == 'en' -%}
+{%- set base = '' if en else root -%}
+{%- set tail = '' if page.file == 'index.html' else page.file -%}
+{%- set canonical = (site_url ~ ('en/' if en else '') ~ tail) if site_url else '' -%}
+{#- 同じ内容の、もう一方の言葉のページ。英語が無いページからは、英語のトップへ。 -#}
+{%- set ja_href = ('../' ~ (page.file if tail else '')) if en else '' -%}
+{%- set en_href = '' if en else (root ~ 'en/' ~ (tail if page.has_en else '')) -%}
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="{{ page.lang }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,6 +23,11 @@
 {% endif %}
 {% if canonical and page.id != 'notfound' %}
 <link rel="canonical" href="{{ canonical }}">
+{% if page.has_en %}
+<link rel="alternate" hreflang="ja" href="{{ site_url }}{{ tail }}">
+<link rel="alternate" hreflang="en" href="{{ site_url }}en/{{ tail }}">
+<link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ tail }}">
+{% endif %}
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:image" content="{{ site_url }}assets/img/ogp.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +35,7 @@
 {% endif %}
 <meta property="og:type" content="{{ 'website' if page.id == 'top' else 'article' }}">
 <meta property="og:site_name" content="{{ cfg.site.name }}">
-<meta property="og:locale" content="ja_JP">
+<meta property="og:locale" content="{{ tr('ja_JP', 'en_US') }}">
 <meta property="og:title" content="{{ title }}">
 <meta property="og:description" content="{{ description }}">
 <meta name="twitter:card" content="summary_large_image">
@@ -48,7 +60,7 @@
 {% block head %}{% endblock %}
 </head>
 <body class="page-{{ page.id }}">
-<a class="skip" href="#main">本文へ進む</a>
+<a class="skip" href="#main">{{ tr('本文へ進む', 'Skip to main content') }}</a>
 {% if preview %}
 <aside class="pv-bar" aria-label="プレビュー版の説明">
   <p><strong>プレビュー版</strong>（確認用。公開用のサイトとは別です）　<span class="todo">未定</span> は決まっていない項目{% if site.checks_on %}、<span class="pv-check pv-check--sample">確認</span> は内容の確認が必要な所{% endif %}です。</p>
@@ -57,19 +69,28 @@
 {% endif %}
 <header class="site-header">
   <div class="wrap site-header__bar">
-    <a class="brand" href="{{ root or './' }}"{% if page.id == 'top' %} aria-current="page"{% endif %}>
+    <a class="brand" href="{{ base or './' }}"{% if page.id == 'top' %} aria-current="page"{% endif %}>
       <svg class="brand__mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle class="brand__ring" cx="12" cy="12" r="9.5"/><circle class="brand__dot" cx="12" cy="12" r="4"/></svg>
       <span class="brand__name">{{ cfg.site.name }}</span>
     </a>
+    <p class="lang" role="group" aria-label="{{ tr('言葉の切り替え', 'Language') }}">
+      {% if en %}
+      <a class="lang__item" href="{{ ja_href }}" lang="ja" hreflang="ja" data-lang-link>日本語</a>
+      <span class="lang__item is-current" aria-current="true">English</span>
+      {% else %}
+      <span class="lang__item is-current" aria-current="true">日本語</span>
+      <a class="lang__item" href="{{ en_href }}" lang="en" hreflang="en"{% if page.has_en %} data-lang-link{% endif %}>English</a>
+      {% endif %}
+    </p>
     <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" hidden>
-      <span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__label">メニュー</span>
+      <span class="nav-toggle__bars" aria-hidden="true"></span><span class="nav-toggle__label">{{ tr('メニュー', 'Menu') }}</span>
     </button>
-    <nav id="site-nav" class="site-nav" aria-label="サイトの案内">
+    <nav id="site-nav" class="site-nav" aria-label="{{ tr('サイトの案内', 'Site') }}">
       <ul>
-        {% for item in nav %}
-        <li><a href="{{ root }}{{ item.file }}"{% if page.id == item.id %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% for item in (nav_en if en else nav) %}
+        <li><a href="{{ base }}{{ item.file }}"{% if page.id == item.id %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {% endfor %}
-        <li class="site-nav__cta"><a class="btn btn--primary btn--sm" href="{{ root }}contact.html"{% if page.id == 'contact' %} aria-current="page"{% endif %}>お問い合わせ</a></li>
+        <li class="site-nav__cta"><a class="btn btn--primary btn--sm" href="{{ base }}contact.html"{% if page.id == 'contact' %} aria-current="page"{% endif %}>{{ tr('お問い合わせ', 'Contact') }}</a></li>
       </ul>
     </nav>
   </div>
@@ -103,36 +124,41 @@
         <svg class="brand__mark" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><circle class="brand__ring" cx="12" cy="12" r="9.5"/><circle class="brand__dot" cx="12" cy="12" r="4"/></svg>
         <span class="brand__name">{{ cfg.site.name }}</span>
       </p>
-      <p class="site-footer__tagline">{{ cfg.site.tagline }}</p>
-      <p class="site-footer__sig">{{ cfg.site.name }}　{{ cfg.owner.name }}{% if site.shown('owner.affiliation') %}<br>{{ cfg.owner.affiliation }}{% endif %}</p>
+      <p class="site-footer__tagline">{{ tr(cfg.site.tagline, cfg.en.tagline) }}</p>
+      <p class="site-footer__sig">{{ cfg.site.name }}{{ tr('　', ' / ') }}{{ tr(cfg.owner.name, cfg.en.name) }}{% if site.shown('owner.affiliation') %}<br>{{ tr(cfg.owner.affiliation, cfg.en.affiliation) }}{% endif %}</p>
     </div>
-    <nav class="site-footer__nav" aria-label="このサイトのページ">
-      <h2 class="site-footer__h">このサイト</h2>
+    <nav class="site-footer__nav" aria-label="{{ tr('このサイトのページ', 'Pages on this site') }}">
+      <h2 class="site-footer__h">{{ tr('このサイト', 'This site') }}</h2>
       <ul>
-        <li><a href="{{ root }}opening.html">開設・増設判断レポート</a></li>
-        <li><a href="{{ root }}consulting.html">コンサルティング</a></li>
-        <li><a href="{{ root }}samples.html">レポートの見本</a></li>
-        <li><a href="{{ root }}tutoring.html">個別指導</a></li>
-        <li><a href="{{ root }}kaigo-sagashi.html">介護施設さがしの紹介</a></li>
-        <li><a href="{{ root }}profile.html">プロフィール</a></li>
-        <li><a href="{{ root }}contact.html">お問い合わせ</a></li>
-        <li><a href="{{ root }}privacy.html">プライバシーポリシー</a></li>
+        <li><a href="{{ base }}opening.html">{{ tr('開設・増設判断レポート', 'New-facility report') }}</a></li>
+        <li><a href="{{ base }}consulting.html">{{ tr('コンサルティング', 'Consulting') }}</a></li>
+        <li><a href="{{ root }}samples.html"{% if en %} hreflang="ja"{% endif %}>{{ tr('レポートの見本', 'Sample reports (Japanese)') }}</a></li>
+        <li><a href="{{ base }}tutoring.html">{{ tr('個別指導', 'Tutoring') }}</a></li>
+        <li><a href="{{ base }}kaigo-sagashi.html">{{ tr('介護施設さがしの紹介', 'Facility search') }}</a></li>
+        <li><a href="{{ base }}profile.html">{{ tr('プロフィール', 'Profile') }}</a></li>
+        <li><a href="{{ base }}contact.html">{{ tr('お問い合わせ', 'Contact') }}</a></li>
+        <li><a href="{{ base }}privacy.html">{{ tr('プライバシーポリシー', 'Privacy policy') }}</a></li>
       </ul>
     </nav>
-    <nav class="site-footer__nav" aria-label="外部のサイト">
-      <h2 class="site-footer__h">ほかの場所</h2>
+    <nav class="site-footer__nav" aria-label="{{ tr('外部のサイト', 'External sites') }}">
+      <h2 class="site-footer__h">{{ tr('ほかの場所', 'Elsewhere') }}</h2>
       <ul>
-        <li>{{ site.ext_link('links.kaigo_sagashi', '介護施設さがし') }}</li>
-        {% if site.shown('links.coconala') %}<li>{{ site.ext_link('links.coconala', 'ココナラ') }}</li>{% endif %}
+        <li>{{ site.ext_link('links.kaigo_sagashi', tr('介護施設さがし', 'Kaigo Shisetsu Sagashi')) }}</li>
+        {% if site.shown('links.coconala') %}<li>{{ site.ext_link('links.coconala', tr('ココナラ', 'Coconala')) }}</li>{% endif %}
         {% if site.shown('links.note') %}<li>{{ site.ext_link('links.note', 'note') }}</li>{% endif %}
         {% if site.shown('contact.x_url') %}<li>{{ site.ext_link('contact.x_url', 'X') }}</li>{% endif %}
       </ul>
     </nav>
   </div>
   <div class="wrap site-footer__fine">
+    {% if en %}
+    <p>Katan is a sole proprietorship run by {{ cfg.en.name }}. It has no connection with the university or research lab {{ cfg.en.name }} belongs to, and neither the university nor the lab operates or supervises it.</p>
+    <p>The dot map on the home page was made by processing open data (as of {{ en_date(map.as_of) }}, CC BY 4.0) from the Long-Term Care Service Information Publication System of Japan’s Ministry of Health, Labour and Welfare. Land shapes are from Natural Earth.</p>
+    {% else %}
     <p>Katan は、{{ cfg.owner.name }}が個人で営む事業です。所属する大学・研究室とは関係がなく、大学や研究室が運営・監修するものではありません。</p>
     <p>トップページの分布図は、厚生労働省「介護サービス情報公表システム」のオープンデータ（{{ map.as_of }}時点、CC BY 4.0）を加工して作りました。陸地の形は Natural Earth によります。</p>
-    <p class="site-footer__copy"><small>© {{ year }} {{ cfg.site.name }}　{{ cfg.owner.name }}</small></p>
+    {% endif %}
+    <p class="site-footer__copy"><small>© {{ year }} {{ cfg.site.name }}{{ tr('　', ' / ') }}{{ tr(cfg.owner.name, cfg.en.name) }}</small></p>
   </div>
 </footer>
 <script src="{{ root }}assets/js/site.js?v={{ versions.js }}" defer></script>

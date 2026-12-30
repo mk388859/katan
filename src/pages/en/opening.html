@@ -1,0 +1,241 @@
+{% extends "layout.html" %}
+{% set title = "New-facility report for care facilities in Japan | Katan" %}
+{% set description = "For organizations planning to open or expand a care facility in Japan, and the firms that support them. A report on the older population, competing facilities and municipal plans around a candidate site, from public data only." %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="opening-title">
+  <div class="wrap page-head__grid">
+    <div class="page-head__text">
+      <p class="eyebrow">For organizations planning a facility, and the firms that support them</p>
+      <h1 id="opening-title" class="page-head__title">A document for deciding whether to open there.</h1>
+      <p class="lead">I research the older population, competing facilities and municipal plans around a candidate site, and set them out with the points to weigh. I use public data only and do not take any internal documents from your facility or organization.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="contact.html?topic=opening">Ask about a report</a>
+        <a class="btn btn--ghost" href="#opening-real">See a sample</a>
+      </div>
+      {% include "partials/en/language-note.html" %}
+    </div>
+    <div class="page-head__figure">
+      <div class="price-card">
+        <p class="price-card__label">New-facility report</p>
+        <dl class="price-list">
+          <div><dt>One candidate site</dt><dd>{{ site.price('pricing.opening') }}</dd></div>
+          <div><dt>Target delivery</dt><dd>5 business days</dd></div>
+        </dl>
+        <p class="price-card__note">The number of days is a guide, counted from the day the site, the type of facility and its capacity are settled.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="opening-when">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="opening-when" class="section__title">When it helps</h2>
+    </header>
+    <ul class="split__body ticks">
+      <li>You need material to explain a plan to open or expand to your board.</li>
+      <li>You want to decide whether to apply to a municipality’s public call before it closes.</li>
+      <li>You have several candidate sites and want to narrow down which to study closely.</li>
+      <li>You are helping a client open a facility and want to outsource the research on the catchment area and competitors.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="opening-contents">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="opening-contents" class="section__title">What the report covers</h2>
+      <p><a class="link-arrow link-arrow--down" href="#opening-real">Check it in the sample</a></p>
+    </header>
+    <dl class="split__body promises">
+      <div>
+        <dt>The older population and its outlook</dt>
+        <dd>Until when the population aged 75 or over and 85 or over will grow in the municipality, and when it will start to fall.</dd>
+      </div>
+      <div>
+        <dt>Competing facilities</dt>
+        <dd>The number, capacity and location of facilities within 5 km of the site, with the same type and other types shown separately.</dd>
+      </div>
+      <div>
+        <dt>Supply of care services</dt>
+        <dd>How much residential capacity there is for the people certified as needing care or support, compared with the prefecture as a whole.</dd>
+      </div>
+      <div>
+        <dt>Municipal plans and public calls</dt>
+        <dd>The number of places planned in the municipality’s long-term care insurance plan, the published conditions of its public calls, and what to confirm before applying.</dd>
+      </div>
+      <div>
+        <dt>Points to weigh and what to find out next</dt>
+        <dd>The issues the numbers raise and what public data can’t tell you, including whom to ask and what to ask them.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--rule" id="opening-real" aria-labelledby="opening-real-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="opening-real-title" class="section__title">A sample made with real data</h2>
+      <p class="section__intro">It imagines opening an 18-person dementia group home in Ikoma City, Nara Prefecture. It is a five-page A4 PDF in Japanese, in the same form as the report you would receive.</p>
+      <p class="real__flag">The figures are real public data. The plan to open is fictional.</p>
+    </header>
+    <div class="real">
+      <ul class="real__pages">
+        {% for n, alt in [(1, 'page 1: the candidate site and summary'), (2, 'page 2: a graph of the population aged 85 or over and a table of care service supply'), (3, 'page 3: a map and list of facilities within 5 km')] %}
+        <li><a href="{{ root }}sample-report-ikoma.pdf#page={{ n }}"><img src="{{ root }}assets/img/sample-ikoma-{{ n }}.webp" width="720" height="1019" loading="lazy" alt="Sample report, {{ alt }}"></a></li>
+        {% endfor %}
+      </ul>
+      <div class="real__text">
+        <h3>What this sample found</h3>
+        <ul class="plain">
+          <li>The population aged 85 or over is projected to grow from 5,883 in 2025 to 10,232 in 2035.</li>
+          <li>There are 25 group homes within 5 km of the site: 8 in Ikoma City and 17 outside it.</li>
+          <li>The draft of the city’s next plan (fiscal 2027 to 2029) gives no number of group homes to add. This needs to be confirmed with the city before signing for land or a building.</li>
+        </ul>
+        <p class="btn-row"><a class="btn btn--primary" href="{{ root }}sample-report-ikoma.pdf">Open the sample (PDF, 5 pages, Japanese)</a></p>
+      </div>
+    </div>
+    <p class="location__note">Made from materials checked on December 27, 2026. The city’s plan is a draft open for public comment, not a final plan. The sample was not commissioned by Ikoma City or by any facility that appears in it. Sources: Ikoma City’s draft plan and public call documents; the Ministry of Health, Labour and Welfare’s Long-Term Care Service Information Publication System open data (as of the end of June 2026, CC BY 4.0) and provisional Report on the Status of the Long-Term Care Insurance Program; and the Ministry of Land, Infrastructure, Transport and Tourism’s National Land Numerical Information. Compiled and processed by Katan.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="opening-price" aria-labelledby="opening-price-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="opening-price-title" class="section__title">Two levels of study, and prices</h2>
+      <p class="section__intro">Use the new-facility report to decide whether to go ahead, and the location analysis when you have narrowed down the site and want more detail.</p>
+    </header>
+    <div class="table-wrap">
+      <table class="table table--stack" role="table" aria-label="Differences between the new-facility report and the location analysis">
+        <thead role="rowgroup">
+          <tr role="row"><th scope="col" role="columnheader">Compare</th><th scope="col" role="columnheader">New-facility report</th><th scope="col" role="columnheader">Location analysis</th></tr>
+        </thead>
+        <tbody role="rowgroup">
+          {% macro row(name, a, b) -%}
+          <tr role="row"><th scope="row" role="rowheader">{{ name }}</th><td role="cell" data-label="New-facility report">{{ a }}</td><td role="cell" data-label="Location analysis">{{ b }}</td></tr>
+          {%- endmacro %}
+          {{ row('Price (one candidate site)', yen(cfg.pricing.opening) ~ site.tax(), yen(cfg.pricing.location_from) ~ site.tax()) }}
+          {{ row('Best for', 'Deciding whether to go ahead, or which site to study closely', 'Working out the details once the site is almost settled') }}
+          {{ row('Population outlook', 'The whole municipality', 'Calculated for the actual area, such as within 5 km of the site') }}
+          {{ row('People certified as needing care', 'Current number', 'Also projects future numbers') }}
+          {{ row('Competing facilities', 'Number, capacity and location within 5 km', 'Number, capacity and location, plus the range of monthly fees') }}
+          {{ row('Municipal plans and public calls', 'Planned places and conditions of the calls', 'Planned places and conditions of the calls') }}
+        </tbody>
+      </table>
+    </div>
+    <p class="btn-row btn-row--tight"><a class="link-arrow" href="#opening-real">Sample of the new-facility report</a><a class="link-arrow" href="{{ root }}samples.html#sample-location" hreflang="ja">Sample of the location analysis (Japanese)</a></p>
+    <p class="location__note">For two or more sites, or a wider area, I give you a quote first.</p>
+  </div>
+</section>
+
+<section class="section section--rule" id="opening-scope" aria-labelledby="opening-scope-title">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="opening-scope-title" class="section__title">Scope of the new-facility report</h2>
+      <p class="section__intro">The report organizes the local situation from public data before you decide to open. What is included for {{ yen(cfg.pricing.opening) }}{{ site.tax() }} is set in advance.</p>
+    </header>
+    <div class="duo">
+      <div>
+        <h3>Included</h3>
+        <ul class="plain">
+          <li>One candidate site and one type of facility</li>
+          <li>The population outlook for the whole municipality, and competing facilities within 5 km</li>
+          <li>Published development plans and the conditions of the latest public call</li>
+          <li>Points to weigh and what to find out next</li>
+          <li>A PDF in a set format, about five A4 pages</li>
+          <li>Corrections of errors in figures or facts</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Not included</h3>
+        <ul class="plain">
+          <li>Population within 5 km only, projections of people certified as needing care, and comparison of monthly fees (covered by the location analysis)</li>
+          <li>Interviews with municipalities or facilities, and site visits</li>
+          <li>Preparing applications or documents for public calls</li>
+          <li>Additional sites, facility types, areas or analyses (I give you a quote first)</li>
+        </ul>
+      </div>
+    </div>
+    <p class="location__note">Capacity is given only for facilities where the national open data states it. Otherwise the report says it is not stated. Residential-type private homes and serviced housing for older people are shown as totals for the whole municipality when figures are available in municipal plans or similar sources.</p>
+  </div>
+</section>
+
+<section class="section" id="opening-partner" aria-labelledby="opening-partner-title">
+  <div class="wrap split">
+    <header class="split__head">
+      <p class="eyebrow">For firms that support openings and management</p>
+      <h2 id="opening-partner-title" class="section__title">Outsource just the area and competitor analysis.</h2>
+    </header>
+    <div class="split__body">
+      <p>This is for firms that support facility openings, management consultants and registered SME consultants. Within your work for a care provider, I take on collecting public data, calculating, and turning it into figures and tables. You keep explaining and advising your client as before.</p>
+      <dl class="step__facts location__facts">
+        <div><dt>What you receive</dt><dd>Figures, tables and text on what they show. We agree at the start on a file format that fits easily into your own documents.</dd></div>
+        <div><dt>What I need from you</dt><dd>The location of the site, and the type and capacity of the facility. You can keep your client’s name confidential.</dd></div>
+        <div><dt>Confidentiality</dt><dd>I do not share the site or what we discuss with anyone without your consent, and I am willing to sign a confidentiality agreement.</dd></div>
+        <div><dt>Price</dt><dd>Single orders are the same as in the table above. For repeat orders or different items, I give you a quote.</dd></div>
+      </dl>
+      <p><a class="link-arrow" href="contact.html?topic=opening">Ask about outsourcing</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="opening-limits">
+  <div class="wrap">
+    <header class="section__head">
+      <h2 id="opening-limits" class="section__title">What public data can and can’t tell you</h2>
+    </header>
+    <div class="duo">
+      <div>
+        <h3>What it can tell you</h3>
+        <ul class="plain">
+          <li>How the older population is projected to change</li>
+          <li>Which types of facility are nearby, and with how much capacity</li>
+          <li>Whether the municipality’s plan still has room for a new facility</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it can’t tell you</h3>
+        <ul class="plain">
+          <li>How many people will move in after opening, or whether it will pay</li>
+          <li>Occupancy at nearby facilities, or how many people are waiting</li>
+          <li>Whether you can hire staff, or how suitable the land and building are</li>
+        </ul>
+        <p>The report says so plainly where something can’t be known, and adds how to find out.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="opening-faq">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="opening-faq" class="section__title">Questions</h2>
+    </header>
+    <div class="split__body faq">
+      <details>
+        <summary>We don’t have an exact address yet.</summary>
+        <p>A neighborhood name or the nearest station is enough. If you have only decided on the municipality, please ask.</p>
+      </details>
+      <details>
+        <summary>What data do you use?</summary>
+        <p>Mainly the population projections in National Land Numerical Information (Ministry of Land, Infrastructure, Transport and Tourism), the Long-Term Care Service Information Publication System’s open data and the Report on the Status of the Long-Term Care Insurance Program (Ministry of Health, Labour and Welfare), and the plans and public call documents that municipalities publish. The report names each source and its date.</p>
+      </details>
+      <details>
+        <summary>Could our plan become known to others?</summary>
+        <p>I do not pass on your request to third parties without your consent. I do not put it on Kaigo Shisetsu Sagashi or use it in research.</p>
+      </details>
+      <details>
+        <summary>How is this different from the free overview report?</summary>
+        <p>The free overview report is a summary for an existing facility that wants to know its position in the area. The new-facility report is for deciding whether to open, so it also covers the population outlook, municipal plans, points to weigh and what to find out next.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% set cta_title = "Tell me the site and the type of facility." %}
+{% set cta_text = "I will first reply with what I can prepare and by when. You can decide whether to order after that." %}
+{% set cta_label = "Ask about a report" %}
+{% set cta_href = "contact.html?topic=opening" %}
+{% include "partials/cta.html" %}
+{% endblock %}

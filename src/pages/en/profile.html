@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+{% set title = "Profile | Katan" %}
+{% set description = "Profile of " ~ cfg.en.name ~ ", who works as Katan: running a care facility search site, analyzing data for care facilities, and tutoring in statistics and data analysis." %}
+
+{% block main %}
+<section class="page-head" aria-labelledby="profile-title">
+  <div class="wrap page-head__grid page-head__grid--profile">
+    <div class="page-head__text">
+      <p class="eyebrow">Profile</p>
+      <h1 id="profile-title" class="page-head__title page-head__title--name">{{ cfg.en.name }}<span class="page-head__kana" lang="ja">{{ cfg.owner.name }}</span></h1>
+      {% if site.shown('owner.affiliation') %}
+      <p class="lead">I work with care data under the name {{ cfg.site.name }}. I am a master’s student at the {{ cfg.en.affiliation }}, researching {{ cfg.en.research }}.</p>
+      {% else %}
+      <p class="lead">I work with care data under the name {{ cfg.site.name }}. I am a graduate student researching {{ cfg.en.research }}.</p>
+      {% endif %}
+    </div>
+    {% if site.is_set('owner.photo') %}
+    <div class="page-head__figure">
+      <img class="portrait" src="{{ root }}assets/img/{{ cfg.owner.photo }}" alt="{{ cfg.en.photo_alt }}" width="400" height="400" decoding="async">
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="profile-work">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="profile-work" class="section__title">What I do</h2>
+    </header>
+    <dl class="split__body deflist deflist--wide">
+      <div>
+        <dt><a href="kaigo-sagashi.html">Running Kaigo Shisetsu Sagashi</a></dt>
+        <dd>A site for comparing {{ cfg.kaigo_sagashi.count }} care facilities and senior housing across Japan on the same scale. I built it and run it by myself.</dd>
+      </div>
+      <div>
+        <dt><a href="opening.html">New-facility reports</a></dt>
+        <dd>For organizations planning to open or expand a care facility, and the firms that support them, I research the area around a candidate site using public data.</dd>
+      </div>
+      <div>
+        <dt><a href="consulting.html">Consulting for care facilities</a></dt>
+        <dd>I combine public data with a facility’s own data to show its strengths in numbers and to review how staff are deployed.</dd>
+      </div>
+      <div>
+        <dt><a href="tutoring.html">Tutoring in statistics and data analysis</a></dt>
+        <dd>One-to-one lessons by video call, booked through Coconala.</dd>
+      </div>
+      {% if site.shown('links.note') or site.shown('contact.x_url') %}
+      <div>
+        <dt>Writing</dt>
+        <dd>
+          <span class="btn-row btn-row--tight">
+            {% if site.shown('links.note') %}{{ site.ext_link('links.note', 'Read note (Japanese)', 'link-ext') }}{% endif %}
+            {% if site.shown('contact.x_url') %}{{ site.ext_link('contact.x_url', 'See X', 'link-ext') }}{% endif %}
+          </span>
+        </dd>
+      </div>
+      {% endif %}
+    </dl>
+  </div>
+</section>
+
+{% if site.is_set('owner.career') %}
+<section class="section section--rule" aria-labelledby="profile-career">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="profile-career" class="section__title">Background</h2>
+    </header>
+    <div class="split__body">
+      <dl class="timeline">
+        {% for row in site.career() %}
+        <div><dt>{{ row.when }}</dt><dd>{{ row.what }}</dd></div>
+        {% endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section section--rule" aria-labelledby="profile-relation">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="profile-relation" class="section__title">Research and business</h2>
+    </header>
+    <div class="split__body">
+      <p>{{ cfg.site.name }} is a business I run as an individual. It has no connection with the university or research lab I belong to, and neither of them operates or supervises it.</p>
+      <p>The data I use in my graduate research, and the results of analyzing it, are not used in {{ cfg.site.name }}’s work. Data entrusted to {{ cfg.site.name }} and the contents of enquiries are not used in my research.</p>
+      <p>{{ cfg.site.name }}’s work uses only data published by the government and data entrusted to me by clients.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--rule" aria-labelledby="profile-business">
+  <div class="wrap split">
+    <header class="split__head">
+      <h2 id="profile-business" class="section__title">Business details</h2>
+    </header>
+    <dl class="split__body deflist">
+      <div><dt>Trade name</dt><dd>{{ cfg.site.name }}</dd></div>
+      <div><dt>Owner</dt><dd>{{ cfg.en.name }} (<span lang="ja">{{ cfg.owner.name }}</span>)</dd></div>
+      <div><dt>Form</dt><dd>Sole proprietorship (Japan)</dd></div>
+      <div><dt>Business</dt><dd>Running the care facility search site Kaigo Shisetsu Sagashi, preparing reports for decisions on opening or expanding care facilities, data analysis consulting for care facilities, and one-to-one tutoring in statistics and data analysis</dd></div>
+      <div><dt>Contact</dt><dd>Please use the <a href="contact.html">contact page</a>.</dd></div>
+    </dl>
+  </div>
+</section>
+
+{% include "partials/cta.html" %}
+{% endblock %}
