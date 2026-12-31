@@ -9,9 +9,9 @@
     <div class="page-head__text">
       <p class="eyebrow">For families and care managers looking for a facility</p>
       <h1 id="kaigo-sagashi-title" class="page-head__title">Facilities that can accept you, highest score first.</h1>
-      <p class="lead">Kaigo Shisetsu Sagashi (<span lang="ja">介護施設さがし</span>, “care facility search”) is a free site. From {{ cfg.kaigo_sagashi.count }} care facilities and senior housing across Japan, it picks out those that match your conditions and can accept the person, and lists them from the highest score. It is run by Katan and is available in Japanese only.</p>
+      <p class="lead">Kaigo Shisetsu Sagashi (<span lang="ja">介護施設さがし</span>, “care facility search”) is a free site. From {{ cfg.kaigo_sagashi.count }} care facilities and senior housing across Japan, it picks out those that match your conditions and can accept the person, and lists them from the highest score. It is run by Katan. The search screen can be used in English, where the site is called Care Facility Finder. Facility names, addresses, some notes and the other pages of the site are in Japanese.</p>
       <div class="btn-row">
-        {{ site.ext_link('links.kaigo_sagashi', 'Open the site (Japanese)', 'btn btn--primary') }}
+        {{ site.href(ks ~ '?lang=en', 'Open the site in English', 'btn btn--primary') }}
         <a class="btn btn--ghost" href="#kaigo-sagashi-scores">See the five scores</a>
       </div>
     </div>
@@ -111,7 +111,7 @@
       <h2 id="kaigo-sagashi-cta" class="cta__title">Try Kaigo Shisetsu Sagashi</h2>
       <p>It is free for everyone. To report a mistake, or to ask for a correction or removal as a facility, please use the “About and contact” page on that site.</p>
     </div>
-    <p class="cta__action">{{ site.ext_link('links.kaigo_sagashi', 'Open the site (Japanese)', 'btn btn--primary btn--lg') }}</p>
+    <p class="cta__action">{{ site.href(ks ~ '?lang=en', 'Open the site in English', 'btn btn--primary btn--lg') }}</p>
   </div>
 </section>
 {% endblock %}

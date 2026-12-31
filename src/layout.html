@@ -143,7 +143,7 @@
     <nav class="site-footer__nav" aria-label="{{ tr('外部のサイト', 'External sites') }}">
       <h2 class="site-footer__h">{{ tr('ほかの場所', 'Elsewhere') }}</h2>
       <ul>
-        <li>{{ site.ext_link('links.kaigo_sagashi', tr('介護施設さがし', 'Kaigo Shisetsu Sagashi')) }}</li>
+        <li>{% if en %}{{ site.href(cfg.links.kaigo_sagashi ~ '?lang=en', 'Kaigo Shisetsu Sagashi') }}{% else %}{{ site.ext_link('links.kaigo_sagashi', '介護施設さがし') }}{% endif %}</li>
         {% if site.shown('links.coconala') %}<li>{{ site.ext_link('links.coconala', tr('ココナラ', 'Coconala')) }}</li>{% endif %}
         {% if site.shown('links.note') %}<li>{{ site.ext_link('links.note', 'note') }}</li>{% endif %}
         {% if site.shown('contact.x_url') %}<li>{{ site.ext_link('contact.x_url', 'X') }}</li>{% endif %}
